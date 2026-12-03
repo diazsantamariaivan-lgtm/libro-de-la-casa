@@ -1,5 +1,5 @@
 // Permite abrir la app sin internet. Sube el número de versión cada vez que publiques cambios.
-const CACHE = "libro-casa-v3";
+const CACHE = "libro-casa-v4";
 const FILES = ["./", "index.html", "config.js", "nube.js", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== CACHE).map(x => caches.delete(x))))); self.clients.claim(); });

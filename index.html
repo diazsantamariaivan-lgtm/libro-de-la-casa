@@ -2617,6 +2617,12 @@ const I18N={
   gv_what:"¿Qué pasa?", gv_desc:"Cuéntalo en pocas palabras", gv_descPh:"Ej.: La cisterna del baño no para de echar agua", gv_name:"Tu nombre (opcional)",
   gv_wa:"Enviar por WhatsApp", gv_sms:"Enviar por SMS", gv_photoTip:"Si puedes, añade una foto en el chat después de enviarlo.",
   gv_msg:"Aviso desde {h}", gv_emer:"En caso de emergencia", gv_call:"Llamar al dueño", gv_pick:"Elige qué pasa",
+  of_title:"Añadir un trabajo a mano", of_intro:"Para cuando el profesional no tiene la app: apunta tú lo que hizo.", of_what:"¿Qué se hizo?", of_who:"¿Quién lo hizo? (empresa o nombre)",
+  of_workPh:"Ej.: Cambio de bajantes del baño", of_workHint:"Un trabajo por línea.", of_hiddenP:"Haz fotos de tuberías, cables y desagües antes de que los tapen. Apunta la estancia y una nota con medidas.",
+  of_room:"Estancia (cocina, baño…)", of_note:"Nota (ej.: tubo a 30 cm del suelo)", of_addPhoto:"Añadir foto de lo que quedó tapado",
+  of_matType:"¿Qué es? (azulejo, pintura, grifo…)", of_color:"Color, modelo o lote", of_addMat:"Añadir material",
+  of_docName:"Documento (factura, certificado, garantía…)", of_addDoc:"Añadir factura o certificado",
+  of_addPro:"Guardarlo también en «Quién hizo qué»", of_need:"Escribe qué se hizo o quién lo hizo",
   plano:"Plano de la casa", d_plano:"Dónde está cada cosa, de un vistazo", seguro:"Seguro del hogar", d_seguro:"Póliza y teléfono de asistencia 24 h",
   nx_seguro:"Apunta tu seguro del hogar", nx_plano:"Sube el plano y marca la llave del agua",
   pl_intro:"Haz una foto del plano de tu casa (o usa una cuadrícula) y pon chinchetas donde está cada cosa.",
@@ -2702,6 +2708,12 @@ const I18N={
   gv_what:"What's wrong?", gv_desc:"Describe it briefly", gv_descPh:"E.g.: The bathroom toilet keeps running", gv_name:"Your name (optional)",
   gv_wa:"Send via WhatsApp", gv_sms:"Send via SMS", gv_photoTip:"If you can, add a photo in the chat after sending.",
   gv_msg:"Report from {h}", gv_emer:"In an emergency", gv_call:"Call the owner", gv_pick:"Choose what's wrong",
+  of_title:"Add a job by hand", of_intro:"For when the tradesperson doesn't have the app: note what they did yourself.", of_what:"What was done?", of_who:"Who did it? (company or name)",
+  of_workPh:"E.g.: Bathroom drain pipes replaced", of_workHint:"One job per line.", of_hiddenP:"Photograph pipes, cables and drains before they're covered. Add the room and a note with measurements.",
+  of_room:"Room (kitchen, bathroom…)", of_note:"Note (e.g.: pipe 30 cm above floor)", of_addPhoto:"Add photo of what got covered up",
+  of_matType:"What is it? (tile, paint, tap…)", of_color:"Colour, model or batch", of_addMat:"Add material",
+  of_docName:"Document (invoice, certificate, warranty…)", of_addDoc:"Add invoice or certificate",
+  of_addPro:"Also save in “Who did what”", of_need:"Write what was done or who did it",
   plano:"House plan", d_plano:"Where everything is, at a glance", seguro:"Home insurance", d_seguro:"Policy and 24 h assistance number",
   nx_seguro:"Add your home insurance", nx_plano:"Upload the plan and mark the water shut-off",
   pl_intro:"Take a photo of your floor plan (or use a grid) and drop pins where each thing is.",
@@ -2734,7 +2746,7 @@ function sysLang(){const l=(navigator.language||"es").slice(0,2);return I18N[l]?
 
 /* ================= DATOS ================= */
 const KEY="libroCasa_v1"; let mem=null;
-const APP_VERSION="1.2.0";
+const APP_VERSION="1.3.0";
 /* Almacén grande del móvil (IndexedDB). La clave antigua de localStorage NO se borra: queda como copia. */
 const IDB={db:null,
   open(){return new Promise(res=>{try{const r=indexedDB.open("libroCasa",1);
@@ -2818,8 +2830,8 @@ function render(){
   document.documentElement.lang=L();
   if(!S.onb) return welcome();
   const [v,a]=stack[stack.length-1];
-  ({home,list,detail,form,emer,emerOne,pasar,cfg,huesped,gview,obras,obra,planos,plano,seguro,seguroForm}[v])(a);
-  if(!["emer","emerOne","form","gview","seguroForm"].includes(v)) app.insertAdjacentHTML("beforeend",`<div class="sosbar"><button id="sosB">${ic("alert")} ${t("sos")}</button></div>`);
+  ({home,list,detail,form,emer,emerOne,pasar,cfg,huesped,gview,obras,obra,planos,plano,seguro,seguroForm,obraForm}[v])(a);
+  if(!["emer","emerOne","form","gview","seguroForm","obraForm"].includes(v)) app.insertAdjacentHTML("beforeend",`<div class="sosbar"><button id="sosB">${ic("alert")} ${t("sos")}</button></div>`);
   const sb=document.getElementById("sosB"); if(sb) sb.onclick=()=>go("emer");
   const bb=document.getElementById("bk"); if(bb) bb.onclick=back;
   window.scrollTo(0,0);
@@ -3107,10 +3119,84 @@ function receiveSheet(raw){
   };
 }
 
+/* ===== Trabajo añadido a mano (cuando el profesional no tiene la app) ===== */
+function obraForm(arg){
+  const h=H(), id=arg&&arg.id, ex=id?(h.obras||[]).find(o=>o.id===id):null;
+  const v=JSON.parse(JSON.stringify(ex||{titulo:"",empresa:"",gremio:"",tel:"",fecha:new Date().toISOString().slice(0,10),trabajos:[],fotosOcultas:[],materiales:[],documentos:[]}));
+  ["trabajos","fotosOcultas","materiales","documentos"].forEach(k=>v[k]=v[k]||[]);
+  let trabTxt=(v.trabajos||[]).map(x=>x.texto||x).join("\n"), addPro=!ex;
+  const inp=(k,lab,ty="text",val=v[k])=>`<label for="o_${k}">${lab}</label><input id="o_${k}" data-k="${k}" type="${ty}" value="${esc(val||"")}">`;
+  const sub=(l,i,k,lab)=>`<input data-l="${l}" data-i="${i}" data-k="${k}" placeholder="${esc(lab)}" value="${esc(v[l][i][k]||"")}" style="margin-top:8px">`;
+  const photoBox=(l,i)=>`<div class="photo-in" data-pl="${l}" data-i="${i}" style="padding:12px">${v[l][i].foto?`<img src="${img(v[l][i].foto)}" style="max-height:160px">`:ic("camera")}<span>${v[l][i].foto?t("photoChange"):t("photo")}</span></div>`;
+  const delBtn=(l,i)=>`<button type="button" class="btn ghost" data-del="${l}" data-i="${i}" style="min-height:44px;margin-top:4px">${ic("trash")} ${t("del")}</button>`;
+  const draw=()=>{
+    app.innerHTML=pageHead(ex?t("edit"):t("of_title"))+`<main><form id="of">
+      <p class="small" style="margin:0 2px">${t("of_intro")}</p>
+      ${inp("titulo",t("of_what"))}
+      ${inp("empresa",t("of_who"))}
+      ${inp("gremio",t("f_oficio"))}
+      ${inp("tel",t("f_tel"),"tel")}
+      ${inp("fecha",t("f_fecha"),"date")}
+      <label for="o_trab">${t("ob_work")}</label><textarea id="o_trab" placeholder="${esc(t("of_workPh"))}">${esc(trabTxt)}</textarea>
+      <div class="hint">${t("of_workHint")}</div>
+
+      <h2 class="sect-title" style="margin-top:26px">${ic("camera")} ${t("ob_hidden")}</h2>
+      <p class="small" style="margin:0 2px 8px">${t("of_hiddenP")}</p>
+      ${v.fotosOcultas.map((f,i)=>`<div class="card" style="margin-bottom:10px">${photoBox("fotosOcultas",i)}${sub("fotosOcultas",i,"estancia",t("of_room"))}${sub("fotosOcultas",i,"nota",t("of_note"))}${delBtn("fotosOcultas",i)}</div>`).join("")}
+      <button type="button" class="addrow" data-add="fotosOcultas"><span class="plus" style="background:${col("obras")}">${ic("camera")}</span>${t("of_addPhoto")}</button>
+
+      <h2 class="sect-title" style="margin-top:20px">${ic("list")} ${t("ob_mat")}</h2>
+      ${v.materiales.map((m,i)=>`<div class="card" style="margin-bottom:10px">${sub("materiales",i,"tipo",t("of_matType"))}${sub("materiales",i,"estancia",t("of_room"))}${sub("materiales",i,"marca",t("f_marca"))}${sub("materiales",i,"color",t("of_color"))}${photoBox("materiales",i)}${delBtn("materiales",i)}</div>`).join("")}
+      <button type="button" class="addrow" data-add="materiales"><span class="plus" style="background:${col("obras")}">${ic("plus")}</span>${t("of_addMat")}</button>
+
+      <h2 class="sect-title" style="margin-top:20px">${ic("save")} ${t("ob_docs")}</h2>
+      ${v.documentos.map((d,i)=>`<div class="card" style="margin-bottom:10px">${sub("documentos",i,"nombre",t("of_docName"))}${photoBox("documentos",i)}${delBtn("documentos",i)}</div>`).join("")}
+      <button type="button" class="addrow" data-add="documentos"><span class="plus" style="background:${col("obras")}">${ic("plus")}</span>${t("of_addDoc")}</button>
+
+      ${ex?"":`<label style="display:flex;gap:12px;align-items:center;font-weight:600;margin-top:18px"><input type="checkbox" id="o_pro" ${addPro?"checked":""} style="width:26px;height:26px;flex:none">${t("of_addPro")}</label>`}
+      <button class="btn" type="submit" style="margin-top:22px">${ic("check")} ${t("save")}</button>
+      <button class="btn sec" type="button" id="ocx">${t("cancel")}</button>
+      <input type="file" accept="image/*" id="o_file" style="display:none"></form></main>`;
+    const bk=document.getElementById("bk"); if(bk) bk.onclick=back;
+    app.querySelectorAll("[data-k]:not([data-l])").forEach(el=>el.oninput=()=>v[el.dataset.k]=el.value);
+    app.querySelectorAll("[data-l]").forEach(el=>el.oninput=()=>v[el.dataset.l][+el.dataset.i][el.dataset.k]=el.value);
+    document.getElementById("o_trab").oninput=e=>trabTxt=e.target.value;
+    const cb=document.getElementById("o_pro"); if(cb) cb.onchange=()=>addPro=cb.checked;
+    const file=document.getElementById("o_file"); let target=null;
+    const pick=(l,i)=>{target={l,i};file.value="";file.click();};
+    file.onchange=async()=>{ if(!file.files[0]||!target) return;
+      const foto=await shrink(file.files[0]);
+      if(target.i==="new"){ v[target.l].push({id:uid(),foto}); } else v[target.l][target.i].foto=foto;
+      target=null; draw(); };
+    app.querySelectorAll("[data-pl]").forEach(el=>el.onclick=()=>pick(el.dataset.pl,+el.dataset.i));
+    app.querySelectorAll("[data-add]").forEach(el=>el.onclick=()=>{
+      const l=el.dataset.add; if(l==="fotosOcultas") return pick(l,"new");
+      v[l].push({id:uid()}); draw(); });
+    app.querySelectorAll("[data-del]").forEach(el=>el.onclick=()=>{v[el.dataset.del].splice(+el.dataset.i,1);draw();});
+    document.getElementById("ocx").onclick=back;
+    document.getElementById("of").onsubmit=e=>{e.preventDefault();
+      if(!String(v.titulo).trim()&&!String(v.empresa).trim()){toast(t("of_need"));document.getElementById("o_titulo").focus();return;}
+      ["titulo","empresa","gremio","tel"].forEach(k=>v[k]=String(v[k]||"").trim());
+      v.trabajos=trabTxt.split("\n").map(x=>x.trim()).filter(Boolean).map((x,i)=>({id:"t"+i,texto:x}));
+      v.materiales=v.materiales.filter(m=>m.tipo||m.marca||m.foto||m.color);
+      v.documentos=v.documentos.filter(d=>d.nombre||d.foto);
+      if(!v.titulo) v.titulo=v.gremio||t("ob_work");
+      if(ex){ Object.assign(ex,v); }
+      else { v.id="manual:"+uid(); v.manual=true; h.obras.unshift(v);
+        const telN=String(v.tel).replace(/\D/g,"");
+        if(addPro&&(v.empresa||v.tel)&&!h.pros.some(p=>telN&&String(p.tel||"").replace(/\D/g,"")===telN))
+          h.pros.push({id:uid(),oficio:v.gremio,nombre:v.empresa,tel:v.tel,trabajo:v.titulo,fecha:v.fecha}); }
+      persist(); toast(t("saved")); stack.pop();
+      if(!ex) stack.push(["obra",v.id]); render(); };
+  };
+  draw();
+}
+
 /* ===== Capítulo Obras y trabajos ===== */
 function obras(){
   const list=H().obras||[];
   app.innerHTML=pageHead(t("obras"))+`<main>
+    <button class="addrow" id="addMan"><span class="plus" style="background:${col("obras")}">${ic("plus")}</span>${t("of_title")}</button>
     <button class="addrow" id="rcv"><span class="plus" style="background:${col("obras")}">${ic("down")}</span>${t("ap_receive")}</button>
     ${list.length?`<div class="list">${list.map(o=>`<button class="item" data-id="${o.id}">
       ${o.fotosOcultas&&o.fotosOcultas[0]&&o.fotosOcultas[0].foto?`<img src="${img(o.fotosOcultas[0].foto)}" alt="">`:`<div class="ph" style="background:${tint("obras")};color:${col("obras")}">${ic("tools")}</div>`}
@@ -3119,6 +3205,7 @@ function obras(){
     :`<div class="empty"><div class="big" style="background:${tint("obras")};color:${col("obras")}">${ic("tools")}</div><h3>${t("em_obras")}</h3><p class="small">${t("em_obrasP")}</p></div>`}
   </main>`;
   document.getElementById("rcv").onclick=()=>pickFile(receiveSheet);
+  document.getElementById("addMan").onclick=()=>go("obraForm");
   app.querySelectorAll(".item").forEach(el=>el.onclick=()=>go("obra",el.dataset.id));
 }
 function obra(id){
@@ -3137,7 +3224,9 @@ function obra(id){
     ${blk(t("ob_work"),"list",trab?`<ul style="margin:0;padding-left:20px">${trab}</ul>`:"")}
     ${blk(t("ob_mat"),"washer",mats)}
     ${blk(t("ob_docs"),"save",docs)}
+    <button class="btn sec" id="obEd">${ic("edit")} ${t("edit")}</button>
     <button class="btn ghost" id="obDel">${ic("trash")} ${t("del")}</button></main>`;
+  document.getElementById("obEd").onclick=()=>go("obraForm",{id});
   document.getElementById("obDel").onclick=async()=>{if(await ask(t("sure"),{danger:true})){h.obras=h.obras.filter(x=>x.id!==id);persist();toast(t("deleted"));back();}};
 }
 
