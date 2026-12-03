@@ -16,7 +16,7 @@
   --pino:#1F3A34; --pino2:#2C5248; --teja:#C8613A; --miel:#E0A43B; --sos:#D32F2F;
   --ok:#2E7D4F; --okbg:#E4F2E8; --av:#9A5B00; --avbg:#FFF1D9; --mal:#B3261E; --malbg:#FCE8E6;
   --fs:19px; --serif:Georgia,"Noto Serif","Droid Serif",serif;
-  --c-puntos:#2F6F8F; --c-cuadro:#B7861F; --c-aparatos:#6B5B95; --c-pros:#3E7C59; --c-revs:#C8613A; --c-pasar:#1F3A34; --c-huesped:#2B7A78; --c-obras:#8A5A2B; --c-plano:#4F5FA8; --c-seguro:#9C3D5C; --c-inc:#B3261E;
+  --c-puntos:#2F6F8F; --c-cuadro:#B7861F; --c-aparatos:#6B5B95; --c-pros:#3E7C59; --c-revs:#C8613A; --c-pasar:#1F3A34; --c-huesped:#2B7A78; --c-obras:#8A5A2B; --c-trab:#3E7C59; --c-plano:#4F5FA8; --c-seguro:#9C3D5C; --c-inc:#B3261E;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--cal);color:var(--tinta);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:var(--fs);line-height:1.45}
@@ -171,6 +171,20 @@ textarea{min-height:100px}
 .poster .langs{font-size:.85em;color:#5E6963;margin-top:6px}
 @media print{body>*:not(#layer){display:none!important}.modal{position:static;background:none}.sheet{max-height:none;padding:0;background:#fff}.noprint{display:none!important}.poster{border:0}}
 
+/* ---------- Lector de fotos ---------- */
+.scanbtn{margin:10px 0 0;min-height:44px;background:color-mix(in srgb,var(--miel) 18%,white);border-color:var(--miel);color:#5A3E00}
+.scanbtn[hidden]{display:none}
+.cropbox{position:relative;touch-action:none;user-select:none;-webkit-user-select:none;border-radius:12px;overflow:hidden}
+.cropbox img{display:block;width:100%;pointer-events:none}
+.cropbox .sel{position:absolute;border:3px dashed var(--miel);background:rgba(224,164,59,.18);border-radius:6px}
+.sugrow{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--linea);font-weight:400;margin:0}
+.sugrow input[type=checkbox]{width:24px;height:24px;flex:none;margin-top:4px}.sugrow>span{flex:1;min-width:0}
+.sugrow b{display:block;font-size:.8em;color:var(--gris)}.sugv{margin-top:4px;padding:10px 12px}
+.cuarow{display:flex;gap:8px;align-items:center;margin:6px 0}.cuarow input[type=checkbox]{width:24px;height:24px;flex:none}
+.cuarow .n{width:64px;flex:none;padding:10px;text-align:center}.cuarow .q{flex:1;min-width:0;padding:10px}
+.ocraw{white-space:pre-wrap;font-size:12px;background:#fff;border:1px solid var(--linea);border-radius:10px;padding:10px;max-height:200px;overflow:auto}
+.spin{width:16px;height:16px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:sp .8s linear infinite;flex:none}
+@keyframes sp{to{transform:rotate(360deg)}}
 /* ---------- Plano ---------- */
 .planbar{display:flex;gap:8px;align-items:center}
 .planbar .chip{margin:0;min-height:48px;min-width:48px;justify-content:center;font-size:.9em}
@@ -2529,6 +2543,7 @@ const IC={
  gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
  plus:'<path d="M12 5v14M5 12h14"/>',
  minus:'<path d="M5 12h14"/>',
+ scan:'<path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10"/>',
  map:'<path d="M1 6v16l7-4 8 4 7-4V2l-7 4-8-4-7 4z"/><path d="M8 2v16M16 6v16"/>',
  shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/>',
  pin:'<path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>',
@@ -2617,6 +2632,16 @@ const I18N={
   gv_what:"¿Qué pasa?", gv_desc:"Cuéntalo en pocas palabras", gv_descPh:"Ej.: La cisterna del baño no para de echar agua", gv_name:"Tu nombre (opcional)",
   gv_wa:"Enviar por WhatsApp", gv_sms:"Enviar por SMS", gv_photoTip:"Si puedes, añade una foto en el chat después de enviarlo.",
   gv_msg:"Aviso desde {h}", gv_emer:"En caso de emergencia", gv_call:"Llamar al dueño", gv_pick:"Elige qué pasa",
+  trab:"Quién hizo qué", d_trab:"Profesionales, trabajos y obras, con fotos y facturas", trabP:"Los profesionales de confianza de tu casa y todo lo que te han hecho.",
+  tr_pros:"Profesionales", tr_obras:"Trabajos y obras", tr_job1:"trabajo", tr_jobs:"trabajos", em_pros:"Aún no has guardado ningún profesional.",
+  oc_read:"Leer la foto", oc_readPol:"Leer la póliza", oc_prep:"Preparando el lector (solo la primera vez)…", oc_reading:"Leyendo la foto…", oc_fail:"No se ha podido leer la foto.",
+  oc_crop:"Marca la zona a leer", oc_cropP:"Arrastra el dedo sobre la tira de etiquetas de los interruptores. Así se lee mucho mejor.", oc_readSel:"Leer la zona marcada", oc_readAll:"Leer la foto entera",
+  oc_found:"Esto es lo que he leído", oc_foundP:"Revisa y corrige si hace falta. Marca lo que quieras usar.", oc_none:"No he encontrado nada útil en la foto.",
+  oc_tips:"Consejos: foto recta, con buena luz, sin reflejos y de cerca.", oc_tipsCuadro:"Consejos: foto recta y de cerca, con buena luz, y marca solo la tira de etiquetas. La letra a mano cuesta más de leer.",
+  oc_raw:"Ver el texto leído", oc_apply:"Usar lo marcado", oc_applied:"Rellenado",
+  oc_cuadroBtn:"Leer el cuadro con una foto", oc_cuadroBtnP:"Haz una foto a las etiquetas y se rellena solo", oc_cuadroT:"Interruptores leídos", oc_cuadroP:"Corrige lo que haga falta y desmarca lo que no quieras añadir.",
+  oc_addRow:"Añadir otro interruptor", oc_noLabel:"Sin etiqueta", oc_addN:"Añadir {n} interruptores", oc_added:"{n} interruptores añadidos", oc_retry:"Probar con otra foto",
+  oc_cie:"Boletín eléctrico (CIE)", oc_certGas:"Certificado de gas", oc_cert:"Certificado", oc_warr:"Garantía", oc_invoice:"Factura", oc_quote:"Presupuesto",
   of_title:"Añadir un trabajo a mano", of_intro:"Para cuando el profesional no tiene la app: apunta tú lo que hizo.", of_what:"¿Qué se hizo?", of_who:"¿Quién lo hizo? (empresa o nombre)",
   of_workPh:"Ej.: Cambio de bajantes del baño", of_workHint:"Un trabajo por línea.", of_hiddenP:"Haz fotos de tuberías, cables y desagües antes de que los tapen. Apunta la estancia y una nota con medidas.",
   of_room:"Estancia (cocina, baño…)", of_note:"Nota (ej.: tubo a 30 cm del suelo)", of_addPhoto:"Añadir foto de lo que quedó tapado",
@@ -2708,6 +2733,16 @@ const I18N={
   gv_what:"What's wrong?", gv_desc:"Describe it briefly", gv_descPh:"E.g.: The bathroom toilet keeps running", gv_name:"Your name (optional)",
   gv_wa:"Send via WhatsApp", gv_sms:"Send via SMS", gv_photoTip:"If you can, add a photo in the chat after sending.",
   gv_msg:"Report from {h}", gv_emer:"In an emergency", gv_call:"Call the owner", gv_pick:"Choose what's wrong",
+  trab:"Who did what", d_trab:"Tradespeople, jobs and works, with photos and invoices", trabP:"Your home's trusted tradespeople and everything they've done.",
+  tr_pros:"Tradespeople", tr_obras:"Jobs and works", tr_job1:"job", tr_jobs:"jobs", em_pros:"No tradespeople saved yet.",
+  oc_read:"Read the photo", oc_readPol:"Read the policy", oc_prep:"Preparing the reader (first time only)…", oc_reading:"Reading the photo…", oc_fail:"Couldn't read the photo.",
+  oc_crop:"Mark the area to read", oc_cropP:"Drag your finger over the strip of switch labels. It reads much better.", oc_readSel:"Read the marked area", oc_readAll:"Read the whole photo",
+  oc_found:"This is what I read", oc_foundP:"Check and fix if needed. Tick what you want to use.", oc_none:"I found nothing useful in the photo.",
+  oc_tips:"Tips: straight photo, good light, no glare, up close.", oc_tipsCuadro:"Tips: straight, close photo in good light, and mark only the label strip. Handwriting is harder to read.",
+  oc_raw:"See the text read", oc_apply:"Use the ticked ones", oc_applied:"Filled in",
+  oc_cuadroBtn:"Read the fuse box from a photo", oc_cuadroBtnP:"Photograph the labels and it fills itself in", oc_cuadroT:"Switches read", oc_cuadroP:"Fix anything needed and untick what you don't want to add.",
+  oc_addRow:"Add another switch", oc_noLabel:"No label", oc_addN:"Add {n} switches", oc_added:"{n} switches added", oc_retry:"Try another photo",
+  oc_cie:"Electrical certificate (CIE)", oc_certGas:"Gas certificate", oc_cert:"Certificate", oc_warr:"Warranty", oc_invoice:"Invoice", oc_quote:"Quote",
   of_title:"Add a job by hand", of_intro:"For when the tradesperson doesn't have the app: note what they did yourself.", of_what:"What was done?", of_who:"Who did it? (company or name)",
   of_workPh:"E.g.: Bathroom drain pipes replaced", of_workHint:"One job per line.", of_hiddenP:"Photograph pipes, cables and drains before they're covered. Add the room and a note with measurements.",
   of_room:"Room (kitchen, bathroom…)", of_note:"Note (e.g.: pipe 30 cm above floor)", of_addPhoto:"Add photo of what got covered up",
@@ -2746,7 +2781,7 @@ function sysLang(){const l=(navigator.language||"es").slice(0,2);return I18N[l]?
 
 /* ================= DATOS ================= */
 const KEY="libroCasa_v1"; let mem=null;
-const APP_VERSION="1.3.0";
+const APP_VERSION="1.4.0";
 /* Almacén grande del móvil (IndexedDB). La clave antigua de localStorage NO se borra: queda como copia. */
 const IDB={db:null,
   open(){return new Promise(res=>{try{const r=indexedDB.open("libroCasa",1);
@@ -2830,7 +2865,7 @@ function render(){
   document.documentElement.lang=L();
   if(!S.onb) return welcome();
   const [v,a]=stack[stack.length-1];
-  ({home,list,detail,form,emer,emerOne,pasar,cfg,huesped,gview,obras,obra,planos,plano,seguro,seguroForm,obraForm}[v])(a);
+  ({home,list,detail,form,emer,emerOne,pasar,cfg,huesped,gview,obras,obra,planos,plano,seguro,seguroForm,obraForm,trabajos}[v])(a);
   if(!["emer","emerOne","form","gview","seguroForm","obraForm"].includes(v)) app.insertAdjacentHTML("beforeend",`<div class="sosbar"><button id="sosB">${ic("alert")} ${t("sos")}</button></div>`);
   const sb=document.getElementById("sosB"); if(sb) sb.onclick=()=>go("emer");
   const bb=document.getElementById("bk"); if(bb) bb.onclick=back;
@@ -2910,11 +2945,11 @@ function home(){
      ${statusCard}${progCard}
      <h2 class="sect-title">${t("chapters")}</h2>
      <div class="chapters">
-      ${["puntos","plano","cuadro","aparatos","pros","revs","seguro","obras","huesped","inc","pasar"].map((s,n)=>`
+      ${["puntos","plano","cuadro","aparatos","trab","revs","seguro","huesped","inc","pasar"].map((s,n)=>`
         <button class="chap" data-s="${s}">
-          <div class="ico" style="background:${tint(s)};color:${col(s)}">${ic({pasar:"hand",huesped:"users",obras:"tools",plano:"map",seguro:"shield"}[s]||SEC[s].icon)}</div>
+          <div class="ico" style="background:${tint(s)};color:${col(s)}">${ic({pasar:"hand",huesped:"users",obras:"tools",trab:"tools",plano:"map",seguro:"shield"}[s]||SEC[s].icon)}</div>
           <div class="txt"><div class="num">${t("chapter")} ${n+1}</div><div class="name">${t(s)}</div><div class="desc">${t("d_"+s)}</div></div>
-          ${SEC[s]?`<div class="count" style="${s==="inc"&&h.inc.some(i=>i.estado!=="resuelta")?"background:var(--malbg);color:var(--mal)":""}">${s==="inc"?h.inc.filter(i=>i.estado!=="resuelta").length:h[s].length}</div>`:s==="obras"?`<div class="count">${h.obras.length}</div>`:s==="plano"?`<div class="count">${h.planos.length}</div>`:s==="seguro"&&(h.seguro.compania||h.seguro.tel24)?`<div class="count" style="background:var(--okbg);color:var(--ok)">${ic("check")}</div>`:ic("chev")}
+          ${SEC[s]?`<div class="count" style="${s==="inc"&&h.inc.some(i=>i.estado!=="resuelta")?"background:var(--malbg);color:var(--mal)":""}">${s==="inc"?h.inc.filter(i=>i.estado!=="resuelta").length:h[s].length}</div>`:s==="trab"?`<div class="count">${h.pros.length+h.obras.length}</div>`:s==="plano"?`<div class="count">${h.planos.length}</div>`:s==="seguro"&&(h.seguro.compania||h.seguro.tel24)?`<div class="count" style="background:var(--okbg);color:var(--ok)">${ic("check")}</div>`:ic("chev")}
         </button>`).join("")}
      </div>
    </main>`;
@@ -2922,7 +2957,7 @@ function home(){
   document.getElementById("houseChip").onclick=()=>go("cfg");
   const p=document.getElementById("prog"); if(p) p.onclick=()=>go(...pr.next[2]);
   app.querySelectorAll(".alert").forEach(el=>el.onclick=()=>go(...al[el.dataset.k].go));
-  app.querySelectorAll(".chap").forEach(el=>el.onclick=()=>SEC[el.dataset.s]?go("list",el.dataset.s):go({plano:"planos"}[el.dataset.s]||el.dataset.s));
+  app.querySelectorAll(".chap").forEach(el=>el.onclick=()=>SEC[el.dataset.s]?go("list",el.dataset.s):go({plano:"planos",trab:"trabajos"}[el.dataset.s]||el.dataset.s));
 }
 
 /* ================= LISTA / DETALLE / FORMULARIO ================= */
@@ -2932,6 +2967,7 @@ function thumb(s,i){const sec=SEC[s];
 function list(s){
   const sec=SEC[s],items=H()[s];
   app.innerHTML=pageHead(t(s))+`<main>
+    ${s==="cuadro"?`<button class="addrow" id="scanCua" style="border-style:solid;border-color:var(--c-cuadro);background:${tint("cuadro")}"><span class="plus" style="background:${col(s)}">${ic("scan")}</span><span>${t("oc_cuadroBtn")}<br><span class="small" style="font-weight:500">${t("oc_cuadroBtnP")}</span></span></button>`:""}
     <button class="addrow" id="add"><span class="plus" style="background:${col(s)}">${ic("plus")}</span>${t("add_"+s)}</button>
     ${items.length?`<div class="list">${items.map(i=>`
       <button class="item" data-id="${i.id}">${thumb(s,i)}
@@ -2940,6 +2976,7 @@ function list(s){
         ${ic("chev")}</button>`).join("")}</div>`
     :`<div class="empty"><div class="big" style="background:${tint(s)};color:${col(s)}">${ic(sec.icon)}</div><h3>${t("em_"+s)}</h3></div>`}
   </main>`;
+  const sc=document.getElementById("scanCua"); if(sc) sc.onclick=leerCuadro;
   document.getElementById("add").onclick=()=>go("form",{s,preset:s==="inc"?{fecha:new Date().toISOString().slice(0,10),estado:"abierta"}:undefined});
   app.querySelectorAll(".item").forEach(el=>el.onclick=()=>go("detail",{s,id:el.dataset.id}));
 }
@@ -2955,23 +2992,26 @@ function detail({s,id}){
     ${i.tel?`<a class="btn" href="tel:${esc(i.tel.replace(/\s/g,""))}">${ic("phone")} ${s==="revs"?t("callInstaller"):t("call")} · ${esc(i.tel)}</a>`:""}
     ${s==="revs"?`<button class="btn miel" id="done">${ic("check")} ${t("revDone")}</button>`:""}
     ${s==="inc"&&i.estado!=="resuelta"?`<button class="btn miel" id="fix">${ic("check")} ${t("markFixed")}</button>`:""}
+    ${s==="pros"?(()=>{const ob=obrasDe(H(),i);return ob.length?`<h2 class="sect-title" style="margin-top:20px">${t("tr_obras")}</h2><div class="list">${ob.map(o=>`<button class="item" data-ob="${esc(o.id)}"><div class="ph" style="background:${tint("obras")};color:${col("obras")}">${ic("tools")}</div><div style="flex:1;min-width:0"><div class="t">${esc(o.titulo)}</div><div class="s">${o.fecha?fmt(parse(o.fecha)):""}</div></div>${ic("chev")}</button>`).join("")}</div>`:"";})():""}
     ${(()=>{const pp=pinnedIn(H(),s,id);return pp?`<button class="btn sec" id="seePl">${ic("map")} ${t("pl_see")}</button>`:"";})()}
     <button class="btn sec" id="ed">${ic("edit")} ${t("edit")}</button>
     <button class="btn ghost" id="dl">${ic("trash")} ${t("del")}</button></main>`;
   const d=document.getElementById("done"); if(d) d.onclick=()=>{i.ultima=new Date().toISOString().slice(0,10);persist();toast(t("saved"));render();};
   const fx=document.getElementById("fix"); if(fx) fx.onclick=()=>{i.estado="resuelta";persist();toast(t("saved"));render();};
+  app.querySelectorAll("[data-ob]").forEach(el=>el.onclick=()=>go("obra",el.dataset.ob));
   const sp=document.getElementById("seePl"); if(sp) sp.onclick=()=>{const pp=pinnedIn(H(),s,id);go("plano",{id:pp.pl.id,focus:pp.p.id});};
   document.getElementById("ed").onclick=()=>go("form",{s,id});
   document.getElementById("dl").onclick=async()=>{if(await ask(t("sure"),{danger:true})){H()[s]=H()[s].filter(x=>x.id!==id);persist();toast(t("deleted"));back();}};
 }
 function form({s,id,preset}){
-  const sec=SEC[s],ex=id?H()[s].find(x=>x.id===id):null,v=Object.assign({},ex||preset||{});
+  const sec=SEC[s],ex=id?H()[s].find(x=>x.id===id):null,v=Object.assign({},ex||preset||{}),orig={};
   app.innerHTML=pageHead(ex?t("edit"):t("add_"+s))+`<main><form id="f">${sec.fields.map(([k,ty,opts])=>{
     const lab=`<label for="f_${k}">${fl(s,k)}</label>`;
     if(ty==="select")return lab+`<select id="f_${k}" name="${k}">${opts.map(o=>`<option value="${o}" ${v[k]===o?"selected":""}>${t("t_"+o)}</option>`).join("")}</select>`;
     if(ty==="textarea")return lab+`<textarea id="f_${k}" name="${k}">${esc(v[k])}</textarea>`;
     if(ty==="photo")return lab+`<div class="photo-in" data-k="${k}">${v[k]?`<img src="${img(v[k])}">`:ic("camera")}<span>${v[k]?t("photoChange"):t("photo")}</span></div>
-      <input type="file" accept="image/*" data-k="${k}" style="display:none"><div class="hint">${t("photoHint")}</div>`;
+      <input type="file" accept="image/*" data-k="${k}" style="display:none">
+      <button type="button" class="chip scanbtn" data-scan="${k}" ${v[k]?"":"hidden"}>${ic("scan")} ${t("oc_read")}</button><div class="hint">${t("photoHint")}</div>`;
     return lab+`<input id="f_${k}" name="${k}" type="${ty}" ${ty==="number"?'inputmode="numeric" min="0"':""} value="${esc(v[k])}">`;
   }).join("")}
   <button class="btn" type="submit" style="margin-top:26px">${ic("check")} ${t("save")}</button>
@@ -2979,19 +3019,37 @@ function form({s,id,preset}){
   app.querySelectorAll(".photo-in").forEach(box=>{
     const inp=app.querySelector(`input[type=file][data-k="${box.dataset.k}"]`);
     box.onclick=()=>inp.click();
-    inp.onchange=async()=>{if(!inp.files[0])return;v[box.dataset.k]=await shrink(inp.files[0]);
-      box.innerHTML=`<img src="${img(v[box.dataset.k])}"><span>${t("photoChange")}</span>`;};
+    inp.onchange=async()=>{if(!inp.files[0])return;orig[box.dataset.k]=inp.files[0];v[box.dataset.k]=await shrink(inp.files[0]);
+      box.innerHTML=`<img src="${img(v[box.dataset.k])}"><span>${t("photoChange")}</span>`;
+      const sb=app.querySelector(`[data-scan="${box.dataset.k}"]`); if(sb){sb.hidden=false;}};
+  });
+  app.querySelectorAll("[data-scan]").forEach(btn=>btn.onclick=async()=>{
+    const k=btn.dataset.scan, src=orig[k]||v[k]; if(!src) return;
+    let rect=null; if(s==="cuadro"){rect=await cropSheet(src);if(rect===null)return;if(rect==="all")rect=null;}
+    const d=await ocrRun(src,rect,s==="cuadro"?"11":"3"); if(!d) return;
+    const txt=d.text||"", setv=(f,val)=>{const el=document.getElementById("f_"+f);if(el)el.value=val;};
+    if(s==="cuadro"){const rows=parseCuadro(d);
+      if(rows.length>1) return cuadroReview(rows,src instanceof Blob?src:await (await fetch(src)).blob(),txt);
+      return sugSheet(rows[0]?{num:rows[0].num,que:rows[0].que}:{},{num:fl(s,"num"),que:fl(s,"que")},o=>Object.entries(o).forEach(([f,x])=>setv(f,x)),txt);}
+    let sug={};
+    if(s==="aparatos") sug=parseAparato(txt,k==="factura");
+    else if(s==="puntos") sug=parsePunto(txt);
+    const labels={}; Object.keys(sug).forEach(f=>labels[f]=fl(s,f));
+    if(sug.tipo){labels.tipo=fl(s,"tipo");}
+    sugSheet(Object.fromEntries(Object.entries(sug).map(([f,x])=>[f,f==="tipo"?t("t_"+x):x])),labels,o=>{
+      Object.entries(o).forEach(([f,x])=>{ if(f==="tipo"){const tp=TIPOS.find(tt=>t("t_"+tt)===x)||sug.tipo;setv("tipo",tp);} else setv(f,x);});
+    },txt);
   });
   document.getElementById("cx").onclick=back;
   document.getElementById("f").onsubmit=e=>{e.preventDefault();
     new FormData(e.target).forEach((val,k)=>{if(typeof val==="string")v[k]=val.trim();});
     if(ex)Object.assign(ex,v);else{v.id=uid();H()[s].push(v);}
     persist();toast(t("saved"));stack.pop();
-    if(!ex&&stack[stack.length-1][0]!=="list"&&stack[stack.length-1][0]!=="emerOne")stack.push(["list",s]);
+    if(!ex&&!["list","emerOne","trabajos"].includes(stack[stack.length-1][0]))stack.push(s==="pros"?["trabajos"]:["list",s]);
     render();};
 }
 function shrink(file,m=900,q=.65){return new Promise(res=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{
-  sc=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement("canvas");
+  const sc=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement("canvas");
   c.width=im.width*sc;c.height=im.height*sc;c.getContext("2d").drawImage(im,0,0,c.width,c.height);
   res(c.toDataURL("image/jpeg",q));};im.src=r.result;};r.readAsDataURL(file);});}
 
@@ -3124,10 +3182,11 @@ function obraForm(arg){
   const h=H(), id=arg&&arg.id, ex=id?(h.obras||[]).find(o=>o.id===id):null;
   const v=JSON.parse(JSON.stringify(ex||{titulo:"",empresa:"",gremio:"",tel:"",fecha:new Date().toISOString().slice(0,10),trabajos:[],fotosOcultas:[],materiales:[],documentos:[]}));
   ["trabajos","fotosOcultas","materiales","documentos"].forEach(k=>v[k]=v[k]||[]);
-  let trabTxt=(v.trabajos||[]).map(x=>x.texto||x).join("\n"), addPro=!ex;
+  let trabTxt=(v.trabajos||[]).map(x=>x.texto||x).join("\n"), addPro=!ex; const origO={};
   const inp=(k,lab,ty="text",val=v[k])=>`<label for="o_${k}">${lab}</label><input id="o_${k}" data-k="${k}" type="${ty}" value="${esc(val||"")}">`;
   const sub=(l,i,k,lab)=>`<input data-l="${l}" data-i="${i}" data-k="${k}" placeholder="${esc(lab)}" value="${esc(v[l][i][k]||"")}" style="margin-top:8px">`;
-  const photoBox=(l,i)=>`<div class="photo-in" data-pl="${l}" data-i="${i}" style="padding:12px">${v[l][i].foto?`<img src="${img(v[l][i].foto)}" style="max-height:160px">`:ic("camera")}<span>${v[l][i].foto?t("photoChange"):t("photo")}</span></div>`;
+  const photoBox=(l,i)=>`<div class="photo-in" data-pl="${l}" data-i="${i}" style="padding:12px">${v[l][i].foto?`<img src="${img(v[l][i].foto)}" style="max-height:160px">`:ic("camera")}<span>${v[l][i].foto?t("photoChange"):t("photo")}</span></div>`+
+    (l!=="fotosOcultas"&&v[l][i].foto?`<button type="button" class="chip scanbtn" data-oscan="${l}" data-i="${i}">${ic("scan")} ${t("oc_read")}</button>`:"");
   const delBtn=(l,i)=>`<button type="button" class="btn ghost" data-del="${l}" data-i="${i}" style="min-height:44px;margin-top:4px">${ic("trash")} ${t("del")}</button>`;
   const draw=()=>{
     app.innerHTML=pageHead(ex?t("edit"):t("of_title"))+`<main><form id="of">
@@ -3166,9 +3225,14 @@ function obraForm(arg){
     const pick=(l,i)=>{target={l,i};file.value="";file.click();};
     file.onchange=async()=>{ if(!file.files[0]||!target) return;
       const foto=await shrink(file.files[0]);
-      if(target.i==="new"){ v[target.l].push({id:uid(),foto}); } else v[target.l][target.i].foto=foto;
+      if(target.i==="new"){ const nid=uid(); origO[nid]=file.files[0]; v[target.l].push({id:nid,foto}); } else { const it=v[target.l][target.i]; it.id=it.id||uid(); origO[it.id]=file.files[0]; it.foto=foto; }
       target=null; draw(); };
     app.querySelectorAll("[data-pl]").forEach(el=>el.onclick=()=>pick(el.dataset.pl,+el.dataset.i));
+    app.querySelectorAll("[data-oscan]").forEach(el=>el.onclick=async()=>{const l=el.dataset.oscan,i=+el.dataset.i,it=v[l][i];
+      const d=await ocrRun(origO[it.id]||it.foto);if(!d)return;const txt=d.text||"";
+      if(l==="documentos"){const n=parseDoc(txt);sugSheet(n?{nombre:n}:{},{nombre:t("of_docName")},o=>{if(o.nombre)it.nombre=o.nombre;draw();},txt);}
+      else{const sg=parseMaterial(txt),tp=TYPES.find(([k])=>txt.toLowerCase().includes(k));if(tp)sg.tipo=tp[1];
+        sugSheet(sg,{marca:t("f_marca"),color:t("of_color"),tipo:t("of_matType")},o=>{Object.assign(it,o);draw();},txt);}});
     app.querySelectorAll("[data-add]").forEach(el=>el.onclick=()=>{
       const l=el.dataset.add; if(l==="fotosOcultas") return pick(l,"new");
       v[l].push({id:uid()}); draw(); });
@@ -3190,6 +3254,36 @@ function obraForm(arg){
       if(!ex) stack.push(["obra",v.id]); render(); };
   };
   draw();
+}
+
+/* ===== Capítulo «Quién hizo qué»: profesionales + sus trabajos y obras ===== */
+const telD=x=>String(x||"").replace(/\D/g,"").slice(-9);
+function obrasDe(h,p){const tp=telD(p.tel),n=String(p.nombre||"").trim().toLowerCase();
+  return (h.obras||[]).filter(o=>(tp&&telD(o.tel)===tp)||(n&&String(o.empresa||"").trim().toLowerCase()===n));}
+function trabajos(){
+  const h=H(),pros=h.pros,obs=h.obras||[];
+  const obItem=o=>`<button class="item" data-ob="${esc(o.id)}">
+      ${o.fotosOcultas&&o.fotosOcultas[0]&&o.fotosOcultas[0].foto?`<img src="${img(o.fotosOcultas[0].foto)}" alt="">`:`<div class="ph" style="background:${tint("obras")};color:${col("obras")}">${ic("tools")}</div>`}
+      <div style="flex:1;min-width:0"><div class="t">${esc(o.titulo)}</div><div class="s">${esc([o.empresa,o.fecha?fmt(parse(o.fecha)):""].filter(Boolean).join(" · "))}</div>
+      ${o.fotosOcultas&&o.fotosOcultas.length?`<span class="badge b-ok">${o.fotosOcultas.length} ${t("ob_hiddenShort")}</span>`:""}</div>${ic("chev")}</button>`;
+  app.innerHTML=pageHead(t("trab"))+`<main>
+    <p class="small" style="margin:0 2px 14px">${t("trabP")}</p>
+    <h2 class="sect-title">${ic("tools")} ${t("tr_pros")}</h2>
+    <button class="addrow" id="addPro"><span class="plus" style="background:${col("pros")}">${ic("plus")}</span>${t("add_pros")}</button>
+    ${pros.length?`<div class="list">${pros.map(p=>{const n=obrasDe(h,p).length;return `<button class="item" data-pro="${esc(p.id)}">${thumb("pros",p)}
+      <div style="flex:1;min-width:0"><div class="t">${esc(SEC.pros.title(p))}</div>${p.trabajo?`<div class="s">${esc(p.trabajo)}</div>`:""}
+      ${n?`<span class="badge b-ok">${n} ${t(n===1?"tr_job1":"tr_jobs")}</span>`:""}</div>${ic("chev")}</button>`;}).join("")}</div>`
+      :`<p class="small" style="margin:0 2px">${t("em_pros")}</p>`}
+    <h2 class="sect-title" style="margin-top:26px">${ic("list")} ${t("tr_obras")}</h2>
+    <button class="addrow" id="addMan"><span class="plus" style="background:${col("obras")}">${ic("plus")}</span>${t("of_title")}</button>
+    <button class="addrow" id="rcv"><span class="plus" style="background:${col("obras")}">${ic("down")}</span>${t("ap_receive")}</button>
+    ${obs.length?`<div class="list">${obs.map(obItem).join("")}</div>`:`<p class="small" style="margin:0 2px">${t("em_obrasP")}</p>`}
+  </main>`;
+  document.getElementById("addPro").onclick=()=>go("form",{s:"pros"});
+  document.getElementById("addMan").onclick=()=>go("obraForm");
+  document.getElementById("rcv").onclick=()=>pickFile(receiveSheet);
+  app.querySelectorAll("[data-pro]").forEach(el=>el.onclick=()=>go("detail",{s:"pros",id:el.dataset.pro}));
+  app.querySelectorAll("[data-ob]").forEach(el=>el.onclick=()=>go("obra",el.dataset.ob));
 }
 
 /* ===== Capítulo Obras y trabajos ===== */
@@ -3395,6 +3489,241 @@ async function boot(){
   if(S.houses.some(h=>h.cloudId)&&"Notification" in window&&Notification.permission==="default") document.addEventListener("click",()=>Notification.requestPermission().catch(()=>{}),{once:true});
 }
 
+/* ================= LECTOR DE FOTOS (sin internet, en el propio móvil) ================= */
+const OCR_PRO=false; // poner a true para dejarlo solo en la versión PRO
+const OCR={w:null,p:null,onp:null,
+  async get(){
+    if(OCR.w) return OCR.w;
+    if(!OCR.p) OCR.p=(async()=>{
+      if(!window.Tesseract) await new Promise((res,rej)=>{const s=document.createElement("script");s.src="ocr/tesseract.min.js";s.onload=res;s.onerror=rej;document.head.appendChild(s);});
+      return Tesseract.createWorker("spa",1,{workerPath:"ocr/worker.min.js",corePath:"ocr/",langPath:"ocr/",gzip:true,workerBlobURL:false,
+        logger:m=>{if(OCR.onp&&m&&typeof m.progress==="number")OCR.onp(m.status,m.progress);}});
+    })();
+    try{OCR.w=await OCR.p;}catch(e){OCR.p=null;throw e;}
+    return OCR.w;
+  },
+  async read(src,rect,psm){const c=await prepImg(src,rect);const w=await OCR.get();await w.setParameters({tessedit_pageseg_mode:psm||"3"});const r=await w.recognize(c);return r.data;}
+};
+async function prepImg(src,rect){
+  const url=src instanceof Blob?URL.createObjectURL(src):src;
+  const im=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=url;});
+  let sx=0,sy=0,sw=im.naturalWidth,sh=im.naturalHeight;
+  if(rect){sx=rect.x*sw;sy=rect.y*sh;const w=rect.w*sw,h=rect.h*sh;sw=w;sh=h;}
+  const big=Math.max(sw,sh), f=big<1400?Math.min(3,1800/Math.max(big,1)):big>3200?3200/big:1;
+  const c=document.createElement("canvas");c.width=Math.max(1,Math.round(sw*f));c.height=Math.max(1,Math.round(sh*f));
+  const x=c.getContext("2d");x.imageSmoothingQuality="high";x.drawImage(im,sx,sy,sw,sh,0,0,c.width,c.height);
+  if(src instanceof Blob) URL.revokeObjectURL(url);
+  return c;
+}
+/* Aviso de progreso */
+function busy(msg){
+  const el=document.createElement("div");el.className="toast";el.style.bottom="110px";el.innerHTML=`<span class="spin"></span><span></span>`;
+  el.lastChild.textContent=msg;document.body.appendChild(el);
+  return {set:m=>{el.lastChild.textContent=m;},done:()=>el.remove()};
+}
+async function ocrRun(src,rect,psm){
+  if(OCR_PRO&&!S.pro){proSheet();return null;}
+  const b=busy(OCR.w?t("oc_reading"):t("oc_prep"));
+  OCR.onp=(st,p)=>{b.set((/recogniz/.test(st)?t("oc_reading"):t("oc_prep"))+" "+Math.round(p*100)+"%");};
+  try{return await OCR.read(src,rect,psm);}
+  catch(e){console.warn(e);toast(t("oc_fail"));return null;}
+  finally{OCR.onp=null;b.done();}
+}
+/* Recortar la zona a leer */
+function cropSheet(src){return new Promise(res=>{
+  const url=src instanceof Blob?URL.createObjectURL(src):src;
+  const l=document.createElement("div");l.className="modal";
+  l.innerHTML=`<div class="sheet"><h2 class="serif" style="margin:0;color:var(--pino)">${t("oc_crop")}</h2>
+    <p class="small" style="margin:6px 2px 12px">${t("oc_cropP")}</p>
+    <div class="cropbox"><img alt="" draggable="false"><div class="sel" hidden></div></div>
+    <button class="btn" id="cOk" disabled style="opacity:.5">${ic("scan")} ${t("oc_readSel")}</button>
+    <button class="btn sec" id="cAll">${t("oc_readAll")}</button>
+    <button class="btn ghost" id="cNo" style="color:var(--gris)">${t("cancel")}</button></div>`;
+  document.body.appendChild(l);
+  const box=l.querySelector(".cropbox"),sel=l.querySelector(".sel"),ok=l.querySelector("#cOk");
+  l.querySelector("img").src=url;
+  let p0=null,rect=null;
+  const pos=e=>{const r=box.getBoundingClientRect();return{x:Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),y:Math.min(1,Math.max(0,(e.clientY-r.top)/r.height))};};
+  const show=()=>{sel.hidden=false;Object.assign(sel.style,{left:rect.x*100+"%",top:rect.y*100+"%",width:rect.w*100+"%",height:rect.h*100+"%"});};
+  box.addEventListener("pointerdown",e=>{e.preventDefault();box.setPointerCapture(e.pointerId);p0=pos(e);});
+  box.addEventListener("pointermove",e=>{if(!p0)return;const p=pos(e);rect={x:Math.min(p0.x,p.x),y:Math.min(p0.y,p.y),w:Math.abs(p.x-p0.x),h:Math.abs(p.y-p0.y)};show();});
+  box.addEventListener("pointerup",()=>{p0=null;if(rect&&rect.w>.03&&rect.h>.02){ok.disabled=false;ok.style.opacity=1;}});
+  const end=v=>{l.remove();if(src instanceof Blob)URL.revokeObjectURL(url);res(v);};
+  ok.onclick=()=>end(rect); l.querySelector("#cAll").onclick=()=>end("all"); l.querySelector("#cNo").onclick=()=>end(null);
+});}
+
+/* --- Entender lo leído --- */
+const cap=s=>{s=String(s||"").trim();return s?s.charAt(0).toUpperCase()+s.slice(1).toLowerCase():"";};
+function ocrWords(d){
+  if(d.words&&d.words.length) return d.words;
+  const out=[];(d.blocks||[]).forEach(b=>(b.paragraphs||[]).forEach(p=>(p.lines||[]).forEach(l=>(l.words||[]).forEach(w=>out.push(w)))));
+  return out;
+}
+const RAT=/^([BCDKZ])?(\d{1,3})A?$/i;
+const ratNorm=t=>{let n=String(t).replace(/^([bcdkBCDK])\s*[lI|]?(?=\d)/,"$1");
+  const m=n.match(/^([bcdkBCDK])([a-zA-Z0-9]{1,3})$/);
+  if(m){const map={o:"0",O:"0",a:"4",A:"4",l:"1",I:"1",i:"1",s:"5",S:"5",z:"2",Z:"2",g:"9",q:"9",B:"8"};const r=m[2].replace(/[oOaAlIisSzZgqB]/g,c=>map[c]);if(/^\d{1,3}$/.test(r))n=m[1]+r;}
+  return n.replace(/[oO]/g,"0");};
+const CUA_STOP=/^(ka|ma|kv|hz|ac|dc|icn|iec|une|tipo|type|test|reset|on|off|abb|hager|legrand|schneider|siemens|simon|chint|orbis|merlin|gerin|electric|acti|multi)$/i;
+function parseCuadro(d){
+  const ws=ocrWords(d).map(w=>({t:String(w.text||"").replace(/[|_~"'`´.,;:!¡?¿()\[\]{}]/g,"").trim(),x0:w.bbox.x0,x1:w.bbox.x1,y0:w.bbox.y0,y1:w.bbox.y1,c:w.confidence})).filter(w=>w.t);
+  const cyOf=w=>(w.y0+w.y1)/2, cxOf=w=>(w.x0+w.x1)/2, hOf=w=>w.y1-w.y0;
+  const rats=ws.filter(w=>{const n=ratNorm(w.t),m=n.match(RAT);if(!m||w.c<30)return false;const v=+m[2];
+    return v>=2&&v<=125&&(!!m[1]||/A$/i.test(n)||m[2].length>=2);});
+  let lab=ws.filter(w=>/[a-záéíóúñü]{3,}/i.test(w.t)&&!rats.includes(w)&&!CUA_STOP.test(w.t)&&!/^[bcdk][aoq0][o0]?$/i.test(w.t)&&w.c>=45);
+  if(!lab.length&&!rats.length)
+    return String(d.text||"").split("\n").map(x=>x.trim()).filter(x=>/[a-záéíóúñ]{3,}/i.test(x)).slice(0,30).map((x,i)=>({num:String(i+1),que:cap(x)}));
+  // agrupar palabras en filas siguiendo la inclinación (de izquierda a derecha)
+  const group=arr=>{const L=[];[...arr].sort((a,b)=>a.x0-b.x0).forEach(w=>{let best=null,bd=1e9;
+      L.forEach(l=>{const last=l.ws[l.ws.length-1],dd=Math.abs(cyOf(last)-cyOf(w));if(dd<Math.max(hOf(w),hOf(last))*.75&&dd<bd){bd=dd;best=l;}});
+      if(!best){best={ws:[]};L.push(best);}best.ws.push(w);});
+    L.forEach(l=>{l.cy=l.ws.reduce((a,w)=>a+cyOf(w),0)/l.ws.length;l.h=l.ws.reduce((a,w)=>Math.max(a,hOf(w)),0);
+      const n=l.ws.length,mx=l.ws.reduce((a,w)=>a+cxOf(w),0)/n,my=l.cy;let num=0,den=0;l.ws.forEach(w=>{num+=(cxOf(w)-mx)*(cyOf(w)-my);den+=(cxOf(w)-mx)**2;});
+      l.slope=n>1&&den?num/den:0;l.yAt=x=>my+l.slope*(x-mx);});
+    return L.sort((a,b)=>a.cy-b.cy);};
+  const fmtAmp=r=>{if(!r)return"";const m=ratNorm(r.t).match(/\d+/);return m?m[0]:"";};
+  const textOf=arr=>group(arr).map(l=>l.ws.map(w=>w.t).join(" ")).join(" ");
+  // segmentos por huecos (cuando no hay amperios a los que agarrarse)
+  const gapSegs=arr=>{const out=[];group(arr).forEach(l=>{let cur=null;l.ws.forEach(w=>{if(cur&&w.x0-cur.x1<l.h*.6){cur.ws.push(w);cur.x1=w.x1;}else{cur={ws:[w],x0:w.x0,x1:w.x1};out.push(cur);}});});
+    // unir etiquetas de dos líneas una debajo de otra
+    out.sort((a,b)=>cyOf(a.ws[0])-cyOf(b.ws[0]));
+    for(let i=out.length-1;i>=0;i--){const s2=out[i];const s1=out.find(s=>s!==s2&&cyOf(s.ws[0])<cyOf(s2.ws[0])&&cyOf(s2.ws[0])-cyOf(s.ws[0])<2.6*hOf(s.ws[0])&&
+      Math.min(s.x1,s2.x1)-Math.max(s.x0,s2.x0)>.5*Math.min(s.x1-s.x0,s2.x1-s2.x0));if(s1){s1.ws.push(...s2.ws);s1.x0=Math.min(s1.x0,s2.x0);s1.x1=Math.max(s1.x1,s2.x1);out.splice(i,1);}}
+    return out.map(sg=>({x:(sg.x0+sg.x1)/2,cy:cyOf(sg.ws[0]),words:sg.ws}));};
+  let cols=[];
+  if(rats.length>=2){
+    const rrows=group(rats);
+    // quitar palabras cortas que están en la banda de los amperios (lecturas raras como «Cao»)
+    lab=lab.filter(w=>!(w.t.length<=4&&rrows.some(r=>Math.abs(r.yAt(cxOf(w))-cyOf(w))<r.h*.8)));
+    rrows.forEach(r=>{const xs=r.ws.map(cxOf).sort((a,b)=>a-b),gaps=xs.slice(1).map((x,i)=>x-xs[i]).sort((a,b)=>a-b);r.sp=gaps.length?gaps[gaps.length>>1]:200;
+      r.anch=r.ws.map(w=>({x:cxOf(w),cy:cyOf(w),amp:fmtAmp(w),words:[]})).sort((a,b)=>a.x-b.x);r.extra=[];});
+    // repartir las etiquetas en tantas bandas como filas de automáticos, en orden de arriba abajo
+    const R=rrows.length, byY=[...lab].sort((a,b)=>cyOf(a)-cyOf(b));
+    const cuts=byY.slice(1).map((w,i)=>({i:i+1,g:cyOf(w)-cyOf(byY[i])})).sort((a,b)=>b.g-a.g).slice(0,R-1).map(c=>c.i).sort((a,b)=>a-b);
+    const band=new Map();let bi=0;byY.forEach((w,i)=>{while(bi<cuts.length&&i>=cuts[bi])bi++;band.set(w,Math.min(bi,R-1));});
+    lab.forEach(w=>{const row=rrows[band.get(w)];
+      let an=null,dx=1e9;row.anch.forEach(a=>{const dd=Math.abs(a.x-cxOf(w));if(dd<dx){dx=dd;an=a;}});
+      if(an&&dx<row.sp*.55)an.words.push(w);else row.extra.push(w);});
+    rrows.forEach(r=>{const ex=gapSegs(r.extra).map(sg=>({x:sg.x,amp:"",words:sg.words}));
+      cols.push(...[...r.anch,...ex].sort((a,b)=>a.x-b.x));});
+  } else cols=gapSegs(lab).sort((a,b)=>Math.abs(a.cy-b.cy)>40?a.cy-b.cy:a.x-b.x).map(sg=>({x:sg.x,amp:"",words:sg.words}));
+  return cols.map((c,i)=>{const txt=c.words.length?cap(textOf(c.words)):"";
+    return txt?{num:String(i+1),que:txt+(c.amp?` (${c.amp} A)`:"")}:{num:String(i+1),que:c.amp?`${t("oc_noLabel")} (${c.amp} A)`:t("oc_noLabel"),off:true};});
+}
+const BRANDS=["Bosch","Balay","Siemens","Neff","LG","Samsung","Whirlpool","Beko","Teka","Candy","Hoover","Haier","Hisense","AEG","Electrolux","Zanussi","Fagor","Edesa","Indesit","Hotpoint","Smeg","Miele","Cata","Junkers","Vaillant","Saunier Duval","Baxi","Ariston","Ferroli","Cointra","Roca","Thermor","Chaffoteaux","Viessmann","Wolf","Immergas","Domusa","Daikin","Mitsubishi","Fujitsu","Panasonic","Toshiba","Hitachi","Gree","Midea","Carrier","Sharp","Philips","Sony","Grundig","Infiniton","Cecotec","Orbegozo","Taurus","Ufesa","Dyson","Nespresso","DeLonghi","Krups","Tefal","Rowenta","Hager","Schneider","Legrand","ABB","Simon","Niessen","Grohe","Hansgrohe","Porcelanosa","Saloni","Tau","Pamesa","Keraben","Titan","Bruguer","Jotun","Somfy","Nice","Came","Novoferm","Hörmann","Tesa","Yale","Fichet","Ezcurra","Cisa","Securemme","Jung","Niessen"];
+const TYPES=[["lavadora","Lavadora"],["secadora","Secadora"],["lavavajillas","Lavavajillas"],["frigor","Frigorífico"],["nevera","Frigorífico"],["congelador","Congelador"],["horno","Horno"],["microondas","Microondas"],["vitro","Vitrocerámica"],["inducci","Placa de inducción"],["campana","Campana extractora"],["caldera","Caldera"],["termo","Termo eléctrico"],["calentador","Calentador"],["aerotermia","Aerotermia"],["bomba de calor","Bomba de calor"],["aire acondicionado","Aire acondicionado"],["split","Aire acondicionado"],["televis","Televisor"],["motor","Motor"],["puerta","Puerta"],["router","Router"],["alarma","Alarma"],["deshumidific","Deshumidificador"],["radiador","Radiador"],["inversor","Inversor"]];
+const INSURERS=["Mapfre","Allianz","AXA","Generali","Mutua Madrileña","Línea Directa","Linea Directa","Zurich","Santalucía","Santalucia","Reale","Liberty","Ocaso","Caser","Pelayo","Catalana Occidente","Helvetia","Sabadell","Mutua","Plus Ultra","Seguros Bilbao","Verti","Genesis","Fénix Directo","Occident","MGS","Fiatc","Asisa","Divina Pastora","Segurcaixa","SegurCaixa","Ibercaja","Kutxabank","Unicaja","Santander","BBVA"];
+const findIn=(list,txt)=>{const T=" "+txt.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")+" ";
+  return list.find(b=>new RegExp("[^a-z0-9]"+b.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"[^a-z0-9]").test(T));};
+function findDate(txt,near){
+  const re=/\b(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})\b/g;let m,best=null;
+  while((m=re.exec(txt))){let [_,d,mo,y]=m;y=y.length===2?"20"+y:y;if(+mo<1||+mo>12||+d<1||+d>31)continue;
+    const iso=`${y}-${String(mo).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
+    const ctx=txt.slice(Math.max(0,m.index-40),m.index).toLowerCase();
+    if(!best||(near&&near.test(ctx)))best=iso; if(near&&near.test(ctx))break;}
+  return best;
+}
+function findPhones(txt){const out=[];const re=/(?:\+?34[\s.\-]?)?([6789]\d{2})[\s.\-]?(\d{2,3})[\s.\-]?(\d{2,3})[\s.\-]?(\d{0,2})/g;let m;
+  while((m=re.exec(txt))){const n=(m[1]+m[2]+m[3]+m[4]);if(n.length===9)out.push({n:n.replace(/(\d{3})(\d{3})(\d{3})/,"$1 $2 $3"),i:m.index});}return out;}
+function parseAparato(txt,isFactura){
+  const s={},brand=findIn(BRANDS,txt);
+  const low=txt.toLowerCase();const ty=TYPES.find(([k])=>low.includes(k));
+  if(ty) s.nombre=ty[1];
+  const mod=txt.match(/(?:mod(?:elo|el)?|type|typ|e-?nr|ref(?:erencia)?|art(?:[ií]culo)?)\s*[.:nº°]*\s*([A-Z0-9][A-Z0-9\-\/.]{3,})/i);
+  const ser=txt.match(/(?:s\/?n|n[ºo°]?\s*(?:de\s*)?serie|serial(?:\s*n[oº°]?)?|fd)\s*[.:]?\s*([A-Z0-9][A-Z0-9 \-]{3,}?)(?:\s{2,}|\n|$)/i);
+  const parts=[brand,mod&&mod[1]].filter(Boolean);
+  if(parts.length) s.marca=parts.join(" ")+(ser?` · S/N ${ser[1].trim()}`:"");
+  else if(ser) s.marca=`S/N ${ser[1].trim()}`;
+  if(isFactura){const dt=findDate(txt,/fecha|factura|compra|emisi/);if(dt)s.compra=dt;
+    const g=txt.match(/garant[ií]a\s*(?:de)?\s*(\d)\s*a[ñn]os?/i); if(g) s.garantia=g[1];}
+  return s;
+}
+function parseSeguro(txt){
+  const s={},co=findIn(INSURERS,txt); if(co) s.compania=co;
+  const pol=txt.match(/p[oó]liza\s*(?:n\w?\.?|n[uú]m(?:ero)?\.?|nº)?\s*[:.]?\s*([A-Z0-9][A-Z0-9 \-\/]{4,}?)(?:\s{2,}|\n|$)/i); if(pol) s.poliza=pol[1].trim();
+  const ph=findPhones(txt);
+  if(ph.length){const low=txt.toLowerCase();
+    const p24=ph.find(p=>/24\s*h|24 horas|asistencia|siniestro|urgenc/.test(low.slice(Math.max(0,p.i-60),p.i)))||ph.find(p=>/^9[0]/.test(p.n))||ph[0];
+    s.tel24=p24.n; const other=ph.find(p=>p!==p24&&/agente|mediador|corredor|oficina/.test(low.slice(Math.max(0,p.i-60),p.i))); if(other) s.telAgente=other.n;}
+  const dt=findDate(txt,/venc|renov|hasta|efecto/); if(dt) s.vence=dt;
+  return s;
+}
+function parsePunto(txt){
+  const low=txt.toLowerCase(),s={};
+  if(/\bgas\b|butano|propano|m3\s*\/?\s*h/.test(low)) s.tipo="gas";
+  else if(/agua|contador|caudal|m³|m3/.test(low)) s.tipo="agua";
+  else if(/diferencial|interruptor|automatic|\bka\b|\biga\b|\bicp\b|magnetot/.test(low)) s.tipo="luz";
+  else if(/caldera|termo|calentador/.test(low)) s.tipo="termo";
+  const b=findIn(BRANDS,txt); if(b) s.nombre=(s.tipo?t("t_"+s.tipo)+" ":"")+b;
+  return s;
+}
+function parseDoc(txt){
+  const low=txt.toLowerCase();
+  if(/bolet[ií]n|certificado de instalaci[oó]n el[eé]ctrica|\bcie\b/.test(low)) return t("oc_cie");
+  if(/certificado/.test(low)&&/gas/.test(low)) return t("oc_certGas");
+  if(/certificado/.test(low)) return t("oc_cert");
+  if(/garant[ií]a/.test(low)) return t("oc_warr");
+  if(/factura|invoice|ticket|albar[aá]n/.test(low)) return t("oc_invoice");
+  if(/presupuesto/.test(low)) return t("oc_quote");
+  return "";
+}
+function parseMaterial(txt){
+  const s={},b=findIn(BRANDS,txt); if(b) s.marca=b;
+  const lote=txt.match(/(?:lote|lot|batch|calibre|tono)\s*[.:nº°]*\s*([A-Z0-9][A-Z0-9\-\/]{1,})/i);
+  const ref=txt.match(/(?:ref(?:erencia)?|mod(?:elo)?|art)\s*[.:nº°]*\s*([A-Z0-9][A-Z0-9\-\/.]{2,})/i);
+  const bits=[ref&&ref[1],lote&&("lote "+lote[1])].filter(Boolean); if(bits.length) s.color=bits.join(" · ");
+  return s;
+}
+/* Hoja de sugerencias: el usuario elige qué aplicar */
+function sugSheet(sug,labels,onApply,raw){
+  const keys=Object.keys(sug).filter(k=>sug[k]);
+  const l=document.getElementById("layer");
+  l.innerHTML=`<div class="modal"><div class="sheet"><h2 class="serif" style="margin:0 0 4px;color:var(--pino)">${ic("scan")} ${t("oc_found")}</h2>
+    ${keys.length?`<p class="small" style="margin:0 2px 10px">${t("oc_foundP")}</p>`+keys.map(k=>`<label class="sugrow"><input type="checkbox" data-k="${k}" checked><span><b>${esc(labels[k]||k)}</b><input class="sugv" data-k="${k}" value="${esc(sug[k])}"></span></label>`).join("")
+      :`<p>${t("oc_none")}</p><p class="small">${t("oc_tips")}</p>`}
+    ${raw&&raw.trim()?`<details style="margin-top:12px"><summary class="small">${t("oc_raw")}</summary><pre class="ocraw"></pre></details>`:""}
+    ${keys.length?`<button class="btn" id="sgOk" style="margin-top:16px">${ic("check")} ${t("oc_apply")}</button>`:""}
+    <button class="btn sec" id="sgNo">${t(keys.length?"cancel":"g_close")}</button></div></div>`;
+  const pre=l.querySelector(".ocraw"); if(pre) pre.textContent=raw.trim();
+  const ok=document.getElementById("sgOk");
+  if(ok) ok.onclick=()=>{const out={};l.querySelectorAll("input[type=checkbox][data-k]").forEach(cb=>{if(cb.checked)out[cb.dataset.k]=l.querySelector(`.sugv[data-k="${cb.dataset.k}"]`).value.trim();});l.innerHTML="";onApply(out);toast(t("oc_applied"));};
+  document.getElementById("sgNo").onclick=()=>l.innerHTML="";
+}
+/* Leer el cuadro con una foto: foto → recorte → lectura → revisión → añadir */
+function leerCuadro(){
+  const f=document.createElement("input");f.type="file";f.accept="image/*";
+  f.onchange=async()=>{const file=f.files[0];if(!file)return;
+    const rect=await cropSheet(file);if(rect===null)return;
+    const d=await ocrRun(file,rect==="all"?null:rect,"11");if(!d)return;
+    cuadroReview(parseCuadro(d),file,d.text);};
+  f.click();
+}
+async function cuadroReview(rows,file,raw){
+  const l=document.getElementById("layer");
+  const draw=()=>{
+    l.innerHTML=`<div class="modal"><div class="sheet"><h2 class="serif" style="margin:0 0 4px;color:var(--pino)">${ic("bolt")} ${t("oc_cuadroT")}</h2>
+      ${rows.length?`<p class="small" style="margin:0 2px 10px">${t("oc_cuadroP")}</p>`:`<p>${t("oc_none")}</p><p class="small">${t("oc_tipsCuadro")}</p>`}
+      ${rows.map((r,i)=>`<div class="cuarow"><input type="checkbox" data-i="${i}" ${r.off?"":"checked"} aria-label="✓"><input class="n" data-i="${i}" data-f="num" value="${esc(r.num)}"><input class="q" data-i="${i}" data-f="que" value="${esc(r.que)}"></div>`).join("")}
+      <button type="button" class="addrow" id="crAdd" style="margin-top:8px"><span class="plus" style="background:var(--c-cuadro)">${ic("plus")}</span>${t("oc_addRow")}</button>
+      ${raw&&raw.trim()?`<details><summary class="small">${t("oc_raw")}</summary><pre class="ocraw"></pre></details>`:""}
+      ${rows.length?`<button class="btn" id="crOk" style="margin-top:14px">${ic("check")} ${t("oc_addN").replace("{n}",rows.filter(r=>!r.off).length)}</button>`:""}
+      <button class="btn sec" id="crRe">${ic("camera")} ${t("oc_retry")}</button>
+      <button class="btn ghost" id="crNo" style="color:var(--gris)">${t("cancel")}</button></div></div>`;
+    const pre=l.querySelector(".ocraw"); if(pre) pre.textContent=raw.trim();
+    l.querySelectorAll(".cuarow input[type=checkbox]").forEach(cb=>cb.onchange=()=>{rows[+cb.dataset.i].off=!cb.checked;const b=document.getElementById("crOk");if(b)b.innerHTML=ic("check")+" "+t("oc_addN").replace("{n}",rows.filter(r=>!r.off).length);});
+    l.querySelectorAll(".cuarow input[data-f]").forEach(el=>el.oninput=()=>rows[+el.dataset.i][el.dataset.f]=el.value);
+    document.getElementById("crAdd").onclick=()=>{rows.push({num:String(rows.length+1),que:""});draw();};
+    document.getElementById("crNo").onclick=()=>l.innerHTML="";
+    document.getElementById("crRe").onclick=()=>{l.innerHTML="";leerCuadro();};
+    const ok=document.getElementById("crOk");
+    if(ok) ok.onclick=async()=>{const sel=rows.filter(r=>!r.off&&(r.que||"").trim());if(!sel.length)return;
+      const foto=await shrink(file,1200,.7);
+      sel.forEach((r,i)=>H().cuadro.push({id:uid(),num:String(r.num||"").trim(),que:r.que.trim(),...(i===0?{foto}:{})}));
+      persist();l.innerHTML="";toast(t("oc_added").replace("{n}",sel.length));render();};
+  };
+  draw();
+}
+
 /* ================= PLANO DE LA CASA ================= */
 const PIN_COL={agua:"#2F6F8F",luz:"#B7861F",gas:"#C0392B",termo:"#2F6F8F",calef:"#C8613A",otro:"#5E6963"};
 function pinInfo(h,p){
@@ -3550,12 +3879,17 @@ function seguroForm(){
     <div class="hint">${t("se_hint")}</div>
     <label>${t("se_foto")}</label><div class="photo-in" id="sph">${v.foto?`<img src="${img(v.foto)}">`:ic("camera")}<span>${v.foto?t("photoChange"):t("photo")}</span></div>
     <input type="file" accept="image/*" id="spf" style="display:none">
+    <button type="button" class="chip scanbtn" id="sScan" ${v.foto?"":"hidden"}>${ic("scan")} ${t("oc_readPol")}</button>
     <button class="btn" type="submit" style="margin-top:26px">${ic("check")} ${t("save")}</button>
     <button class="btn sec" type="button" id="scx">${t("cancel")}</button></form></main>`;
   F.forEach(([k])=>{document.getElementById("s_"+k).value=v[k]||"";});
   const ph=document.getElementById("sph"),pf=document.getElementById("spf");
   ph.onclick=()=>pf.click();
-  pf.onchange=async()=>{if(!pf.files[0])return;v.foto=await shrink(pf.files[0],1200,.7);ph.innerHTML=`<img src="${img(v.foto)}"><span>${t("photoChange")}</span>`;};
+  let polFile=null;
+  pf.onchange=async()=>{if(!pf.files[0])return;polFile=pf.files[0];v.foto=await shrink(pf.files[0],1200,.7);ph.innerHTML=`<img src="${img(v.foto)}"><span>${t("photoChange")}</span>`;document.getElementById("sScan").hidden=false;};
+  document.getElementById("sScan").onclick=async()=>{const d=await ocrRun(polFile||v.foto);if(!d)return;
+    const sug=parseSeguro(d.text||""),labels={};Object.keys(sug).forEach(k=>labels[k]=t("se_"+k));
+    sugSheet(sug,labels,o=>Object.entries(o).forEach(([k,x])=>{const el=document.getElementById("s_"+k);if(el)el.value=x;}),d.text);};
   document.getElementById("scx").onclick=back;
   document.getElementById("sf").onsubmit=e=>{e.preventDefault();
     F.forEach(([k])=>v[k]=document.getElementById("s_"+k).value.trim());

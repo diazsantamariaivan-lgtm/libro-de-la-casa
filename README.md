@@ -72,6 +72,12 @@ Mándales este mensaje por WhatsApp:
 
 ---
 
+## Novedades 1.4.0
+
+- **Leer fotos sin internet** (carpeta `ocr/`, Tesseract.js, licencia Apache 2.0): leer el cuadro eléctrico con una foto, placas y facturas de aparatos, pólizas del seguro, facturas y certificados de los trabajos.
+- **«Quién hizo qué»** une profesionales y trabajos/obras en un solo capítulo.
+- **Añadir trabajos a mano** (1.3.0).
+
 ## Novedades 1.2.0
 
 - **Plano de la casa** con chinchetas (llaves, cuadro, aparatos u otra cosa). En Emergencia se ve dónde está la llave.
