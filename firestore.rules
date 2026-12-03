@@ -1,0 +1,29 @@
+rules_version = '2';
+// Reglas de seguridad de El libro de la casa
+//  - Cada vivienda en la nube tiene un dueño (ownerUid). Solo él la lee o modifica.
+//  - Un huésped solo puede CREAR avisos (no puede leer los de otros ni nada del dueño).
+service cloud.firestore {
+  match /databases/{db}/documents {
+    match /casas/{casaId} {
+      allow create: if request.auth != null
+                    && request.resource.data.ownerUid == request.auth.uid;
+      allow read, delete: if request.auth != null
+                    && resource.data.ownerUid == request.auth.uid;
+      allow update: if request.auth != null
+                    && resource.data.ownerUid == request.auth.uid
+                    && request.resource.data.ownerUid == resource.data.ownerUid;
+
+      match /incidencias/{incId} {
+        allow create: if request.auth != null
+          && exists(/databases/$(db)/documents/casas/$(casaId))
+          && request.resource.data.keys().hasOnly(['cat','que','nombre','foto','lang','creada','recibida'])
+          && request.resource.data.que is string && request.resource.data.que.size() <= 1000
+          && (!('nombre' in request.resource.data) || request.resource.data.nombre.size() <= 80)
+          && (!('foto' in request.resource.data) || (request.resource.data.foto is string && request.resource.data.foto.size() < 400000))
+          && request.resource.data.recibida == false;
+        allow read, update, delete: if request.auth != null
+          && get(/databases/$(db)/documents/casas/$(casaId)).data.ownerUid == request.auth.uid;
+      }
+    }
+  }
+}

@@ -1,0 +1,3570 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1F3A34">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="description" content="El libro de la casa: llaves, cuadro eléctrico, garantías, revisiones y avisos de huéspedes. Tu casa, explicada.">
+<title>El libro de la casa</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%231F3A34'/%3E%3Crect x='170' y='266' width='172' height='140' rx='14' fill='%23F5EEDF'/%3E%3Cpolyline points='86,262 256,112 426,262' fill='none' stroke='%23C8613A' stroke-width='34' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M235 324h42v82l-21-17-21 17z' fill='%23E0A43B'/%3E%3C/svg%3E">
+<style>
+:root{
+  --cal:#F5F0E6; --papel:#FFFDF8; --tinta:#1E2B27; --gris:#5E6963; --linea:#E6DECD;
+  --pino:#1F3A34; --pino2:#2C5248; --teja:#C8613A; --miel:#E0A43B; --sos:#D32F2F;
+  --ok:#2E7D4F; --okbg:#E4F2E8; --av:#9A5B00; --avbg:#FFF1D9; --mal:#B3261E; --malbg:#FCE8E6;
+  --fs:19px; --serif:Georgia,"Noto Serif","Droid Serif",serif;
+  --c-puntos:#2F6F8F; --c-cuadro:#B7861F; --c-aparatos:#6B5B95; --c-pros:#3E7C59; --c-revs:#C8613A; --c-pasar:#1F3A34; --c-huesped:#2B7A78; --c-obras:#8A5A2B; --c-plano:#4F5FA8; --c-seguro:#9C3D5C; --c-inc:#B3261E;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--cal);color:var(--tinta);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:var(--fs);line-height:1.45}
+button{font-family:inherit;font-size:1em;color:inherit}
+svg.i{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.serif{font-family:var(--serif)}
+
+/* ---------- Cabecera ---------- */
+.top{display:flex;align-items:center;gap:10px;padding:14px 16px 6px;max-width:640px;margin:0 auto}
+.top .mark{width:44px;height:44px;flex:none}
+.top .ttl{flex:1;min-width:0}
+.top .ttl small{display:block;font-family:var(--serif);font-style:italic;color:var(--gris);font-size:.78em;line-height:1.1}
+.top .ttl b{font-family:var(--serif);font-size:1.25em;color:var(--pino);line-height:1.1}
+.ibtn{width:52px;height:52px;border-radius:16px;border:0;background:var(--papel);box-shadow:0 0 0 1px var(--linea);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--pino);flex:none}
+.pagehead{display:flex;align-items:center;gap:12px;padding:14px 16px 4px;max-width:640px;margin:0 auto}
+.pagehead h1{font-family:var(--serif);font-size:1.4em;margin:0;line-height:1.15;flex:1;color:var(--pino)}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--papel);border:1px solid var(--linea);border-radius:30px;padding:6px 12px;font-size:.8em;font-weight:600;color:var(--pino);cursor:pointer;margin-top:4px}
+
+main{padding:10px 16px 120px;max-width:640px;margin:0 auto}
+
+/* ---------- Tarjetas ---------- */
+.card{background:var(--papel);border:1px solid var(--linea);border-radius:22px;padding:18px}
+.status{display:flex;gap:14px;align-items:flex-start;margin-bottom:14px}
+.status .dot{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
+.status h2{margin:0;font-size:1.05em}
+.status p{margin:2px 0 0;color:var(--gris);font-size:.88em}
+.alert{display:flex;gap:10px;align-items:center;padding:12px 0;border-top:1px solid var(--linea);cursor:pointer;font-size:.92em}
+.alert:first-of-type{margin-top:10px}
+.alert .pill{width:10px;height:10px;border-radius:50%;flex:none}
+.alert span{flex:1}
+
+.progress{margin-bottom:22px;cursor:pointer}
+.progress .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.progress .pct{font-family:var(--serif);font-size:1.6em;color:var(--pino);font-weight:700}
+.bar{height:12px;background:#EEE7D8;border-radius:10px;overflow:hidden;margin:10px 0 12px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--miel),var(--teja));border-radius:10px}
+.next{display:flex;gap:10px;align-items:center;background:#FBF6EC;border-radius:14px;padding:12px;font-weight:600;color:var(--pino);font-size:.92em}
+
+.sect-title{font-family:var(--serif);font-size:1.15em;color:var(--pino);margin:6px 2px 12px}
+.chapters{display:flex;flex-direction:column;gap:10px}
+.chap{display:flex;align-items:center;gap:14px;background:var(--papel);border:1px solid var(--linea);border-radius:20px;padding:14px;cursor:pointer;text-align:left;width:100%}
+.chap .ico{width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;flex:none}
+.chap .ico svg{width:28px;height:28px}
+.chap .txt{flex:1;min-width:0}
+.chap .num{font-size:.7em;letter-spacing:1.2px;text-transform:uppercase;color:var(--gris);font-weight:700}
+.chap .name{font-weight:700;font-size:1.02em;line-height:1.2}
+.chap .desc{color:var(--gris);font-size:.82em}
+.count{min-width:34px;height:34px;padding:0 8px;border-radius:17px;background:#F1EBDD;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85em;color:var(--pino)}
+
+/* ---------- Barra emergencia ---------- */
+.sosbar{position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(245,240,230,0),var(--cal) 35%);z-index:10}
+.sosbar button{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:608px;margin:0 auto;height:64px;border:0;border-radius:20px;background:var(--sos);color:#fff;font-weight:800;font-size:1.08em;letter-spacing:.6px;box-shadow:0 6px 18px rgba(211,47,47,.35);cursor:pointer}
+
+/* ---------- Listas ---------- */
+.addrow{display:flex;align-items:center;gap:12px;width:100%;border:2px dashed #CFC4AC;background:transparent;border-radius:20px;padding:16px;font-weight:700;color:var(--pino);cursor:pointer;margin-bottom:14px;text-align:left}
+.addrow .plus{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#fff;flex:none}
+.list{display:flex;flex-direction:column;gap:10px}
+.item{display:flex;gap:14px;align-items:center;background:var(--papel);border:1px solid var(--linea);border-radius:20px;padding:12px;cursor:pointer;text-align:left;width:100%}
+.item img,.item .ph{width:68px;height:68px;border-radius:14px;object-fit:cover;flex:none}
+.item .ph{display:flex;align-items:center;justify-content:center}
+.item .ph svg{width:30px;height:30px}
+.item .t{font-weight:700;line-height:1.25}
+.item .s{color:var(--gris);font-size:.84em;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.badge{display:inline-block;font-size:.74em;padding:4px 10px;border-radius:20px;font-weight:700;margin-top:6px}
+.b-ok{background:var(--okbg);color:var(--ok)} .b-av{background:var(--avbg);color:var(--av)} .b-mal{background:var(--malbg);color:var(--mal)}
+.empty{text-align:center;color:var(--gris);padding:26px 16px}
+.empty .big{width:84px;height:84px;border-radius:26px;margin:0 auto 14px;display:flex;align-items:center;justify-content:center}
+.empty .big svg{width:40px;height:40px}
+.empty h3{font-family:var(--serif);color:var(--tinta);margin:0 0 6px}
+
+/* ---------- Detalle ---------- */
+.hero{width:100%;border-radius:22px;display:block;margin-bottom:14px;max-height:340px;object-fit:cover}
+.kv{background:var(--papel);border:1px solid var(--linea);border-radius:20px;padding:4px 16px}
+.kv div{padding:12px 0;border-bottom:1px solid var(--linea)} .kv div:last-child{border:0}
+.kv b{display:block;font-size:.72em;color:var(--gris);font-weight:700;text-transform:uppercase;letter-spacing:.8px;margin-bottom:2px}
+
+/* ---------- Botones ---------- */
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:0;border-radius:18px;min-height:60px;padding:14px;font-weight:700;cursor:pointer;margin-top:10px;background:var(--pino);color:#fff;text-decoration:none}
+.btn.sec{background:#EAE3D3;color:var(--tinta)} .btn.ghost{background:transparent;color:var(--mal)} .btn.miel{background:var(--miel);color:#2A1E05} .btn.sos{background:var(--sos)}
+
+/* ---------- Formularios ---------- */
+label{display:block;font-weight:700;margin:18px 2px 8px;font-size:.92em}
+input,select,textarea{width:100%;font-size:1em;padding:16px;border-radius:16px;border:2px solid var(--linea);background:var(--papel);color:var(--tinta);font-family:inherit;-webkit-appearance:none;appearance:none}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%231F3A34' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--pino2);box-shadow:0 0 0 4px rgba(44,82,72,.12)}
+textarea{min-height:100px}
+.photo-in{border:2px dashed #CFC4AC;border-radius:18px;padding:22px;text-align:center;background:var(--papel);cursor:pointer;color:var(--pino);font-weight:700;display:flex;flex-direction:column;align-items:center;gap:8px}
+.photo-in img{max-width:100%;max-height:240px;border-radius:12px}
+.hint{color:var(--gris);font-size:.8em;margin:6px 2px 0}
+
+/* ---------- Emergencia ---------- */
+.ehead{background:var(--sos);color:#fff;padding:18px 16px 22px}
+.ehead .in{max-width:608px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.ehead h1{font-family:var(--serif);margin:0;font-size:1.45em;flex:1}
+.ehead .ibtn{background:rgba(255,255,255,.16);box-shadow:none;color:#fff}
+.egrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.ebtn{border:0;border-radius:22px;padding:18px 12px;min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-weight:800;cursor:pointer;background:var(--papel);box-shadow:0 0 0 2px var(--linea)}
+.ebtn .c{width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff}
+.ebtn .c svg{width:30px;height:30px}
+.steps{counter-reset:s;list-style:none;margin:0;padding:0}
+.steps li{counter-increment:s;display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--linea)}
+.steps li:last-child{border:0}
+.steps li::before{content:counter(s);width:36px;height:36px;border-radius:50%;background:var(--sos);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none}
+.where img{width:100%;border-radius:16px;margin:8px 0}
+
+/* ---------- Bienvenida ---------- */
+.welcome{min-height:100vh;background:var(--pino);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:32px 24px}
+.welcome .in{max-width:480px;margin:0 auto;width:100%}
+.welcome svg.logo{width:112px;height:112px;border-radius:28px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.welcome h1{font-family:var(--serif);font-size:2.1em;line-height:1.05;margin:26px 0 10px}
+.welcome h1 small{display:block;font-style:italic;font-weight:400;font-size:.5em;opacity:.8;margin-bottom:4px}
+.welcome p{opacity:.85;margin:0 0 26px}
+.welcome label{color:#fff}
+.welcome input{background:#fff}
+.welcome .btn{background:var(--miel);color:#2A1E05;margin-top:16px}
+
+/* ---------- Ajustes / PRO ---------- */
+.seg{display:flex;gap:8px}
+.seg button{flex:1;min-height:56px;border-radius:14px;border:2px solid var(--linea);background:var(--papel);font-weight:700;cursor:pointer;font-size:.92em}
+.seg button.on{border-color:var(--pino);background:#E5EEE9;color:var(--pino)}
+.pro{background:var(--pino);color:#fff;border-radius:24px;padding:20px;margin-top:24px;position:relative;overflow:hidden}
+.pro::after{content:"";position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:rgba(224,164,59,.18)}
+.pro h3{font-family:var(--serif);margin:0 0 4px;font-size:1.3em}
+.pro ul{margin:12px 0 4px;padding:0;list-style:none}
+.pro li{display:flex;gap:10px;padding:6px 0;font-size:.92em}
+.pro li svg{color:var(--miel)}
+.modal{position:fixed;inset:0;background:rgba(20,30,27,.55);display:flex;align-items:flex-end;justify-content:center;z-index:30}
+.sheet{background:var(--cal);width:100%;max-width:640px;border-radius:28px 28px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto}
+.sheet .pro{margin-top:0}
+.toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--tinta);color:#fff;padding:12px 20px;border-radius:30px;z-index:40;font-size:.9em;display:flex;gap:8px;align-items:center}
+.small{font-size:.84em;color:var(--gris)}
+
+.guest{min-height:100vh}
+.ghero{background:var(--pino);color:#fff;padding:22px 18px 26px}
+.ghero .in{max-width:608px;margin:0 auto}
+.ghero svg.logo{width:52px;height:52px;border-radius:14px}
+.ghero h1{font-family:var(--serif);margin:14px 0 4px;font-size:1.6em;line-height:1.1}
+.ghero p{margin:0;opacity:.85}
+.gsec{margin-top:12px}
+.gsec h3{display:flex;align-items:center;gap:10px;margin:0 0 6px;font-size:1em}
+.gsec h3 .d{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--c-huesped) 14%,white);color:var(--c-huesped)}
+.gsec p{margin:0;white-space:pre-line}
+.wifi{display:flex;gap:10px;align-items:center;justify-content:space-between;background:#F4EFE3;border-radius:14px;padding:12px 14px;margin-top:8px;font-family:ui-monospace,monospace;font-size:1.05em;word-break:break-all}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cats button{min-height:64px;border-radius:16px;border:2px solid var(--linea);background:var(--papel);font-weight:700;cursor:pointer;padding:10px}
+.cats button.on{border-color:var(--c-inc);background:var(--malbg);color:var(--c-inc)}
+.qrbox{background:#fff;border-radius:22px;padding:18px;text-align:center;border:1px solid var(--linea)}
+.qrbox svg{width:100%;max-width:280px;height:auto}
+.poster{background:#fff;color:#1E2B27;text-align:center;padding:28px 22px;border-radius:24px}
+.poster h2{font-family:var(--serif);font-size:1.6em;margin:10px 0 4px;color:#1F3A34}
+.poster .qr svg{width:240px;height:240px}
+.poster .langs{font-size:.85em;color:#5E6963;margin-top:6px}
+@media print{body>*:not(#layer){display:none!important}.modal{position:static;background:none}.sheet{max-height:none;padding:0;background:#fff}.noprint{display:none!important}.poster{border:0}}
+
+/* ---------- Plano ---------- */
+.planbar{display:flex;gap:8px;align-items:center}
+.planbar .chip{margin:0;min-height:48px;min-width:48px;justify-content:center;font-size:.9em}
+.chip.on{background:var(--pino);color:#fff;border-color:var(--pino)}
+.planbox{overflow:auto;border-radius:18px;border:1px solid var(--linea);background:#fff;-webkit-overflow-scrolling:touch}
+.plan{position:relative;min-width:100%}
+.plan img{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}
+.plan .grid{aspect-ratio:4/3;background-color:#FBF8F1;background-image:linear-gradient(#E6DECD 1px,transparent 1px),linear-gradient(90deg,#E6DECD 1px,transparent 1px);background-size:24px 24px}
+.plan.placing{cursor:crosshair;outline:4px dashed var(--miel);outline-offset:-4px}
+.pin{position:absolute;width:40px;height:40px;transform:translate(-50%,calc(-100% - 8px));border:0;padding:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.pin::before{content:"";position:absolute;inset:0;background:var(--pc);border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.35)}
+.pin svg{position:relative;width:20px;height:20px;color:#fff}
+.pin b{position:relative;color:#fff;font-size:15px}
+.pin.focus{animation:pinpulse 1.1s ease-in-out infinite;z-index:2}
+@keyframes pinpulse{50%{transform:translate(-50%,calc(-100% - 8px)) scale(1.3)}}
+@media (prefers-reduced-motion:reduce){.pin.focus{animation:none}}
+.plan:has(.pin.focus) .pin:not(.focus){opacity:.35}
+/* ---------- Libro en PDF ---------- */
+.pdoc{background:#fff;color:#1E2B27;font-size:15px;line-height:1.45;padding:20px;border-radius:16px;margin-top:10px}
+.pdoc h1{font-family:var(--serif);font-size:40px;margin:0;color:#1F3A34;line-height:1}
+.pdoc h2{font-family:var(--serif);font-size:21px;color:#1F3A34;border-bottom:2px solid #C8613A;padding-bottom:4px;margin:26px 0 10px;break-after:avoid}
+.pdoc h3{font-size:16px;margin:14px 0 6px}
+.pcover{text-align:center;padding:24px 0 10px}.pname{font-size:22px;font-weight:700;margin:12px 0 4px}
+.pg{color:#5E6963;font-size:.9em}
+.pt{width:100%;border-collapse:collapse;font-size:13px;margin:6px 0}.pt th{text-align:left;background:#F5F0E6;padding:6px}.pt td{border-bottom:1px solid #E6DECD;padding:6px;vertical-align:top}
+.pk{display:flex;gap:12px;margin:10px 0;break-inside:avoid}.pk img{width:130px;height:98px;object-fit:cover;border-radius:8px;flex:none}
+.pbox{background:#F7F1F3;border-left:4px solid var(--c-seguro);padding:10px 12px;border-radius:8px;margin:6px 0 10px}
+.pplan{break-inside:avoid}.plist{columns:2;font-size:13px;margin:8px 0}
+.pobra{break-inside:avoid-page}.pfoot{text-align:center;color:#5E6963;font-size:12px;margin-top:28px}
+@page{margin:14mm}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .pdoc{padding:0;border-radius:0;font-size:11pt;margin:0}.pcover{padding-top:55mm;page-break-after:always}
+  html,body{background:#fff!important}.modal{display:block!important;padding:0!important}.sheet.pdfsheet{max-width:none!important;width:100%!important;margin:0!important;border-radius:0!important;background:#fff!important;padding:0!important}.pin.focus{animation:none}.planbox{overflow:visible}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="layer"></div>
+<script src="config.js"></script>
+
+<script>
+/* qrcode-generator 1.4.4 · (c) Kazuhiko Arase · MIT License */
+//---------------------------------------------------------------------
+//
+// QR Code Generator for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//  http://www.opensource.org/licenses/mit-license.php
+//
+// The word 'QR Code' is registered trademark of
+// DENSO WAVE INCORPORATED
+//  http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+
+var qrcode = function() {
+
+  //---------------------------------------------------------------------
+  // qrcode
+  //---------------------------------------------------------------------
+
+  /**
+   * qrcode
+   * @param typeNumber 1 to 40
+   * @param errorCorrectionLevel 'L','M','Q','H'
+   */
+  var qrcode = function(typeNumber, errorCorrectionLevel) {
+
+    var PAD0 = 0xEC;
+    var PAD1 = 0x11;
+
+    var _typeNumber = typeNumber;
+    var _errorCorrectionLevel = QRErrorCorrectionLevel[errorCorrectionLevel];
+    var _modules = null;
+    var _moduleCount = 0;
+    var _dataCache = null;
+    var _dataList = [];
+
+    var _this = {};
+
+    var makeImpl = function(test, maskPattern) {
+
+      _moduleCount = _typeNumber * 4 + 17;
+      _modules = function(moduleCount) {
+        var modules = new Array(moduleCount);
+        for (var row = 0; row < moduleCount; row += 1) {
+          modules[row] = new Array(moduleCount);
+          for (var col = 0; col < moduleCount; col += 1) {
+            modules[row][col] = null;
+          }
+        }
+        return modules;
+      }(_moduleCount);
+
+      setupPositionProbePattern(0, 0);
+      setupPositionProbePattern(_moduleCount - 7, 0);
+      setupPositionProbePattern(0, _moduleCount - 7);
+      setupPositionAdjustPattern();
+      setupTimingPattern();
+      setupTypeInfo(test, maskPattern);
+
+      if (_typeNumber >= 7) {
+        setupTypeNumber(test);
+      }
+
+      if (_dataCache == null) {
+        _dataCache = createData(_typeNumber, _errorCorrectionLevel, _dataList);
+      }
+
+      mapData(_dataCache, maskPattern);
+    };
+
+    var setupPositionProbePattern = function(row, col) {
+
+      for (var r = -1; r <= 7; r += 1) {
+
+        if (row + r <= -1 || _moduleCount <= row + r) continue;
+
+        for (var c = -1; c <= 7; c += 1) {
+
+          if (col + c <= -1 || _moduleCount <= col + c) continue;
+
+          if ( (0 <= r && r <= 6 && (c == 0 || c == 6) )
+              || (0 <= c && c <= 6 && (r == 0 || r == 6) )
+              || (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+            _modules[row + r][col + c] = true;
+          } else {
+            _modules[row + r][col + c] = false;
+          }
+        }
+      }
+    };
+
+    var getBestMaskPattern = function() {
+
+      var minLostPoint = 0;
+      var pattern = 0;
+
+      for (var i = 0; i < 8; i += 1) {
+
+        makeImpl(true, i);
+
+        var lostPoint = QRUtil.getLostPoint(_this);
+
+        if (i == 0 || minLostPoint > lostPoint) {
+          minLostPoint = lostPoint;
+          pattern = i;
+        }
+      }
+
+      return pattern;
+    };
+
+    var setupTimingPattern = function() {
+
+      for (var r = 8; r < _moduleCount - 8; r += 1) {
+        if (_modules[r][6] != null) {
+          continue;
+        }
+        _modules[r][6] = (r % 2 == 0);
+      }
+
+      for (var c = 8; c < _moduleCount - 8; c += 1) {
+        if (_modules[6][c] != null) {
+          continue;
+        }
+        _modules[6][c] = (c % 2 == 0);
+      }
+    };
+
+    var setupPositionAdjustPattern = function() {
+
+      var pos = QRUtil.getPatternPosition(_typeNumber);
+
+      for (var i = 0; i < pos.length; i += 1) {
+
+        for (var j = 0; j < pos.length; j += 1) {
+
+          var row = pos[i];
+          var col = pos[j];
+
+          if (_modules[row][col] != null) {
+            continue;
+          }
+
+          for (var r = -2; r <= 2; r += 1) {
+
+            for (var c = -2; c <= 2; c += 1) {
+
+              if (r == -2 || r == 2 || c == -2 || c == 2
+                  || (r == 0 && c == 0) ) {
+                _modules[row + r][col + c] = true;
+              } else {
+                _modules[row + r][col + c] = false;
+              }
+            }
+          }
+        }
+      }
+    };
+
+    var setupTypeNumber = function(test) {
+
+      var bits = QRUtil.getBCHTypeNumber(_typeNumber);
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[Math.floor(i / 3)][i % 3 + _moduleCount - 8 - 3] = mod;
+      }
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[i % 3 + _moduleCount - 8 - 3][Math.floor(i / 3)] = mod;
+      }
+    };
+
+    var setupTypeInfo = function(test, maskPattern) {
+
+      var data = (_errorCorrectionLevel << 3) | maskPattern;
+      var bits = QRUtil.getBCHTypeInfo(data);
+
+      // vertical
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 6) {
+          _modules[i][8] = mod;
+        } else if (i < 8) {
+          _modules[i + 1][8] = mod;
+        } else {
+          _modules[_moduleCount - 15 + i][8] = mod;
+        }
+      }
+
+      // horizontal
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 8) {
+          _modules[8][_moduleCount - i - 1] = mod;
+        } else if (i < 9) {
+          _modules[8][15 - i - 1 + 1] = mod;
+        } else {
+          _modules[8][15 - i - 1] = mod;
+        }
+      }
+
+      // fixed module
+      _modules[_moduleCount - 8][8] = (!test);
+    };
+
+    var mapData = function(data, maskPattern) {
+
+      var inc = -1;
+      var row = _moduleCount - 1;
+      var bitIndex = 7;
+      var byteIndex = 0;
+      var maskFunc = QRUtil.getMaskFunction(maskPattern);
+
+      for (var col = _moduleCount - 1; col > 0; col -= 2) {
+
+        if (col == 6) col -= 1;
+
+        while (true) {
+
+          for (var c = 0; c < 2; c += 1) {
+
+            if (_modules[row][col - c] == null) {
+
+              var dark = false;
+
+              if (byteIndex < data.length) {
+                dark = ( ( (data[byteIndex] >>> bitIndex) & 1) == 1);
+              }
+
+              var mask = maskFunc(row, col - c);
+
+              if (mask) {
+                dark = !dark;
+              }
+
+              _modules[row][col - c] = dark;
+              bitIndex -= 1;
+
+              if (bitIndex == -1) {
+                byteIndex += 1;
+                bitIndex = 7;
+              }
+            }
+          }
+
+          row += inc;
+
+          if (row < 0 || _moduleCount <= row) {
+            row -= inc;
+            inc = -inc;
+            break;
+          }
+        }
+      }
+    };
+
+    var createBytes = function(buffer, rsBlocks) {
+
+      var offset = 0;
+
+      var maxDcCount = 0;
+      var maxEcCount = 0;
+
+      var dcdata = new Array(rsBlocks.length);
+      var ecdata = new Array(rsBlocks.length);
+
+      for (var r = 0; r < rsBlocks.length; r += 1) {
+
+        var dcCount = rsBlocks[r].dataCount;
+        var ecCount = rsBlocks[r].totalCount - dcCount;
+
+        maxDcCount = Math.max(maxDcCount, dcCount);
+        maxEcCount = Math.max(maxEcCount, ecCount);
+
+        dcdata[r] = new Array(dcCount);
+
+        for (var i = 0; i < dcdata[r].length; i += 1) {
+          dcdata[r][i] = 0xff & buffer.getBuffer()[i + offset];
+        }
+        offset += dcCount;
+
+        var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+        var rawPoly = qrPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+        var modPoly = rawPoly.mod(rsPoly);
+        ecdata[r] = new Array(rsPoly.getLength() - 1);
+        for (var i = 0; i < ecdata[r].length; i += 1) {
+          var modIndex = i + modPoly.getLength() - ecdata[r].length;
+          ecdata[r][i] = (modIndex >= 0)? modPoly.getAt(modIndex) : 0;
+        }
+      }
+
+      var totalCodeCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalCodeCount += rsBlocks[i].totalCount;
+      }
+
+      var data = new Array(totalCodeCount);
+      var index = 0;
+
+      for (var i = 0; i < maxDcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < dcdata[r].length) {
+            data[index] = dcdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      for (var i = 0; i < maxEcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < ecdata[r].length) {
+            data[index] = ecdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      return data;
+    };
+
+    var createData = function(typeNumber, errorCorrectionLevel, dataList) {
+
+      var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectionLevel);
+
+      var buffer = qrBitBuffer();
+
+      for (var i = 0; i < dataList.length; i += 1) {
+        var data = dataList[i];
+        buffer.put(data.getMode(), 4);
+        buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+        data.write(buffer);
+      }
+
+      // calc num max data.
+      var totalDataCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalDataCount += rsBlocks[i].dataCount;
+      }
+
+      if (buffer.getLengthInBits() > totalDataCount * 8) {
+        throw 'code length overflow. ('
+          + buffer.getLengthInBits()
+          + '>'
+          + totalDataCount * 8
+          + ')';
+      }
+
+      // end code
+      if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+        buffer.put(0, 4);
+      }
+
+      // padding
+      while (buffer.getLengthInBits() % 8 != 0) {
+        buffer.putBit(false);
+      }
+
+      // padding
+      while (true) {
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD0, 8);
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD1, 8);
+      }
+
+      return createBytes(buffer, rsBlocks);
+    };
+
+    _this.addData = function(data, mode) {
+
+      mode = mode || 'Byte';
+
+      var newData = null;
+
+      switch(mode) {
+      case 'Numeric' :
+        newData = qrNumber(data);
+        break;
+      case 'Alphanumeric' :
+        newData = qrAlphaNum(data);
+        break;
+      case 'Byte' :
+        newData = qr8BitByte(data);
+        break;
+      case 'Kanji' :
+        newData = qrKanji(data);
+        break;
+      default :
+        throw 'mode:' + mode;
+      }
+
+      _dataList.push(newData);
+      _dataCache = null;
+    };
+
+    _this.isDark = function(row, col) {
+      if (row < 0 || _moduleCount <= row || col < 0 || _moduleCount <= col) {
+        throw row + ',' + col;
+      }
+      return _modules[row][col];
+    };
+
+    _this.getModuleCount = function() {
+      return _moduleCount;
+    };
+
+    _this.make = function() {
+      if (_typeNumber < 1) {
+        var typeNumber = 1;
+
+        for (; typeNumber < 40; typeNumber++) {
+          var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, _errorCorrectionLevel);
+          var buffer = qrBitBuffer();
+
+          for (var i = 0; i < _dataList.length; i++) {
+            var data = _dataList[i];
+            buffer.put(data.getMode(), 4);
+            buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+            data.write(buffer);
+          }
+
+          var totalDataCount = 0;
+          for (var i = 0; i < rsBlocks.length; i++) {
+            totalDataCount += rsBlocks[i].dataCount;
+          }
+
+          if (buffer.getLengthInBits() <= totalDataCount * 8) {
+            break;
+          }
+        }
+
+        _typeNumber = typeNumber;
+      }
+
+      makeImpl(false, getBestMaskPattern() );
+    };
+
+    _this.createTableTag = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var qrHtml = '';
+
+      qrHtml += '<table style="';
+      qrHtml += ' border-width: 0px; border-style: none;';
+      qrHtml += ' border-collapse: collapse;';
+      qrHtml += ' padding: 0px; margin: ' + margin + 'px;';
+      qrHtml += '">';
+      qrHtml += '<tbody>';
+
+      for (var r = 0; r < _this.getModuleCount(); r += 1) {
+
+        qrHtml += '<tr>';
+
+        for (var c = 0; c < _this.getModuleCount(); c += 1) {
+          qrHtml += '<td style="';
+          qrHtml += ' border-width: 0px; border-style: none;';
+          qrHtml += ' border-collapse: collapse;';
+          qrHtml += ' padding: 0px; margin: 0px;';
+          qrHtml += ' width: ' + cellSize + 'px;';
+          qrHtml += ' height: ' + cellSize + 'px;';
+          qrHtml += ' background-color: ';
+          qrHtml += _this.isDark(r, c)? '#000000' : '#ffffff';
+          qrHtml += ';';
+          qrHtml += '"/>';
+        }
+
+        qrHtml += '</tr>';
+      }
+
+      qrHtml += '</tbody>';
+      qrHtml += '</table>';
+
+      return qrHtml;
+    };
+
+    _this.createSvgTag = function(cellSize, margin, alt, title) {
+
+      var opts = {};
+      if (typeof arguments[0] == 'object') {
+        // Called by options.
+        opts = arguments[0];
+        // overwrite cellSize and margin.
+        cellSize = opts.cellSize;
+        margin = opts.margin;
+        alt = opts.alt;
+        title = opts.title;
+      }
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      // Compose alt property surrogate
+      alt = (typeof alt === 'string') ? {text: alt} : alt || {};
+      alt.text = alt.text || null;
+      alt.id = (alt.text) ? alt.id || 'qrcode-description' : null;
+
+      // Compose title property surrogate
+      title = (typeof title === 'string') ? {text: title} : title || {};
+      title.text = title.text || null;
+      title.id = (title.text) ? title.id || 'qrcode-title' : null;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var c, mc, r, mr, qrSvg='', rect;
+
+      rect = 'l' + cellSize + ',0 0,' + cellSize +
+        ' -' + cellSize + ',0 0,-' + cellSize + 'z ';
+
+      qrSvg += '<svg version="1.1" xmlns="http://www.w3.org/2000/svg"';
+      qrSvg += !opts.scalable ? ' width="' + size + 'px" height="' + size + 'px"' : '';
+      qrSvg += ' viewBox="0 0 ' + size + ' ' + size + '" ';
+      qrSvg += ' preserveAspectRatio="xMinYMin meet"';
+      qrSvg += (title.text || alt.text) ? ' role="img" aria-labelledby="' +
+          escapeXml([title.id, alt.id].join(' ').trim() ) + '"' : '';
+      qrSvg += '>';
+      qrSvg += (title.text) ? '<title id="' + escapeXml(title.id) + '">' +
+          escapeXml(title.text) + '</title>' : '';
+      qrSvg += (alt.text) ? '<description id="' + escapeXml(alt.id) + '">' +
+          escapeXml(alt.text) + '</description>' : '';
+      qrSvg += '<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>';
+      qrSvg += '<path d="';
+
+      for (r = 0; r < _this.getModuleCount(); r += 1) {
+        mr = r * cellSize + margin;
+        for (c = 0; c < _this.getModuleCount(); c += 1) {
+          if (_this.isDark(r, c) ) {
+            mc = c*cellSize+margin;
+            qrSvg += 'M' + mc + ',' + mr + rect;
+          }
+        }
+      }
+
+      qrSvg += '" stroke="transparent" fill="black"/>';
+      qrSvg += '</svg>';
+
+      return qrSvg;
+    };
+
+    _this.createDataURL = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      return createDataURL(size, size, function(x, y) {
+        if (min <= x && x < max && min <= y && y < max) {
+          var c = Math.floor( (x - min) / cellSize);
+          var r = Math.floor( (y - min) / cellSize);
+          return _this.isDark(r, c)? 0 : 1;
+        } else {
+          return 1;
+        }
+      } );
+    };
+
+    _this.createImgTag = function(cellSize, margin, alt) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+
+      var img = '';
+      img += '<img';
+      img += '\u0020src="';
+      img += _this.createDataURL(cellSize, margin);
+      img += '"';
+      img += '\u0020width="';
+      img += size;
+      img += '"';
+      img += '\u0020height="';
+      img += size;
+      img += '"';
+      if (alt) {
+        img += '\u0020alt="';
+        img += escapeXml(alt);
+        img += '"';
+      }
+      img += '/>';
+
+      return img;
+    };
+
+    var escapeXml = function(s) {
+      var escaped = '';
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charAt(i);
+        switch(c) {
+        case '<': escaped += '&lt;'; break;
+        case '>': escaped += '&gt;'; break;
+        case '&': escaped += '&amp;'; break;
+        case '"': escaped += '&quot;'; break;
+        default : escaped += c; break;
+        }
+      }
+      return escaped;
+    };
+
+    var _createHalfASCII = function(margin) {
+      var cellSize = 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r1, r2, p;
+
+      var blocks = {
+        '██': '█',
+        '█ ': '▀',
+        ' █': '▄',
+        '  ': ' '
+      };
+
+      var blocksLastLineNoMargin = {
+        '██': '▀',
+        '█ ': '▀',
+        ' █': ' ',
+        '  ': ' '
+      };
+
+      var ascii = '';
+      for (y = 0; y < size; y += 2) {
+        r1 = Math.floor((y - min) / cellSize);
+        r2 = Math.floor((y + 1 - min) / cellSize);
+        for (x = 0; x < size; x += 1) {
+          p = '█';
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r1, Math.floor((x - min) / cellSize))) {
+            p = ' ';
+          }
+
+          if (min <= x && x < max && min <= y+1 && y+1 < max && _this.isDark(r2, Math.floor((x - min) / cellSize))) {
+            p += ' ';
+          }
+          else {
+            p += '█';
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          ascii += (margin < 1 && y+1 >= max) ? blocksLastLineNoMargin[p] : blocks[p];
+        }
+
+        ascii += '\n';
+      }
+
+      if (size % 2 && margin > 0) {
+        return ascii.substring(0, ascii.length - size - 1) + Array(size+1).join('▀');
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.createASCII = function(cellSize, margin) {
+      cellSize = cellSize || 1;
+
+      if (cellSize < 2) {
+        return _createHalfASCII(margin);
+      }
+
+      cellSize -= 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r, p;
+
+      var white = Array(cellSize+1).join('██');
+      var black = Array(cellSize+1).join('  ');
+
+      var ascii = '';
+      var line = '';
+      for (y = 0; y < size; y += 1) {
+        r = Math.floor( (y - min) / cellSize);
+        line = '';
+        for (x = 0; x < size; x += 1) {
+          p = 1;
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r, Math.floor((x - min) / cellSize))) {
+            p = 0;
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          line += p ? white : black;
+        }
+
+        for (r = 0; r < cellSize; r += 1) {
+          ascii += line + '\n';
+        }
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.renderTo2dContext = function(context, cellSize) {
+      cellSize = cellSize || 2;
+      var length = _this.getModuleCount();
+      for (var row = 0; row < length; row++) {
+        for (var col = 0; col < length; col++) {
+          context.fillStyle = _this.isDark(row, col) ? 'black' : 'white';
+          context.fillRect(row * cellSize, col * cellSize, cellSize, cellSize);
+        }
+      }
+    }
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrcode.stringToBytes
+  //---------------------------------------------------------------------
+
+  qrcode.stringToBytesFuncs = {
+    'default' : function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        bytes.push(c & 0xff);
+      }
+      return bytes;
+    }
+  };
+
+  qrcode.stringToBytes = qrcode.stringToBytesFuncs['default'];
+
+  //---------------------------------------------------------------------
+  // qrcode.createStringToBytes
+  //---------------------------------------------------------------------
+
+  /**
+   * @param unicodeData base64 string of byte array.
+   * [16bit Unicode],[16bit Bytes], ...
+   * @param numChars
+   */
+  qrcode.createStringToBytes = function(unicodeData, numChars) {
+
+    // create conversion map.
+
+    var unicodeMap = function() {
+
+      var bin = base64DecodeInputStream(unicodeData);
+      var read = function() {
+        var b = bin.read();
+        if (b == -1) throw 'eof';
+        return b;
+      };
+
+      var count = 0;
+      var unicodeMap = {};
+      while (true) {
+        var b0 = bin.read();
+        if (b0 == -1) break;
+        var b1 = read();
+        var b2 = read();
+        var b3 = read();
+        var k = String.fromCharCode( (b0 << 8) | b1);
+        var v = (b2 << 8) | b3;
+        unicodeMap[k] = v;
+        count += 1;
+      }
+      if (count != numChars) {
+        throw count + ' != ' + numChars;
+      }
+
+      return unicodeMap;
+    }();
+
+    var unknownChar = '?'.charCodeAt(0);
+
+    return function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        if (c < 128) {
+          bytes.push(c);
+        } else {
+          var b = unicodeMap[s.charAt(i)];
+          if (typeof b == 'number') {
+            if ( (b & 0xff) == b) {
+              // 1byte
+              bytes.push(b);
+            } else {
+              // 2bytes
+              bytes.push(b >>> 8);
+              bytes.push(b & 0xff);
+            }
+          } else {
+            bytes.push(unknownChar);
+          }
+        }
+      }
+      return bytes;
+    };
+  };
+
+  //---------------------------------------------------------------------
+  // QRMode
+  //---------------------------------------------------------------------
+
+  var QRMode = {
+    MODE_NUMBER :    1 << 0,
+    MODE_ALPHA_NUM : 1 << 1,
+    MODE_8BIT_BYTE : 1 << 2,
+    MODE_KANJI :     1 << 3
+  };
+
+  //---------------------------------------------------------------------
+  // QRErrorCorrectionLevel
+  //---------------------------------------------------------------------
+
+  var QRErrorCorrectionLevel = {
+    L : 1,
+    M : 0,
+    Q : 3,
+    H : 2
+  };
+
+  //---------------------------------------------------------------------
+  // QRMaskPattern
+  //---------------------------------------------------------------------
+
+  var QRMaskPattern = {
+    PATTERN000 : 0,
+    PATTERN001 : 1,
+    PATTERN010 : 2,
+    PATTERN011 : 3,
+    PATTERN100 : 4,
+    PATTERN101 : 5,
+    PATTERN110 : 6,
+    PATTERN111 : 7
+  };
+
+  //---------------------------------------------------------------------
+  // QRUtil
+  //---------------------------------------------------------------------
+
+  var QRUtil = function() {
+
+    var PATTERN_POSITION_TABLE = [
+      [],
+      [6, 18],
+      [6, 22],
+      [6, 26],
+      [6, 30],
+      [6, 34],
+      [6, 22, 38],
+      [6, 24, 42],
+      [6, 26, 46],
+      [6, 28, 50],
+      [6, 30, 54],
+      [6, 32, 58],
+      [6, 34, 62],
+      [6, 26, 46, 66],
+      [6, 26, 48, 70],
+      [6, 26, 50, 74],
+      [6, 30, 54, 78],
+      [6, 30, 56, 82],
+      [6, 30, 58, 86],
+      [6, 34, 62, 90],
+      [6, 28, 50, 72, 94],
+      [6, 26, 50, 74, 98],
+      [6, 30, 54, 78, 102],
+      [6, 28, 54, 80, 106],
+      [6, 32, 58, 84, 110],
+      [6, 30, 58, 86, 114],
+      [6, 34, 62, 90, 118],
+      [6, 26, 50, 74, 98, 122],
+      [6, 30, 54, 78, 102, 126],
+      [6, 26, 52, 78, 104, 130],
+      [6, 30, 56, 82, 108, 134],
+      [6, 34, 60, 86, 112, 138],
+      [6, 30, 58, 86, 114, 142],
+      [6, 34, 62, 90, 118, 146],
+      [6, 30, 54, 78, 102, 126, 150],
+      [6, 24, 50, 76, 102, 128, 154],
+      [6, 28, 54, 80, 106, 132, 158],
+      [6, 32, 58, 84, 110, 136, 162],
+      [6, 26, 54, 82, 110, 138, 166],
+      [6, 30, 58, 86, 114, 142, 170]
+    ];
+    var G15 = (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0);
+    var G18 = (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0);
+    var G15_MASK = (1 << 14) | (1 << 12) | (1 << 10) | (1 << 4) | (1 << 1);
+
+    var _this = {};
+
+    var getBCHDigit = function(data) {
+      var digit = 0;
+      while (data != 0) {
+        digit += 1;
+        data >>>= 1;
+      }
+      return digit;
+    };
+
+    _this.getBCHTypeInfo = function(data) {
+      var d = data << 10;
+      while (getBCHDigit(d) - getBCHDigit(G15) >= 0) {
+        d ^= (G15 << (getBCHDigit(d) - getBCHDigit(G15) ) );
+      }
+      return ( (data << 10) | d) ^ G15_MASK;
+    };
+
+    _this.getBCHTypeNumber = function(data) {
+      var d = data << 12;
+      while (getBCHDigit(d) - getBCHDigit(G18) >= 0) {
+        d ^= (G18 << (getBCHDigit(d) - getBCHDigit(G18) ) );
+      }
+      return (data << 12) | d;
+    };
+
+    _this.getPatternPosition = function(typeNumber) {
+      return PATTERN_POSITION_TABLE[typeNumber - 1];
+    };
+
+    _this.getMaskFunction = function(maskPattern) {
+
+      switch (maskPattern) {
+
+      case QRMaskPattern.PATTERN000 :
+        return function(i, j) { return (i + j) % 2 == 0; };
+      case QRMaskPattern.PATTERN001 :
+        return function(i, j) { return i % 2 == 0; };
+      case QRMaskPattern.PATTERN010 :
+        return function(i, j) { return j % 3 == 0; };
+      case QRMaskPattern.PATTERN011 :
+        return function(i, j) { return (i + j) % 3 == 0; };
+      case QRMaskPattern.PATTERN100 :
+        return function(i, j) { return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 == 0; };
+      case QRMaskPattern.PATTERN101 :
+        return function(i, j) { return (i * j) % 2 + (i * j) % 3 == 0; };
+      case QRMaskPattern.PATTERN110 :
+        return function(i, j) { return ( (i * j) % 2 + (i * j) % 3) % 2 == 0; };
+      case QRMaskPattern.PATTERN111 :
+        return function(i, j) { return ( (i * j) % 3 + (i + j) % 2) % 2 == 0; };
+
+      default :
+        throw 'bad maskPattern:' + maskPattern;
+      }
+    };
+
+    _this.getErrorCorrectPolynomial = function(errorCorrectLength) {
+      var a = qrPolynomial([1], 0);
+      for (var i = 0; i < errorCorrectLength; i += 1) {
+        a = a.multiply(qrPolynomial([1, QRMath.gexp(i)], 0) );
+      }
+      return a;
+    };
+
+    _this.getLengthInBits = function(mode, type) {
+
+      if (1 <= type && type < 10) {
+
+        // 1 - 9
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 10;
+        case QRMode.MODE_ALPHA_NUM : return 9;
+        case QRMode.MODE_8BIT_BYTE : return 8;
+        case QRMode.MODE_KANJI     : return 8;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 27) {
+
+        // 10 - 26
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 12;
+        case QRMode.MODE_ALPHA_NUM : return 11;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 10;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 41) {
+
+        // 27 - 40
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 14;
+        case QRMode.MODE_ALPHA_NUM : return 13;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 12;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else {
+        throw 'type:' + type;
+      }
+    };
+
+    _this.getLostPoint = function(qrcode) {
+
+      var moduleCount = qrcode.getModuleCount();
+
+      var lostPoint = 0;
+
+      // LEVEL1
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount; col += 1) {
+
+          var sameCount = 0;
+          var dark = qrcode.isDark(row, col);
+
+          for (var r = -1; r <= 1; r += 1) {
+
+            if (row + r < 0 || moduleCount <= row + r) {
+              continue;
+            }
+
+            for (var c = -1; c <= 1; c += 1) {
+
+              if (col + c < 0 || moduleCount <= col + c) {
+                continue;
+              }
+
+              if (r == 0 && c == 0) {
+                continue;
+              }
+
+              if (dark == qrcode.isDark(row + r, col + c) ) {
+                sameCount += 1;
+              }
+            }
+          }
+
+          if (sameCount > 5) {
+            lostPoint += (3 + sameCount - 5);
+          }
+        }
+      };
+
+      // LEVEL2
+
+      for (var row = 0; row < moduleCount - 1; row += 1) {
+        for (var col = 0; col < moduleCount - 1; col += 1) {
+          var count = 0;
+          if (qrcode.isDark(row, col) ) count += 1;
+          if (qrcode.isDark(row + 1, col) ) count += 1;
+          if (qrcode.isDark(row, col + 1) ) count += 1;
+          if (qrcode.isDark(row + 1, col + 1) ) count += 1;
+          if (count == 0 || count == 4) {
+            lostPoint += 3;
+          }
+        }
+      }
+
+      // LEVEL3
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount - 6; col += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row, col + 1)
+              &&  qrcode.isDark(row, col + 2)
+              &&  qrcode.isDark(row, col + 3)
+              &&  qrcode.isDark(row, col + 4)
+              && !qrcode.isDark(row, col + 5)
+              &&  qrcode.isDark(row, col + 6) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount - 6; row += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row + 1, col)
+              &&  qrcode.isDark(row + 2, col)
+              &&  qrcode.isDark(row + 3, col)
+              &&  qrcode.isDark(row + 4, col)
+              && !qrcode.isDark(row + 5, col)
+              &&  qrcode.isDark(row + 6, col) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      // LEVEL4
+
+      var darkCount = 0;
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount; row += 1) {
+          if (qrcode.isDark(row, col) ) {
+            darkCount += 1;
+          }
+        }
+      }
+
+      var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+      lostPoint += ratio * 10;
+
+      return lostPoint;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // QRMath
+  //---------------------------------------------------------------------
+
+  var QRMath = function() {
+
+    var EXP_TABLE = new Array(256);
+    var LOG_TABLE = new Array(256);
+
+    // initialize tables
+    for (var i = 0; i < 8; i += 1) {
+      EXP_TABLE[i] = 1 << i;
+    }
+    for (var i = 8; i < 256; i += 1) {
+      EXP_TABLE[i] = EXP_TABLE[i - 4]
+        ^ EXP_TABLE[i - 5]
+        ^ EXP_TABLE[i - 6]
+        ^ EXP_TABLE[i - 8];
+    }
+    for (var i = 0; i < 255; i += 1) {
+      LOG_TABLE[EXP_TABLE[i] ] = i;
+    }
+
+    var _this = {};
+
+    _this.glog = function(n) {
+
+      if (n < 1) {
+        throw 'glog(' + n + ')';
+      }
+
+      return LOG_TABLE[n];
+    };
+
+    _this.gexp = function(n) {
+
+      while (n < 0) {
+        n += 255;
+      }
+
+      while (n >= 256) {
+        n -= 255;
+      }
+
+      return EXP_TABLE[n];
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrPolynomial
+  //---------------------------------------------------------------------
+
+  function qrPolynomial(num, shift) {
+
+    if (typeof num.length == 'undefined') {
+      throw num.length + '/' + shift;
+    }
+
+    var _num = function() {
+      var offset = 0;
+      while (offset < num.length && num[offset] == 0) {
+        offset += 1;
+      }
+      var _num = new Array(num.length - offset + shift);
+      for (var i = 0; i < num.length - offset; i += 1) {
+        _num[i] = num[i + offset];
+      }
+      return _num;
+    }();
+
+    var _this = {};
+
+    _this.getAt = function(index) {
+      return _num[index];
+    };
+
+    _this.getLength = function() {
+      return _num.length;
+    };
+
+    _this.multiply = function(e) {
+
+      var num = new Array(_this.getLength() + e.getLength() - 1);
+
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        for (var j = 0; j < e.getLength(); j += 1) {
+          num[i + j] ^= QRMath.gexp(QRMath.glog(_this.getAt(i) ) + QRMath.glog(e.getAt(j) ) );
+        }
+      }
+
+      return qrPolynomial(num, 0);
+    };
+
+    _this.mod = function(e) {
+
+      if (_this.getLength() - e.getLength() < 0) {
+        return _this;
+      }
+
+      var ratio = QRMath.glog(_this.getAt(0) ) - QRMath.glog(e.getAt(0) );
+
+      var num = new Array(_this.getLength() );
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        num[i] = _this.getAt(i);
+      }
+
+      for (var i = 0; i < e.getLength(); i += 1) {
+        num[i] ^= QRMath.gexp(QRMath.glog(e.getAt(i) ) + ratio);
+      }
+
+      // recursive call
+      return qrPolynomial(num, 0).mod(e);
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // QRRSBlock
+  //---------------------------------------------------------------------
+
+  var QRRSBlock = function() {
+
+    var RS_BLOCK_TABLE = [
+
+      // L
+      // M
+      // Q
+      // H
+
+      // 1
+      [1, 26, 19],
+      [1, 26, 16],
+      [1, 26, 13],
+      [1, 26, 9],
+
+      // 2
+      [1, 44, 34],
+      [1, 44, 28],
+      [1, 44, 22],
+      [1, 44, 16],
+
+      // 3
+      [1, 70, 55],
+      [1, 70, 44],
+      [2, 35, 17],
+      [2, 35, 13],
+
+      // 4
+      [1, 100, 80],
+      [2, 50, 32],
+      [2, 50, 24],
+      [4, 25, 9],
+
+      // 5
+      [1, 134, 108],
+      [2, 67, 43],
+      [2, 33, 15, 2, 34, 16],
+      [2, 33, 11, 2, 34, 12],
+
+      // 6
+      [2, 86, 68],
+      [4, 43, 27],
+      [4, 43, 19],
+      [4, 43, 15],
+
+      // 7
+      [2, 98, 78],
+      [4, 49, 31],
+      [2, 32, 14, 4, 33, 15],
+      [4, 39, 13, 1, 40, 14],
+
+      // 8
+      [2, 121, 97],
+      [2, 60, 38, 2, 61, 39],
+      [4, 40, 18, 2, 41, 19],
+      [4, 40, 14, 2, 41, 15],
+
+      // 9
+      [2, 146, 116],
+      [3, 58, 36, 2, 59, 37],
+      [4, 36, 16, 4, 37, 17],
+      [4, 36, 12, 4, 37, 13],
+
+      // 10
+      [2, 86, 68, 2, 87, 69],
+      [4, 69, 43, 1, 70, 44],
+      [6, 43, 19, 2, 44, 20],
+      [6, 43, 15, 2, 44, 16],
+
+      // 11
+      [4, 101, 81],
+      [1, 80, 50, 4, 81, 51],
+      [4, 50, 22, 4, 51, 23],
+      [3, 36, 12, 8, 37, 13],
+
+      // 12
+      [2, 116, 92, 2, 117, 93],
+      [6, 58, 36, 2, 59, 37],
+      [4, 46, 20, 6, 47, 21],
+      [7, 42, 14, 4, 43, 15],
+
+      // 13
+      [4, 133, 107],
+      [8, 59, 37, 1, 60, 38],
+      [8, 44, 20, 4, 45, 21],
+      [12, 33, 11, 4, 34, 12],
+
+      // 14
+      [3, 145, 115, 1, 146, 116],
+      [4, 64, 40, 5, 65, 41],
+      [11, 36, 16, 5, 37, 17],
+      [11, 36, 12, 5, 37, 13],
+
+      // 15
+      [5, 109, 87, 1, 110, 88],
+      [5, 65, 41, 5, 66, 42],
+      [5, 54, 24, 7, 55, 25],
+      [11, 36, 12, 7, 37, 13],
+
+      // 16
+      [5, 122, 98, 1, 123, 99],
+      [7, 73, 45, 3, 74, 46],
+      [15, 43, 19, 2, 44, 20],
+      [3, 45, 15, 13, 46, 16],
+
+      // 17
+      [1, 135, 107, 5, 136, 108],
+      [10, 74, 46, 1, 75, 47],
+      [1, 50, 22, 15, 51, 23],
+      [2, 42, 14, 17, 43, 15],
+
+      // 18
+      [5, 150, 120, 1, 151, 121],
+      [9, 69, 43, 4, 70, 44],
+      [17, 50, 22, 1, 51, 23],
+      [2, 42, 14, 19, 43, 15],
+
+      // 19
+      [3, 141, 113, 4, 142, 114],
+      [3, 70, 44, 11, 71, 45],
+      [17, 47, 21, 4, 48, 22],
+      [9, 39, 13, 16, 40, 14],
+
+      // 20
+      [3, 135, 107, 5, 136, 108],
+      [3, 67, 41, 13, 68, 42],
+      [15, 54, 24, 5, 55, 25],
+      [15, 43, 15, 10, 44, 16],
+
+      // 21
+      [4, 144, 116, 4, 145, 117],
+      [17, 68, 42],
+      [17, 50, 22, 6, 51, 23],
+      [19, 46, 16, 6, 47, 17],
+
+      // 22
+      [2, 139, 111, 7, 140, 112],
+      [17, 74, 46],
+      [7, 54, 24, 16, 55, 25],
+      [34, 37, 13],
+
+      // 23
+      [4, 151, 121, 5, 152, 122],
+      [4, 75, 47, 14, 76, 48],
+      [11, 54, 24, 14, 55, 25],
+      [16, 45, 15, 14, 46, 16],
+
+      // 24
+      [6, 147, 117, 4, 148, 118],
+      [6, 73, 45, 14, 74, 46],
+      [11, 54, 24, 16, 55, 25],
+      [30, 46, 16, 2, 47, 17],
+
+      // 25
+      [8, 132, 106, 4, 133, 107],
+      [8, 75, 47, 13, 76, 48],
+      [7, 54, 24, 22, 55, 25],
+      [22, 45, 15, 13, 46, 16],
+
+      // 26
+      [10, 142, 114, 2, 143, 115],
+      [19, 74, 46, 4, 75, 47],
+      [28, 50, 22, 6, 51, 23],
+      [33, 46, 16, 4, 47, 17],
+
+      // 27
+      [8, 152, 122, 4, 153, 123],
+      [22, 73, 45, 3, 74, 46],
+      [8, 53, 23, 26, 54, 24],
+      [12, 45, 15, 28, 46, 16],
+
+      // 28
+      [3, 147, 117, 10, 148, 118],
+      [3, 73, 45, 23, 74, 46],
+      [4, 54, 24, 31, 55, 25],
+      [11, 45, 15, 31, 46, 16],
+
+      // 29
+      [7, 146, 116, 7, 147, 117],
+      [21, 73, 45, 7, 74, 46],
+      [1, 53, 23, 37, 54, 24],
+      [19, 45, 15, 26, 46, 16],
+
+      // 30
+      [5, 145, 115, 10, 146, 116],
+      [19, 75, 47, 10, 76, 48],
+      [15, 54, 24, 25, 55, 25],
+      [23, 45, 15, 25, 46, 16],
+
+      // 31
+      [13, 145, 115, 3, 146, 116],
+      [2, 74, 46, 29, 75, 47],
+      [42, 54, 24, 1, 55, 25],
+      [23, 45, 15, 28, 46, 16],
+
+      // 32
+      [17, 145, 115],
+      [10, 74, 46, 23, 75, 47],
+      [10, 54, 24, 35, 55, 25],
+      [19, 45, 15, 35, 46, 16],
+
+      // 33
+      [17, 145, 115, 1, 146, 116],
+      [14, 74, 46, 21, 75, 47],
+      [29, 54, 24, 19, 55, 25],
+      [11, 45, 15, 46, 46, 16],
+
+      // 34
+      [13, 145, 115, 6, 146, 116],
+      [14, 74, 46, 23, 75, 47],
+      [44, 54, 24, 7, 55, 25],
+      [59, 46, 16, 1, 47, 17],
+
+      // 35
+      [12, 151, 121, 7, 152, 122],
+      [12, 75, 47, 26, 76, 48],
+      [39, 54, 24, 14, 55, 25],
+      [22, 45, 15, 41, 46, 16],
+
+      // 36
+      [6, 151, 121, 14, 152, 122],
+      [6, 75, 47, 34, 76, 48],
+      [46, 54, 24, 10, 55, 25],
+      [2, 45, 15, 64, 46, 16],
+
+      // 37
+      [17, 152, 122, 4, 153, 123],
+      [29, 74, 46, 14, 75, 47],
+      [49, 54, 24, 10, 55, 25],
+      [24, 45, 15, 46, 46, 16],
+
+      // 38
+      [4, 152, 122, 18, 153, 123],
+      [13, 74, 46, 32, 75, 47],
+      [48, 54, 24, 14, 55, 25],
+      [42, 45, 15, 32, 46, 16],
+
+      // 39
+      [20, 147, 117, 4, 148, 118],
+      [40, 75, 47, 7, 76, 48],
+      [43, 54, 24, 22, 55, 25],
+      [10, 45, 15, 67, 46, 16],
+
+      // 40
+      [19, 148, 118, 6, 149, 119],
+      [18, 75, 47, 31, 76, 48],
+      [34, 54, 24, 34, 55, 25],
+      [20, 45, 15, 61, 46, 16]
+    ];
+
+    var qrRSBlock = function(totalCount, dataCount) {
+      var _this = {};
+      _this.totalCount = totalCount;
+      _this.dataCount = dataCount;
+      return _this;
+    };
+
+    var _this = {};
+
+    var getRsBlockTable = function(typeNumber, errorCorrectionLevel) {
+
+      switch(errorCorrectionLevel) {
+      case QRErrorCorrectionLevel.L :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+      case QRErrorCorrectionLevel.M :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+      case QRErrorCorrectionLevel.Q :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+      case QRErrorCorrectionLevel.H :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+      default :
+        return undefined;
+      }
+    };
+
+    _this.getRSBlocks = function(typeNumber, errorCorrectionLevel) {
+
+      var rsBlock = getRsBlockTable(typeNumber, errorCorrectionLevel);
+
+      if (typeof rsBlock == 'undefined') {
+        throw 'bad rs block @ typeNumber:' + typeNumber +
+            '/errorCorrectionLevel:' + errorCorrectionLevel;
+      }
+
+      var length = rsBlock.length / 3;
+
+      var list = [];
+
+      for (var i = 0; i < length; i += 1) {
+
+        var count = rsBlock[i * 3 + 0];
+        var totalCount = rsBlock[i * 3 + 1];
+        var dataCount = rsBlock[i * 3 + 2];
+
+        for (var j = 0; j < count; j += 1) {
+          list.push(qrRSBlock(totalCount, dataCount) );
+        }
+      }
+
+      return list;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrBitBuffer
+  //---------------------------------------------------------------------
+
+  var qrBitBuffer = function() {
+
+    var _buffer = [];
+    var _length = 0;
+
+    var _this = {};
+
+    _this.getBuffer = function() {
+      return _buffer;
+    };
+
+    _this.getAt = function(index) {
+      var bufIndex = Math.floor(index / 8);
+      return ( (_buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+    };
+
+    _this.put = function(num, length) {
+      for (var i = 0; i < length; i += 1) {
+        _this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+      }
+    };
+
+    _this.getLengthInBits = function() {
+      return _length;
+    };
+
+    _this.putBit = function(bit) {
+
+      var bufIndex = Math.floor(_length / 8);
+      if (_buffer.length <= bufIndex) {
+        _buffer.push(0);
+      }
+
+      if (bit) {
+        _buffer[bufIndex] |= (0x80 >>> (_length % 8) );
+      }
+
+      _length += 1;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrNumber
+  //---------------------------------------------------------------------
+
+  var qrNumber = function(data) {
+
+    var _mode = QRMode.MODE_NUMBER;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _data;
+
+      var i = 0;
+
+      while (i + 2 < data.length) {
+        buffer.put(strToNum(data.substring(i, i + 3) ), 10);
+        i += 3;
+      }
+
+      if (i < data.length) {
+        if (data.length - i == 1) {
+          buffer.put(strToNum(data.substring(i, i + 1) ), 4);
+        } else if (data.length - i == 2) {
+          buffer.put(strToNum(data.substring(i, i + 2) ), 7);
+        }
+      }
+    };
+
+    var strToNum = function(s) {
+      var num = 0;
+      for (var i = 0; i < s.length; i += 1) {
+        num = num * 10 + chatToNum(s.charAt(i) );
+      }
+      return num;
+    };
+
+    var chatToNum = function(c) {
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      }
+      throw 'illegal char :' + c;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrAlphaNum
+  //---------------------------------------------------------------------
+
+  var qrAlphaNum = function(data) {
+
+    var _mode = QRMode.MODE_ALPHA_NUM;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var s = _data;
+
+      var i = 0;
+
+      while (i + 1 < s.length) {
+        buffer.put(
+          getCode(s.charAt(i) ) * 45 +
+          getCode(s.charAt(i + 1) ), 11);
+        i += 2;
+      }
+
+      if (i < s.length) {
+        buffer.put(getCode(s.charAt(i) ), 6);
+      }
+    };
+
+    var getCode = function(c) {
+
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      } else if ('A' <= c && c <= 'Z') {
+        return c.charCodeAt(0) - 'A'.charCodeAt(0) + 10;
+      } else {
+        switch (c) {
+        case ' ' : return 36;
+        case '$' : return 37;
+        case '%' : return 38;
+        case '*' : return 39;
+        case '+' : return 40;
+        case '-' : return 41;
+        case '.' : return 42;
+        case '/' : return 43;
+        case ':' : return 44;
+        default :
+          throw 'illegal char :' + c;
+        }
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qr8BitByte
+  //---------------------------------------------------------------------
+
+  var qr8BitByte = function(data) {
+
+    var _mode = QRMode.MODE_8BIT_BYTE;
+    var _data = data;
+    var _bytes = qrcode.stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _bytes.length;
+    };
+
+    _this.write = function(buffer) {
+      for (var i = 0; i < _bytes.length; i += 1) {
+        buffer.put(_bytes[i], 8);
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrKanji
+  //---------------------------------------------------------------------
+
+  var qrKanji = function(data) {
+
+    var _mode = QRMode.MODE_KANJI;
+    var _data = data;
+
+    var stringToBytes = qrcode.stringToBytesFuncs['SJIS'];
+    if (!stringToBytes) {
+      throw 'sjis not supported.';
+    }
+    !function(c, code) {
+      // self test for sjis support.
+      var test = stringToBytes(c);
+      if (test.length != 2 || ( (test[0] << 8) | test[1]) != code) {
+        throw 'sjis not supported.';
+      }
+    }('\u53cb', 0x9746);
+
+    var _bytes = stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return ~~(_bytes.length / 2);
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _bytes;
+
+      var i = 0;
+
+      while (i + 1 < data.length) {
+
+        var c = ( (0xff & data[i]) << 8) | (0xff & data[i + 1]);
+
+        if (0x8140 <= c && c <= 0x9FFC) {
+          c -= 0x8140;
+        } else if (0xE040 <= c && c <= 0xEBBF) {
+          c -= 0xC140;
+        } else {
+          throw 'illegal char at ' + (i + 1) + '/' + c;
+        }
+
+        c = ( (c >>> 8) & 0xff) * 0xC0 + (c & 0xff);
+
+        buffer.put(c, 13);
+
+        i += 2;
+      }
+
+      if (i < data.length) {
+        throw 'illegal char at ' + (i + 1);
+      }
+    };
+
+    return _this;
+  };
+
+  //=====================================================================
+  // GIF Support etc.
+  //
+
+  //---------------------------------------------------------------------
+  // byteArrayOutputStream
+  //---------------------------------------------------------------------
+
+  var byteArrayOutputStream = function() {
+
+    var _bytes = [];
+
+    var _this = {};
+
+    _this.writeByte = function(b) {
+      _bytes.push(b & 0xff);
+    };
+
+    _this.writeShort = function(i) {
+      _this.writeByte(i);
+      _this.writeByte(i >>> 8);
+    };
+
+    _this.writeBytes = function(b, off, len) {
+      off = off || 0;
+      len = len || b.length;
+      for (var i = 0; i < len; i += 1) {
+        _this.writeByte(b[i + off]);
+      }
+    };
+
+    _this.writeString = function(s) {
+      for (var i = 0; i < s.length; i += 1) {
+        _this.writeByte(s.charCodeAt(i) );
+      }
+    };
+
+    _this.toByteArray = function() {
+      return _bytes;
+    };
+
+    _this.toString = function() {
+      var s = '';
+      s += '[';
+      for (var i = 0; i < _bytes.length; i += 1) {
+        if (i > 0) {
+          s += ',';
+        }
+        s += _bytes[i];
+      }
+      s += ']';
+      return s;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64EncodeOutputStream
+  //---------------------------------------------------------------------
+
+  var base64EncodeOutputStream = function() {
+
+    var _buffer = 0;
+    var _buflen = 0;
+    var _length = 0;
+    var _base64 = '';
+
+    var _this = {};
+
+    var writeEncoded = function(b) {
+      _base64 += String.fromCharCode(encode(b & 0x3f) );
+    };
+
+    var encode = function(n) {
+      if (n < 0) {
+        // error.
+      } else if (n < 26) {
+        return 0x41 + n;
+      } else if (n < 52) {
+        return 0x61 + (n - 26);
+      } else if (n < 62) {
+        return 0x30 + (n - 52);
+      } else if (n == 62) {
+        return 0x2b;
+      } else if (n == 63) {
+        return 0x2f;
+      }
+      throw 'n:' + n;
+    };
+
+    _this.writeByte = function(n) {
+
+      _buffer = (_buffer << 8) | (n & 0xff);
+      _buflen += 8;
+      _length += 1;
+
+      while (_buflen >= 6) {
+        writeEncoded(_buffer >>> (_buflen - 6) );
+        _buflen -= 6;
+      }
+    };
+
+    _this.flush = function() {
+
+      if (_buflen > 0) {
+        writeEncoded(_buffer << (6 - _buflen) );
+        _buffer = 0;
+        _buflen = 0;
+      }
+
+      if (_length % 3 != 0) {
+        // padding
+        var padlen = 3 - _length % 3;
+        for (var i = 0; i < padlen; i += 1) {
+          _base64 += '=';
+        }
+      }
+    };
+
+    _this.toString = function() {
+      return _base64;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64DecodeInputStream
+  //---------------------------------------------------------------------
+
+  var base64DecodeInputStream = function(str) {
+
+    var _str = str;
+    var _pos = 0;
+    var _buffer = 0;
+    var _buflen = 0;
+
+    var _this = {};
+
+    _this.read = function() {
+
+      while (_buflen < 8) {
+
+        if (_pos >= _str.length) {
+          if (_buflen == 0) {
+            return -1;
+          }
+          throw 'unexpected end of file./' + _buflen;
+        }
+
+        var c = _str.charAt(_pos);
+        _pos += 1;
+
+        if (c == '=') {
+          _buflen = 0;
+          return -1;
+        } else if (c.match(/^\s$/) ) {
+          // ignore if whitespace.
+          continue;
+        }
+
+        _buffer = (_buffer << 6) | decode(c.charCodeAt(0) );
+        _buflen += 6;
+      }
+
+      var n = (_buffer >>> (_buflen - 8) ) & 0xff;
+      _buflen -= 8;
+      return n;
+    };
+
+    var decode = function(c) {
+      if (0x41 <= c && c <= 0x5a) {
+        return c - 0x41;
+      } else if (0x61 <= c && c <= 0x7a) {
+        return c - 0x61 + 26;
+      } else if (0x30 <= c && c <= 0x39) {
+        return c - 0x30 + 52;
+      } else if (c == 0x2b) {
+        return 62;
+      } else if (c == 0x2f) {
+        return 63;
+      } else {
+        throw 'c:' + c;
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // gifImage (B/W)
+  //---------------------------------------------------------------------
+
+  var gifImage = function(width, height) {
+
+    var _width = width;
+    var _height = height;
+    var _data = new Array(width * height);
+
+    var _this = {};
+
+    _this.setPixel = function(x, y, pixel) {
+      _data[y * _width + x] = pixel;
+    };
+
+    _this.write = function(out) {
+
+      //---------------------------------
+      // GIF Signature
+
+      out.writeString('GIF87a');
+
+      //---------------------------------
+      // Screen Descriptor
+
+      out.writeShort(_width);
+      out.writeShort(_height);
+
+      out.writeByte(0x80); // 2bit
+      out.writeByte(0);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Global Color Map
+
+      // black
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+
+      // white
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+
+      //---------------------------------
+      // Image Descriptor
+
+      out.writeString(',');
+      out.writeShort(0);
+      out.writeShort(0);
+      out.writeShort(_width);
+      out.writeShort(_height);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Local Color Map
+
+      //---------------------------------
+      // Raster Data
+
+      var lzwMinCodeSize = 2;
+      var raster = getLZWRaster(lzwMinCodeSize);
+
+      out.writeByte(lzwMinCodeSize);
+
+      var offset = 0;
+
+      while (raster.length - offset > 255) {
+        out.writeByte(255);
+        out.writeBytes(raster, offset, 255);
+        offset += 255;
+      }
+
+      out.writeByte(raster.length - offset);
+      out.writeBytes(raster, offset, raster.length - offset);
+      out.writeByte(0x00);
+
+      //---------------------------------
+      // GIF Terminator
+      out.writeString(';');
+    };
+
+    var bitOutputStream = function(out) {
+
+      var _out = out;
+      var _bitLength = 0;
+      var _bitBuffer = 0;
+
+      var _this = {};
+
+      _this.write = function(data, length) {
+
+        if ( (data >>> length) != 0) {
+          throw 'length over';
+        }
+
+        while (_bitLength + length >= 8) {
+          _out.writeByte(0xff & ( (data << _bitLength) | _bitBuffer) );
+          length -= (8 - _bitLength);
+          data >>>= (8 - _bitLength);
+          _bitBuffer = 0;
+          _bitLength = 0;
+        }
+
+        _bitBuffer = (data << _bitLength) | _bitBuffer;
+        _bitLength = _bitLength + length;
+      };
+
+      _this.flush = function() {
+        if (_bitLength > 0) {
+          _out.writeByte(_bitBuffer);
+        }
+      };
+
+      return _this;
+    };
+
+    var getLZWRaster = function(lzwMinCodeSize) {
+
+      var clearCode = 1 << lzwMinCodeSize;
+      var endCode = (1 << lzwMinCodeSize) + 1;
+      var bitLength = lzwMinCodeSize + 1;
+
+      // Setup LZWTable
+      var table = lzwTable();
+
+      for (var i = 0; i < clearCode; i += 1) {
+        table.add(String.fromCharCode(i) );
+      }
+      table.add(String.fromCharCode(clearCode) );
+      table.add(String.fromCharCode(endCode) );
+
+      var byteOut = byteArrayOutputStream();
+      var bitOut = bitOutputStream(byteOut);
+
+      // clear code
+      bitOut.write(clearCode, bitLength);
+
+      var dataIndex = 0;
+
+      var s = String.fromCharCode(_data[dataIndex]);
+      dataIndex += 1;
+
+      while (dataIndex < _data.length) {
+
+        var c = String.fromCharCode(_data[dataIndex]);
+        dataIndex += 1;
+
+        if (table.contains(s + c) ) {
+
+          s = s + c;
+
+        } else {
+
+          bitOut.write(table.indexOf(s), bitLength);
+
+          if (table.size() < 0xfff) {
+
+            if (table.size() == (1 << bitLength) ) {
+              bitLength += 1;
+            }
+
+            table.add(s + c);
+          }
+
+          s = c;
+        }
+      }
+
+      bitOut.write(table.indexOf(s), bitLength);
+
+      // end code
+      bitOut.write(endCode, bitLength);
+
+      bitOut.flush();
+
+      return byteOut.toByteArray();
+    };
+
+    var lzwTable = function() {
+
+      var _map = {};
+      var _size = 0;
+
+      var _this = {};
+
+      _this.add = function(key) {
+        if (_this.contains(key) ) {
+          throw 'dup key:' + key;
+        }
+        _map[key] = _size;
+        _size += 1;
+      };
+
+      _this.size = function() {
+        return _size;
+      };
+
+      _this.indexOf = function(key) {
+        return _map[key];
+      };
+
+      _this.contains = function(key) {
+        return typeof _map[key] != 'undefined';
+      };
+
+      return _this;
+    };
+
+    return _this;
+  };
+
+  var createDataURL = function(width, height, getPixel) {
+    var gif = gifImage(width, height);
+    for (var y = 0; y < height; y += 1) {
+      for (var x = 0; x < width; x += 1) {
+        gif.setPixel(x, y, getPixel(x, y) );
+      }
+    }
+
+    var b = byteArrayOutputStream();
+    gif.write(b);
+
+    var base64 = base64EncodeOutputStream();
+    var bytes = b.toByteArray();
+    for (var i = 0; i < bytes.length; i += 1) {
+      base64.writeByte(bytes[i]);
+    }
+    base64.flush();
+
+    return 'data:image/gif;base64,' + base64;
+  };
+
+  //---------------------------------------------------------------------
+  // returns qrcode function.
+
+  return qrcode;
+}();
+
+// multibyte support
+!function() {
+
+  qrcode.stringToBytesFuncs['UTF-8'] = function(s) {
+    // http://stackoverflow.com/questions/18729405/how-to-convert-utf8-string-to-byte-array
+    function toUTF8Array(str) {
+      var utf8 = [];
+      for (var i=0; i < str.length; i++) {
+        var charcode = str.charCodeAt(i);
+        if (charcode < 0x80) utf8.push(charcode);
+        else if (charcode < 0x800) {
+          utf8.push(0xc0 | (charcode >> 6),
+              0x80 | (charcode & 0x3f));
+        }
+        else if (charcode < 0xd800 || charcode >= 0xe000) {
+          utf8.push(0xe0 | (charcode >> 12),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+        // surrogate pair
+        else {
+          i++;
+          // UTF-16 encodes 0x10000-0x10FFFF by
+          // subtracting 0x10000 and splitting the
+          // 20 bits of 0x0-0xFFFFF into two halves
+          charcode = 0x10000 + (((charcode & 0x3ff)<<10)
+            | (str.charCodeAt(i) & 0x3ff));
+          utf8.push(0xf0 | (charcode >>18),
+              0x80 | ((charcode>>12) & 0x3f),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+      }
+      return utf8;
+    }
+    return toUTF8Array(s);
+  };
+
+}();
+
+(function (factory) {
+  if (typeof define === 'function' && define.amd) {
+      define([], factory);
+  } else if (typeof exports === 'object') {
+      module.exports = factory();
+  }
+}(function () {
+    return qrcode;
+}));
+
+</script>
+<script>
+/* ================= ICONOS (trazo propio, 24px) ================= */
+const IC={
+ key:'<circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3L20 3M17 6l3 3M14.5 8.5l2 2"/>',
+ bolt:'<path d="M13 2L4.5 13.5H11L10 22l8.5-11.5H12z"/>',
+ washer:'<rect x="4" y="2.5" width="16" height="19" rx="2.5"/><circle cx="12" cy="13.5" r="4.5"/><path d="M7.5 6h.01M10.5 6h2"/>',
+ tools:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3.5 17.5a2 2 0 0 0 3 3l5.8-5.8a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.3-.6-.6-2.3z"/>',
+ cal:'<rect x="3" y="4.5" width="18" height="17" rx="2.5"/><path d="M16 2.5v4M8 2.5v4M3 10h18M8.5 15.5l2.3 2.3 4.7-4.7"/>',
+ hand:'<path d="M4 13v7h16v-7"/><path d="M12 3v12M7.5 7.5L12 3l4.5 4.5"/>',
+ alert:'<path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/>',
+ drop:'<path d="M12 2.7l5.7 5.7a8 8 0 1 1-11.4 0z"/>',
+ flame:'<path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5S12.5 5.5 12 3c-2.2 2-3.1 3.9-2 6 .5 1 1 1.6 1 3a2.5 2.5 0 0 1-5 0c-.6 1-1 2.1-1 3a7 7 0 0 0 7 7z"/>',
+ smell:'<path d="M5 20c-1.5-2 1.5-4 0-6s1.5-4 0-6M12 20c-1.5-2 1.5-4 0-6s1.5-4 0-6M19 20c-1.5-2 1.5-4 0-6s1.5-4 0-6"/>',
+ back:'<path d="M15 18l-6-6 6-6"/>',
+ gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',
+ minus:'<path d="M5 12h14"/>',
+ map:'<path d="M1 6v16l7-4 8 4 7-4V2l-7 4-8-4-7 4z"/><path d="M8 2v16M16 6v16"/>',
+ shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/>',
+ pin:'<path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>',
+ print:'<path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>',
+ users:'<circle cx="9" cy="8" r="4"/><path d="M2 21v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1M16 3.5a4 4 0 0 1 0 8M22 21v-1a6 6 0 0 0-4-5.6"/>',
+ wrench2:'<path d="M12 9v4M12 17h.01"/><circle cx="12" cy="12" r="10"/>',
+ qr:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v.01M14 21h3M21 18v3"/>',
+ eye:'<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>',
+ wifi:'<path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M2 9a15 15 0 0 1 20 0M12 20h.01"/>',
+ door:'<path d="M3 21h18M6 21V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17M14 12h.01"/>',
+ list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
+ bin:'<path d="M3 6h18M5 6l1 15h12l1-15M9 6V3h6v3"/>',
+ info:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>',
+ chat:'<path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 8.5-8.5h.5a8.5 8.5 0 0 1 8 8z"/>',
+ phone:'<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.8 2z"/>',
+ camera:'<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>',
+ check:'<path d="M20 6L9 17l-5-5"/>',
+ chev:'<path d="M9 18l6-6-6-6"/>',
+ house:'<path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+ star:'<path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/>',
+ save:'<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/>',
+ down:'<path d="M12 3v12M7 10l5 5 5-5M4 21h16"/>',
+ edit:'<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+ trash:'<path d="M3 6h18M8 6V4h8v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>'
+};
+const ic=(n,cls="i")=>`<svg class="${cls}" viewBox="0 0 24 24">${IC[n]}</svg>`;
+const LOGO=(cls="")=>`<svg class="${cls}" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#1F3A34"/><g transform="translate(256 270) scale(.86) translate(-256 -270)"><rect x="158" y="268" width="196" height="160" rx="16" fill="#F5EEDF"/><polyline points="118,268 256,146 394,268" fill="none" stroke="#F5EEDF" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><polyline points="146,270 256,174 366,270" fill="none" stroke="#D9CBB0" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><polyline points="78,262 256,104 434,262" fill="none" stroke="#C8613A" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/><path d="M232 334 h48 v94 l-24 -20 l-24 20 z" fill="#E0A43B"/></g></svg>`;
+
+/* ================= IDIOMA ================= */
+const I18N={
+ es:{appA:"El libro de", appB:"la casa", tagline:"Tu casa, explicada.",
+  welcome:"Todo lo que hay que saber de tu casa, en un solo sitio. Para ti y para los tuyos.",
+  nameHouse:"¿Cómo llamas a esta casa?", nameHint:"Por ejemplo: Mi casa, Casa del pueblo, Piso de mamá…", start:"Empezar mi libro",
+  sos:"EMERGENCIA", chapter:"Capítulo", chapters:"Los capítulos de tu casa",
+  puntos:"Llaves y puntos clave", cuadro:"Cuadro eléctrico", aparatos:"Aparatos y garantías", pros:"Quién hizo qué", revs:"Revisiones", pasar:"Pasar el libro",
+  d_puntos:"Agua, luz, gas, termo…", d_cuadro:"Qué es cada interruptor", d_aparatos:"Facturas y avisos de garantía", d_pros:"Fontanero, electricista, cerrajero…", d_revs:"Caldera, extintor, chimenea…", d_pasar:"Si vendes, alquilas o heredas",
+  add_puntos:"Añadir llave o punto clave", add_cuadro:"Añadir interruptor", add_aparatos:"Añadir aparato", add_pros:"Añadir profesional", add_revs:"Añadir revisión",
+  em_puntos:"Lo primero que conviene saber", em_cuadro:"Para no ir a ciegas cuando salta la luz", em_aparatos:"Las facturas, siempre a mano", em_pros:"Los teléfonos de confianza", em_revs:"Que no se pase ninguna",
+  okT:"Todo en orden", okP:"No hay nada pendiente en tu casa.", warnT:n=>n===1?"1 cosa necesita tu atención":`${n} cosas necesitan tu atención`,
+  prog:"Tu libro está al", progDone:"¡Libro completo!", nextLbl:"Siguiente:",
+  nx_agua:"Apunta dónde está la llave del agua", nx_luz:"Apunta dónde está el cuadro eléctrico", nx_cuadro:"Explica qué es cada interruptor",
+  nx_pros:"Guarda el teléfono de tu fontanero o electricista", nx_aparatos:"Añade un aparato con su factura", nx_revs:"Apunta cuándo toca revisar la caldera",
+  save:"Guardar", cancel:"Cancelar", del:"Borrar", edit:"Editar", photo:"Hacer o elegir una foto", photoChange:"Cambiar foto",
+  photoHint:"Una foto vale más que mil explicaciones.",
+  f_tipo:"¿Qué es?", f_nombre:"Nombre", f_donde:"¿Dónde está exactamente?", f_foto:"Foto",
+  f_num:"Número o posición", f_que:"¿Qué controla?", f_marca:"Marca y modelo", f_compra:"Fecha de compra",
+  f_garantia:"Años de garantía", f_factura:"Foto de la factura", f_oficio:"Oficio", f_tel:"Teléfono",
+  f_trabajo:"Qué trabajo hizo", f_fecha:"Fecha", f_rev:"¿Qué hay que revisar?", f_ultima:"Última revisión",
+  f_cada:"Cada cuántos meses", f_quien:"Quién la hace",
+  t_agua:"Llave de paso del agua", t_luz:"Cuadro eléctrico", t_gas:"Llave del gas", t_termo:"Termo o caldera", t_calef:"Calefacción", t_otro:"Otro",
+  warrOk:"En garantía hasta el", warrSoon:"La garantía acaba el", warrOut:"Garantía caducada el",
+  revNext:"Próxima:", revLate:"Vencida desde el", revDone:"Hecha hoy", call:"Llamar",
+  alWarr:"La garantía de «{n}» acaba en {d} días", alRev:"Toca revisar: {n}", alRevLate:"Revisión vencida: {n}", alBackup:"Haz una copia de tu libro para no perderlo",
+  e_title:"¿Qué ha pasado?", e_calm:"Respira. Vamos paso a paso.", e_agua:"Fuga de agua", e_luz:"Se ha ido la luz", e_gas:"Huele a gas", e_fuego:"Fuego o humo",
+  e_steps:"Qué hacer", e_where:"Dónde está en tu casa", e_none:"Aún no has apuntado dónde está. Cuando pase el susto, apúntalo con calma.", e_addNow:"Apuntarlo ahora",
+  s_agua:["Cierra la llave de paso general del agua.","Si el agua llega a enchufes o aparatos, baja el interruptor general del cuadro.","Llama a tu fontanero."],
+  s_luz:["Mira si se ha ido en toda la calle o solo en tu casa.","Abre el cuadro eléctrico y sube el interruptor que esté bajado.","Si vuelve a saltar, baja todos, sube el general y ve subiendo los demás de uno en uno: el que lo haga saltar es el que falla.","Si no lo encuentras, llama a tu electricista."],
+  s_gas:["No enciendas ni apagues luces ni aparatos. Nada de mecheros.","Abre puertas y ventanas.","Cierra la llave del gas.","Sal de casa y llama al 112 desde fuera."],
+  s_fuego:["Sal de casa y cierra la puerta al salir.","No uses el ascensor.","Llama al 112."],
+  call112:"Llamar al 112",
+  cfg:"Ajustes", font:"Tamaño de letra", f1:"A", f2:"A+", f3:"A++",
+  storage:"Dónde se guardan tus datos", stLocal:"Solo en este móvil", stLocalTxt:"Tus datos no salen del teléfono. Haz copias de vez en cuando para no perderlos.",
+  backupEvery:"Recordarme hacer copia", never:"Nunca", monthly:"Cada mes", weekly:"Cada semana",
+  houses:"Mis viviendas", newHouse:"Añadir otra vivienda", houseName:"Nombre de la vivienda",
+  proTitle:"Libro de la casa PRO", proTxt:"La versión gratis lleva una vivienda. Con PRO, todo sin límites:",
+  proL:["Viviendas sin límite: segunda casa, pisos de alquiler, la de tus padres…","Compartir el libro con tu familia","Copia automática en la nube","Avisos también por correo"],
+  proBtn:"Probar PRO (demo)", proOn:"PRO activado (demo)",
+  p_txt:"Si vendes, alquilas o alguien hereda la casa, entrégale el libro completo: llaves, aparatos, garantías, profesionales y revisiones. Es el mejor regalo que puede recibir.",
+  p_export:"Enviar este libro", p_import:"Abrir un libro que me han pasado", p_safety:"Copias de seguridad", p_backupAll:"Hacer copia de todo", p_restore:"Recuperar una copia",
+  imported:"Libro añadido", saved:"Guardado", deleted:"Borrado", sure:"¿Seguro que quieres borrarlo?", needPro:"Para llevar más de una vivienda necesitas PRO.",
+  storageFull:"No queda sitio para más fotos. Haz una copia y borra alguna.", myHouse:"Mi casa", lang:"Idioma", auto:"Automático",
+  huesped:"Huéspedes e inquilinos", d_huesped:"Su guía y su botón de avisos", inc:"Incidencias", d_inc:"Lo que te avisan que falla o falta",
+  add_inc:"Apuntar incidencia", em_inc:"Nada roto, nada pendiente",
+  f_inc_que:"¿Qué pasa?", f_cat:"Tipo", f_estado:"Estado", f_notas:"Notas",
+  t_rota:"Algo se ha roto", t_falta:"Falta algo", t_nofunc:"Algo no funciona", t_limpieza:"Limpieza", t_otro2:"Otra cosa", t_abierta:"Pendiente", t_resuelta:"Resuelta",
+  alInc:"Incidencia pendiente: {n}", markFixed:"Marcar como resuelta",
+  g_intro:"Lo que verá tu huésped o inquilino al escanear el código QR. Escribe solo lo que quieras que vea: nunca verá tus facturas ni tus contactos.",
+  g_tel:"Tu móvil para recibir avisos (WhatsApp)", g_wifiN:"Nombre de la wifi", g_wifiP:"Contraseña de la wifi", g_entrada:"Entrada y salida", g_entradaPh:"Ej.: Entrada desde las 15:00. Salida antes de las 11:00. Deja las llaves en la mesa.",
+  g_normas:"Normas de la casa", g_basura:"Basura y reciclaje", g_extra:"Cómo funcionan las cosas", g_extraPh:"Ej.: La vitro se enciende manteniendo pulsado el botón 3 segundos…",
+  g_url:"Dirección web de la app (para el QR)", g_urlHint:"Para que el QR funcione en el móvil del huésped, la app tiene que estar publicada en internet (por ejemplo en GitHub Pages). Pon aquí su dirección.",
+  g_preview:"Ver como huésped", g_qr:"Código QR y cartel", g_print:"Imprimir cartel", g_needTel:"Primero pon tu móvil para recibir avisos.",
+  g_posterT:"¿Algo roto o te falta algo?", g_posterP:"Escanea y avísanos. Aquí tienes también la wifi y todo lo que necesitas saber.", g_close:"Cerrar",
+  g_localWarn:"Ahora mismo la app está abierta desde un archivo de tu móvil: el QR solo funcionará cuando la publiques en internet.",
+  gv_wel:"Bienvenido", gv_sub:"Todo lo que necesitas saber durante tu estancia.", gv_wifi:"Wifi", gv_copy:"Copiar", gv_copied:"Copiada",
+  gv_report:"Avisar de un problema", gv_reportSub:"¿Algo roto, falta algo o no funciona? Avisa al dueño en un momento.",
+  gv_what:"¿Qué pasa?", gv_desc:"Cuéntalo en pocas palabras", gv_descPh:"Ej.: La cisterna del baño no para de echar agua", gv_name:"Tu nombre (opcional)",
+  gv_wa:"Enviar por WhatsApp", gv_sms:"Enviar por SMS", gv_photoTip:"Si puedes, añade una foto en el chat después de enviarlo.",
+  gv_msg:"Aviso desde {h}", gv_emer:"En caso de emergencia", gv_call:"Llamar al dueño", gv_pick:"Elige qué pasa",
+  plano:"Plano de la casa", d_plano:"Dónde está cada cosa, de un vistazo", seguro:"Seguro del hogar", d_seguro:"Póliza y teléfono de asistencia 24 h",
+  nx_seguro:"Apunta tu seguro del hogar", nx_plano:"Sube el plano y marca la llave del agua",
+  pl_intro:"Haz una foto del plano de tu casa (o usa una cuadrícula) y pon chinchetas donde está cada cosa.",
+  pl_add:"Añadir plano o planta", pl_pins:"chinchetas", em_plano:"Todavía no hay planos", em_planoP:"En una emergencia verás en el plano dónde está la llave del agua o el cuadro, sin tener que buscar.",
+  pl_name:"¿Qué planta o zona es?", pl_default:"Planta baja", pl_how:"¿Cómo quieres hacer el plano?", pl_photo:"Foto del plano", pl_grid:"Sin plano: usar una cuadrícula",
+  pl_done:"Hecho", pl_editHint:"Toca «Añadir chincheta» y después el sitio en el plano. Usa + y − para ampliar.", pl_addPin:"Añadir chincheta",
+  pl_tap:"Toca en el plano donde está", pl_tapMove:"Toca el nuevo sitio en el plano", pl_what:"¿Qué hay aquí?", pl_nothing:"Aún no has apuntado llaves, interruptores ni aparatos.",
+  pl_other:"Otra cosa (escribirla)", pl_otherQ:"¿Qué hay aquí?", pl_move:"Mover", pl_remove:"Quitar chincheta", pl_open:"Ver ficha", pl_noPins:"Toca «Editar» para poner chinchetas.",
+  pl_delete:"Borrar este plano", pl_see:"Ver en el plano", rename:"Cambiar nombre",
+  em_seguro:"Tu seguro, a mano en una emergencia", em_seguroP:"Cuando hay una fuga o un incendio, lo primero es llamar al seguro. Guárdalo aquí y saldrá en Emergencia.",
+  se_add:"Añadir mi seguro", se_call:"Llamar al seguro 24 h", se_pol:"Póliza", se_agent:"Llamar al agente", se_out:"Venció el", se_soon:"Vence el", se_ok:"Vigente hasta el",
+  se_compania:"Compañía", se_poliza:"Número de póliza", se_tel24:"Teléfono de asistencia 24 h", se_telAgente:"Teléfono del agente o corredor", se_vence:"Fecha de renovación", se_notas:"Notas (qué cubre, franquicia…)",
+  se_foto:"Foto de la póliza", se_hint:"El teléfono 24 h suele venir en la póliza o en la tarjeta del seguro.",
+  alSeg:"Tu seguro del hogar vence el {f}", alSegOut:"Tu seguro del hogar venció el {f}",
+  pdf_btn:"Mi libro en PDF", pdf_print:"Imprimir o guardar en PDF", pdf_hint:"En el móvil, elige «Guardar como PDF» como impresora.",
+  pdf_updated:"Actualizado el", pdf_emer:"En caso de emergencia", pdf_warr:"Garantía hasta", stUsed:"Espacio usado: {u}", sureRestore:"Se sustituirá todo lo que hay ahora en la app por la copia. ¿Seguir?", version:"Versión",
+  obras:"Obras y trabajos", d_obras:"Lo que te han hecho los profesionales", em_obras:"Aún no hay obras ni trabajos",
+  em_obrasP:"Cuando un profesional te pase su trabajo, aparecerá aquí con fotos de lo que quedó dentro de las paredes, materiales y certificados.",
+  ap_receive:"Recibir trabajo de un profesional", ap_from:"Trabajo de", ap_unknown:"Un profesional", ap_empty:"Este archivo no trae datos.",
+  ap_where:"¿A qué vivienda lo añado?", ap_newHouse:"Vivienda nueva", ap_add:"Añadir a mi libro", ap_done:"Añadido a tu libro",
+  ob_hidden:"Lo que quedó tapado", ob_hiddenShort:"fotos ocultas", ob_hiddenP:"Míralo antes de taladrar o picar una pared.", ob_work:"Trabajos realizados",
+  ob_mat:"Materiales usados", ob_docs:"Certificados y documentos", ob_open:"Abrir", callInstaller:"Llamar a quien lo instaló",
+  cloudOn:"Avisos directos a la app: activados", cloudOnP:"Los avisos de tus huéspedes entran solos en Incidencias, con foto.",
+  cloudOff:"Avisos por WhatsApp", cloudOffP:"Cuando conectes Firebase, los avisos entrarán directamente en la app.",
+  cloudErr:"No se ha podido conectar con la nube. Revisa internet.", newInc:"Nuevo aviso en {h}: {n}", byGuest:"Avisado por",
+  gv_send:"Enviar aviso", gv_sent:"¡Aviso enviado!", gv_sentP:"El dueño ya lo tiene. Gracias por avisar.", gv_or:"o también", gv_photo:"Añadir una foto (opcional)", gv_sending:"Enviando…", gv_guest:"Huésped",
+ },
+ en:{appA:"The book of", appB:"the house", tagline:"Your home, explained.",
+  welcome:"Everything worth knowing about your home, in one place. For you and your family.",
+  nameHouse:"What do you call this home?", nameHint:"For example: My home, The cottage, Mum's flat…", start:"Start my book",
+  sos:"EMERGENCY", chapter:"Chapter", chapters:"The chapters of your home",
+  puntos:"Shut-offs & key spots", cuadro:"Fuse box", aparatos:"Appliances & warranties", pros:"Who did what", revs:"Inspections", pasar:"Hand over the book",
+  d_puntos:"Water, power, gas, boiler…", d_cuadro:"What each switch does", d_aparatos:"Receipts and warranty alerts", d_pros:"Plumber, electrician, locksmith…", d_revs:"Boiler, extinguisher, chimney…", d_pasar:"If you sell, rent out or inherit",
+  add_puntos:"Add a shut-off or key spot", add_cuadro:"Add a switch", add_aparatos:"Add an appliance", add_pros:"Add a tradesperson", add_revs:"Add an inspection",
+  em_puntos:"The first thing worth knowing", em_cuadro:"No more guessing when the power trips", em_aparatos:"Receipts always at hand", em_pros:"Numbers you can trust", em_revs:"Never miss one",
+  okT:"All in order", okP:"Nothing pending in your home.", warnT:n=>n===1?"1 thing needs your attention":`${n} things need your attention`,
+  prog:"Your book is", progDone:"Book complete!", nextLbl:"Next:",
+  nx_agua:"Note where the water shut-off is", nx_luz:"Note where the fuse box is", nx_cuadro:"Label what each switch does",
+  nx_pros:"Save your plumber's or electrician's number", nx_aparatos:"Add an appliance with its receipt", nx_revs:"Note when the boiler is due",
+  save:"Save", cancel:"Cancel", del:"Delete", edit:"Edit", photo:"Take or choose a photo", photoChange:"Change photo",
+  photoHint:"A photo beats a thousand explanations.",
+  f_tipo:"What is it?", f_nombre:"Name", f_donde:"Where exactly is it?", f_foto:"Photo",
+  f_num:"Number or position", f_que:"What does it control?", f_marca:"Brand and model", f_compra:"Purchase date",
+  f_garantia:"Warranty years", f_factura:"Receipt photo", f_oficio:"Trade", f_tel:"Phone",
+  f_trabajo:"Work done", f_fecha:"Date", f_rev:"What needs inspecting?", f_ultima:"Last inspection",
+  f_cada:"Every how many months", f_quien:"Who does it",
+  t_agua:"Water shut-off", t_luz:"Fuse box", t_gas:"Gas valve", t_termo:"Water heater / boiler", t_calef:"Heating", t_otro:"Other",
+  warrOk:"Under warranty until", warrSoon:"Warranty ends on", warrOut:"Warranty expired on",
+  revNext:"Next:", revLate:"Overdue since", revDone:"Done today", call:"Call",
+  alWarr:"Warranty for “{n}” ends in {d} days", alRev:"Inspection due: {n}", alRevLate:"Inspection overdue: {n}", alBackup:"Back up your book so you don't lose it",
+  e_title:"What happened?", e_calm:"Breathe. One step at a time.", e_agua:"Water leak", e_luz:"Power is out", e_gas:"I smell gas", e_fuego:"Fire or smoke",
+  e_steps:"What to do", e_where:"Where it is in your home", e_none:"You haven't noted where it is yet. Once things calm down, add it.", e_addNow:"Add it now",
+  s_agua:["Close the main water shut-off.","If water reaches sockets or appliances, switch off the main breaker.","Call your plumber."],
+  s_luz:["Check if the whole street is out or just your home.","Open the fuse box and switch the tripped one back on.","If it trips again, switch all off, turn the main on and the rest back one by one: the one that trips it is faulty.","If you can't find it, call your electrician."],
+  s_gas:["Don't switch lights or appliances on or off. No lighters.","Open doors and windows.","Close the gas valve.","Leave and call 112 from outside."],
+  s_fuego:["Leave and close the door behind you.","Don't use the lift.","Call 112."],
+  call112:"Call 112",
+  cfg:"Settings", font:"Text size", f1:"A", f2:"A+", f3:"A++",
+  storage:"Where your data is kept", stLocal:"Only on this phone", stLocalTxt:"Your data never leaves the phone. Back up now and then so you don't lose it.",
+  backupEvery:"Remind me to back up", never:"Never", monthly:"Monthly", weekly:"Weekly",
+  houses:"My homes", newHouse:"Add another home", houseName:"Home name",
+  proTitle:"House Book PRO", proTxt:"The free version covers one home. PRO removes every limit:",
+  proL:["Unlimited homes: second home, rentals, your parents' house…","Share the book with your family","Automatic cloud backup","Email alerts too"],
+  proBtn:"Try PRO (demo)", proOn:"PRO on (demo)",
+  p_txt:"If you sell, rent out or someone inherits the house, hand over the whole book: shut-offs, appliances, warranties, tradespeople and inspections. It's the best gift they could get.",
+  p_export:"Send this book", p_import:"Open a book someone gave me", p_safety:"Backups", p_backupAll:"Back up everything", p_restore:"Restore a backup",
+  imported:"Book added", saved:"Saved", deleted:"Deleted", sure:"Are you sure you want to delete it?", needPro:"You need PRO to keep more than one home.",
+  storageFull:"No space left for more photos. Back up and delete some.", myHouse:"My home", lang:"Language", auto:"Automatic",
+  huesped:"Guests & tenants", d_huesped:"Their guide and report button", inc:"Issues", d_inc:"What they tell you is broken or missing",
+  add_inc:"Log an issue", em_inc:"Nothing broken, nothing pending",
+  f_inc_que:"What's wrong?", f_cat:"Type", f_estado:"Status", f_notas:"Notes",
+  t_rota:"Something broke", t_falta:"Something is missing", t_nofunc:"Something doesn't work", t_limpieza:"Cleaning", t_otro2:"Something else", t_abierta:"Pending", t_resuelta:"Fixed",
+  alInc:"Pending issue: {n}", markFixed:"Mark as fixed",
+  g_intro:"What your guest or tenant will see when scanning the QR code. Only write what you want them to see: they never see your receipts or contacts.",
+  g_tel:"Your mobile to receive reports (WhatsApp)", g_wifiN:"Wi-Fi name", g_wifiP:"Wi-Fi password", g_entrada:"Check-in and check-out", g_entradaPh:"E.g.: Check-in from 3pm. Check-out before 11am. Leave the keys on the table.",
+  g_normas:"House rules", g_basura:"Rubbish and recycling", g_extra:"How things work", g_extraPh:"E.g.: Hold the hob button for 3 seconds to turn it on…",
+  g_url:"Web address of the app (for the QR)", g_urlHint:"For the QR to work on the guest's phone, the app must be published online (e.g. GitHub Pages). Put its address here.",
+  g_preview:"See it as a guest", g_qr:"QR code and sign", g_print:"Print sign", g_needTel:"First add your mobile to receive reports.",
+  g_posterT:"Something broken or missing?", g_posterP:"Scan and let us know. You'll also find the Wi-Fi and everything you need.", g_close:"Close",
+  g_localWarn:"The app is currently opened from a file on your phone: the QR will only work once you publish it online.",
+  gv_wel:"Welcome", gv_sub:"Everything you need to know during your stay.", gv_wifi:"Wi-Fi", gv_copy:"Copy", gv_copied:"Copied",
+  gv_report:"Report a problem", gv_reportSub:"Something broken, missing or not working? Let the owner know in a moment.",
+  gv_what:"What's wrong?", gv_desc:"Describe it briefly", gv_descPh:"E.g.: The bathroom toilet keeps running", gv_name:"Your name (optional)",
+  gv_wa:"Send via WhatsApp", gv_sms:"Send via SMS", gv_photoTip:"If you can, add a photo in the chat after sending.",
+  gv_msg:"Report from {h}", gv_emer:"In an emergency", gv_call:"Call the owner", gv_pick:"Choose what's wrong",
+  plano:"House plan", d_plano:"Where everything is, at a glance", seguro:"Home insurance", d_seguro:"Policy and 24 h assistance number",
+  nx_seguro:"Add your home insurance", nx_plano:"Upload the plan and mark the water shut-off",
+  pl_intro:"Take a photo of your floor plan (or use a grid) and drop pins where each thing is.",
+  pl_add:"Add a plan or floor", pl_pins:"pins", em_plano:"No plans yet", em_planoP:"In an emergency you'll see on the plan where the water shut-off or fuse box is, no searching.",
+  pl_name:"Which floor or area is it?", pl_default:"Ground floor", pl_how:"How do you want to make the plan?", pl_photo:"Photo of the plan", pl_grid:"No plan: use a grid",
+  pl_done:"Done", pl_editHint:"Tap “Add pin”, then the spot on the plan. Use + and − to zoom.", pl_addPin:"Add pin",
+  pl_tap:"Tap the spot on the plan", pl_tapMove:"Tap the new spot on the plan", pl_what:"What is here?", pl_nothing:"You haven't added shut-offs, switches or appliances yet.",
+  pl_other:"Something else (type it)", pl_otherQ:"What is here?", pl_move:"Move", pl_remove:"Remove pin", pl_open:"Open", pl_noPins:"Tap “Edit” to add pins.",
+  pl_delete:"Delete this plan", pl_see:"See on the plan", rename:"Rename",
+  em_seguro:"Your insurance, at hand in an emergency", em_seguroP:"When there's a leak or a fire, the first call is to your insurer. Save it here and it will show in Emergency.",
+  se_add:"Add my insurance", se_call:"Call insurance 24 h", se_pol:"Policy", se_agent:"Call the agent", se_out:"Expired on", se_soon:"Renews on", se_ok:"Valid until",
+  se_compania:"Company", se_poliza:"Policy number", se_tel24:"24 h assistance number", se_telAgente:"Agent or broker phone", se_vence:"Renewal date", se_notas:"Notes (cover, excess…)",
+  se_foto:"Photo of the policy", se_hint:"The 24 h number is usually on the policy or the insurance card.",
+  alSeg:"Your home insurance renews on {f}", alSegOut:"Your home insurance expired on {f}",
+  pdf_btn:"My book as PDF", pdf_print:"Print or save as PDF", pdf_hint:"On a phone, choose “Save as PDF” as the printer.",
+  pdf_updated:"Updated on", pdf_emer:"In an emergency", pdf_warr:"Warranty until", stUsed:"Space used: {u}", sureRestore:"Everything in the app will be replaced by the backup. Continue?", version:"Version",
+  obras:"Works & jobs", d_obras:"What tradespeople have done for you", em_obras:"No works or jobs yet",
+  em_obrasP:"When a tradesperson sends you their work, it will show here with photos of what's inside the walls, materials and certificates.",
+  ap_receive:"Receive work from a tradesperson", ap_from:"Work by", ap_unknown:"A tradesperson", ap_empty:"This file has no data.",
+  ap_where:"Which home should I add it to?", ap_newHouse:"New home", ap_add:"Add to my book", ap_done:"Added to your book",
+  ob_hidden:"What got covered up", ob_hiddenShort:"hidden photos", ob_hiddenP:"Check before drilling or chasing a wall.", ob_work:"Work done",
+  ob_mat:"Materials used", ob_docs:"Certificates and documents", ob_open:"Open", callInstaller:"Call whoever installed it",
+  cloudOn:"Direct reports to the app: on", cloudOnP:"Your guests' reports go straight into Issues, with photo.",
+  cloudOff:"Reports via WhatsApp", cloudOffP:"Once you connect Firebase, reports will arrive directly in the app.",
+  cloudErr:"Couldn't connect to the cloud. Check your internet.", newInc:"New report at {h}: {n}", byGuest:"Reported by",
+  gv_send:"Send report", gv_sent:"Report sent!", gv_sentP:"The owner has it now. Thanks for letting us know.", gv_or:"or", gv_photo:"Add a photo (optional)", gv_sending:"Sending…", gv_guest:"Guest",
+ }
+};
+function sysLang(){const l=(navigator.language||"es").slice(0,2);return I18N[l]?l:"es";}
+
+/* ================= DATOS ================= */
+const KEY="libroCasa_v1"; let mem=null;
+const APP_VERSION="1.2.0";
+/* Almacén grande del móvil (IndexedDB). La clave antigua de localStorage NO se borra: queda como copia. */
+const IDB={db:null,
+  open(){return new Promise(res=>{try{const r=indexedDB.open("libroCasa",1);
+    r.onupgradeneeded=()=>r.result.createObjectStore("kv");
+    r.onsuccess=()=>{IDB.db=r.result;res(true);};r.onerror=()=>res(false);r.onblocked=()=>res(false);}catch(e){res(false);}});},
+  get(k){return new Promise(res=>{try{const q=IDB.db.transaction("kv").objectStore("kv").get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>res(undefined);}catch(e){res(undefined);}});},
+  put(k,v){return new Promise((res,rej)=>{try{const tx=IDB.db.transaction("kv","readwrite");tx.objectStore("kv").put(v,k);
+    tx.oncomplete=()=>res();tx.onerror=tx.onabort=()=>rej(tx.error);}catch(e){rej(e);}});}};
+function load(){try{const r=localStorage.getItem(KEY);if(r)return JSON.parse(r);}catch(e){}return mem;}
+async function loadState(){
+  if(await IDB.open()){
+    let st=await IDB.get("state");
+    if(!st){const old=load();
+      if(old){try{await IDB.put("copia_antes_v1.2_"+new Date().toISOString().slice(0,10),old);await IDB.put("state",old);st=old;}
+              catch(e){IDB.db=null;return old;}}}
+    try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist();}catch(e){}
+    return st||null;
+  }
+  IDB.db=null; return load();
+}
+function persist(){
+  if(IDB.db){IDB.put("state",S).catch(()=>toast(t("storageFull")));return;}
+  try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){mem=S;toast(t("storageFull"));}
+}
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const newHouse=n=>({id:uid(),name:n,puntos:[],cuadro:[],aparatos:[],pros:[],revs:[],inc:[],obras:[],planos:[],seguro:{},huesped:{}});
+const fixH=h=>{h.inc=h.inc||[];h.obras=h.obras||[];h.planos=h.planos||[];h.seguro=h.seguro||{};h.huesped=h.huesped||{};return h;};
+let S={houses:[],cur:null,pro:false,font:1,lang:"auto",backupEvery:"monthly",lastBackup:Date.now(),onb:false};
+const L=()=>S.lang==="auto"?sysLang():S.lang;
+function t(k){return I18N[L()][k]??I18N.es[k]??k;}
+const fl=(s,k)=>{const x=t("f_"+s+"_"+k);return x==="f_"+s+"_"+k?t("f_"+k):x;};
+const H=()=>fixH(S.houses.find(h=>h.id===S.cur)||S.houses[0]);
+
+/* ================= FECHAS ================= */
+const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d;};
+const parse=s=>s?new Date(s+"T00:00:00"):null;
+const addM=(d,m)=>{const x=new Date(d);x.setMonth(x.getMonth()+Number(m));return x;};
+const days=d=>Math.round((d-today())/864e5);
+const fmt=d=>d?d.toLocaleDateString(L()==="es"?"es-ES":"en-GB",{day:"numeric",month:"long",year:"numeric"}):"";
+const img=u=>/^data:image\/(jpeg|png|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(u||"")?u:"";
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* ================= CAPÍTULOS ================= */
+const TIPOS=["agua","luz","gas","termo","calef","otro"];
+const TIPO_IC={agua:"drop",luz:"bolt",gas:"flame",termo:"drop",calef:"flame",otro:"key"};
+const SEC={
+ puntos:{icon:"key",fields:[["tipo","select",TIPOS],["nombre","text"],["donde","textarea"],["foto","photo"]],
+   title:i=>i.nombre||t("t_"+i.tipo),sub:i=>i.donde,img:"foto",itemIcon:i=>TIPO_IC[i.tipo]||"key"},
+ cuadro:{icon:"bolt",fields:[["num","text"],["que","text"],["foto","photo"]],
+   title:i=>[i.num,i.que].filter(Boolean).join(" · "),sub:()=>"",img:"foto"},
+ aparatos:{icon:"washer",fields:[["nombre","text"],["marca","text"],["compra","date"],["garantia","number"],["factura","photo"]],
+   title:i=>i.nombre,sub:i=>i.marca,img:"factura",badge:warrBadge},
+ pros:{icon:"tools",fields:[["oficio","text"],["nombre","text"],["tel","tel"],["trabajo","textarea"],["fecha","date"]],
+   title:i=>[i.oficio,i.nombre].filter(Boolean).join(" · "),sub:i=>i.trabajo},
+ inc:{icon:"alert",fields:[["que","text"],["cat","select",["rota","falta","nofunc","limpieza","otro2"]],["fecha","date"],["estado","select",["abierta","resuelta"]],["notas","textarea"],["foto","photo"]],
+   title:i=>i.que,sub:i=>i.cat?t("t_"+i.cat):"",img:"foto",
+   badge:i=>i.estado==="resuelta"?`<span class="badge b-ok">${t("t_resuelta")}</span>`:`<span class="badge b-mal">${t("t_abierta")}</span>`},
+ revs:{icon:"cal",fields:[["rev","text"],["ultima","date"],["cada","number"],["quien","text"],["tel","tel"]],
+   title:i=>i.rev,sub:i=>i.quien,badge:revBadge}
+};
+const col=s=>`var(--c-${s})`;
+const tint=s=>`color-mix(in srgb, var(--c-${s}) 14%, white)`;
+function warrEnd(i){const c=parse(i.compra);return(c&&i.garantia)?addM(c,12*i.garantia):null;}
+function warrBadge(i){const e=warrEnd(i);if(!e)return"";const d=days(e);
+  if(d<0)return`<span class="badge b-mal">${t("warrOut")} ${fmt(e)}</span>`;
+  if(d<=60)return`<span class="badge b-av">${t("warrSoon")} ${fmt(e)}</span>`;
+  return`<span class="badge b-ok">${t("warrOk")} ${fmt(e)}</span>`;}
+function revNext(i){const u=parse(i.ultima);return(u&&i.cada)?addM(u,i.cada):null;}
+function revBadge(i){const n=revNext(i);if(!n)return"";const d=days(n);
+  if(d<0)return`<span class="badge b-mal">${t("revLate")} ${fmt(n)}</span>`;
+  if(d<=30)return`<span class="badge b-av">${t("revNext")} ${fmt(n)}</span>`;
+  return`<span class="badge b-ok">${t("revNext")} ${fmt(n)}</span>`;}
+
+/* ================= NAVEGACIÓN ================= */
+let stack=[["home"]];
+const app=document.getElementById("app");
+function go(v,a){stack.push([v,a]);render();}
+function back(){stack.pop();if(!stack.length)stack=[["home"]];render();}
+function render(){
+  document.documentElement.style.setProperty("--fs",[0,"19px","22px","25px"][S.font]);
+  document.documentElement.lang=L();
+  if(!S.onb) return welcome();
+  const [v,a]=stack[stack.length-1];
+  ({home,list,detail,form,emer,emerOne,pasar,cfg,huesped,gview,obras,obra,planos,plano,seguro,seguroForm}[v])(a);
+  if(!["emer","emerOne","form","gview","seguroForm"].includes(v)) app.insertAdjacentHTML("beforeend",`<div class="sosbar"><button id="sosB">${ic("alert")} ${t("sos")}</button></div>`);
+  const sb=document.getElementById("sosB"); if(sb) sb.onclick=()=>go("emer");
+  const bb=document.getElementById("bk"); if(bb) bb.onclick=back;
+  window.scrollTo(0,0);
+}
+const pageHead=title=>`<div class="pagehead"><button class="ibtn" id="bk" aria-label="Atrás">${ic("back")}</button><h1>${esc(title)}</h1></div>`;
+
+/* ================= BIENVENIDA ================= */
+function welcome(){
+  app.innerHTML=`<div class="welcome"><div class="in">
+    ${LOGO("logo")}
+    <h1><small>${t("appA")}</small>${t("appB")}</h1>
+    <p>${t("welcome")}</p>
+    <label for="hn">${t("nameHouse")}</label>
+    <input id="hn" value="${esc(t("myHouse"))}">
+    <div class="hint" style="color:#cfe0d8">${t("nameHint")}</div>
+    <button class="btn" id="go">${t("start")} ${ic("chev")}</button></div></div>`;
+  document.getElementById("go").onclick=()=>{
+    const n=document.getElementById("hn").value.trim()||t("myHouse");
+    if(!S.houses.length){const h=newHouse(n);S.houses.push(h);S.cur=h.id;} else H().name=n;
+    S.onb=true; persist(); render();
+  };
+}
+
+/* ================= INICIO ================= */
+function alerts(){
+  const h=H(),out=[];
+  h.revs.forEach(i=>{const n=revNext(i);if(n){const d=days(n);
+    if(d<0)out.push({lvl:"mal",txt:t("alRevLate").replace("{n}",i.rev),go:["detail",{s:"revs",id:i.id}]});
+    else if(d<=30)out.push({lvl:"av",txt:t("alRev").replace("{n}",i.rev)+" · "+fmt(n),go:["detail",{s:"revs",id:i.id}]});}});
+  h.aparatos.forEach(i=>{const e=warrEnd(i);if(e){const d=days(e);if(d>=0&&d<=60)out.push({lvl:"av",txt:t("alWarr").replace("{n}",i.nombre).replace("{d}",d),go:["detail",{s:"aparatos",id:i.id}]});}});
+  if(h.seguro.vence){const v=parse(h.seguro.vence),d=days(v);
+    if(d<0)out.push({lvl:"mal",txt:t("alSegOut").replace("{f}",fmt(v)),go:["seguro"]});
+    else if(d<=30)out.push({lvl:"av",txt:t("alSeg").replace("{f}",fmt(v)),go:["seguro"]});}
+  (h.inc||[]).filter(i=>i.estado!=="resuelta").forEach(i=>out.unshift({lvl:"mal",txt:t("alInc").replace("{n}",i.que),go:["detail",{s:"inc",id:i.id}]}));
+  const per={weekly:7,monthly:30}[S.backupEvery];
+  if(per&&Date.now()-S.lastBackup>per*864e5)out.push({lvl:"av",txt:t("alBackup"),go:["pasar"]});
+  return out;
+}
+function progress(){
+  const h=H(), tasks=[
+    [h.puntos.some(p=>p.tipo==="agua"),"nx_agua",["form",{s:"puntos",preset:{tipo:"agua"}}]],
+    [h.puntos.some(p=>p.tipo==="luz"),"nx_luz",["form",{s:"puntos",preset:{tipo:"luz"}}]],
+    [h.cuadro.length>0,"nx_cuadro",["form",{s:"cuadro"}]],
+    [h.pros.length>0,"nx_pros",["form",{s:"pros"}]],
+    [h.aparatos.length>0,"nx_aparatos",["form",{s:"aparatos"}]],
+    [h.revs.length>0,"nx_revs",["form",{s:"revs",preset:{rev:L()==="es"?"Caldera":"Boiler",cada:"12"}}]],
+    [!!(h.seguro.compania||h.seguro.tel24),"nx_seguro",["seguroForm"]],
+    [h.planos.some(pl=>(pl.pins||[]).length),"nx_plano",["planos"]]];
+  const done=tasks.filter(x=>x[0]).length;
+  return {pct:Math.round(done/tasks.length*100),next:tasks.find(x=>!x[0])};
+}
+function home(){
+  const h=H(),al=alerts(),pr=progress();
+  const statusCard=al.length?`
+    <div class="card status-wrap" style="margin-bottom:14px">
+      <div class="status" style="margin:0"><div class="dot" style="background:var(--avbg);color:var(--av)">${ic("alert")}</div>
+      <div><h2>${t("warnT")(al.length)}</h2></div></div>
+      ${al.map((a,k)=>`<div class="alert" data-k="${k}"><i class="pill" style="background:${a.lvl==="mal"?"var(--mal)":"var(--miel)"}"></i><span>${esc(a.txt)}</span>${ic("chev")}</div>`).join("")}
+    </div>`:`
+    <div class="card status"><div class="dot" style="background:var(--okbg);color:var(--ok)">${ic("check")}</div>
+      <div><h2>${t("okT")}</h2><p>${t("okP")}</p></div></div>`;
+  const progCard=pr.next?`
+    <div class="card progress" id="prog">
+      <div class="row"><span class="small" style="font-weight:700">${t("prog")}</span><span class="pct">${pr.pct}%</span></div>
+      <div class="bar"><i style="width:${Math.max(pr.pct,4)}%"></i></div>
+      <div class="next">${ic("plus")}<span><span class="small">${t("nextLbl")}</span><br>${t(pr.next[1])}</span></div>
+    </div>`:"";
+  app.innerHTML=`
+   <div class="top">
+     <div class="mark">${LOGO()}</div>
+     <div class="ttl"><small>${t("appA")}</small><b>${t("appB")}</b></div>
+     <button class="ibtn" id="cfgB" aria-label="${t("cfg")}">${ic("gear")}</button>
+   </div>
+   <main>
+     <button class="chip" id="houseChip" style="margin:0 0 14px">${ic("house")} ${esc(h.name)}</button>
+     ${statusCard}${progCard}
+     <h2 class="sect-title">${t("chapters")}</h2>
+     <div class="chapters">
+      ${["puntos","plano","cuadro","aparatos","pros","revs","seguro","obras","huesped","inc","pasar"].map((s,n)=>`
+        <button class="chap" data-s="${s}">
+          <div class="ico" style="background:${tint(s)};color:${col(s)}">${ic({pasar:"hand",huesped:"users",obras:"tools",plano:"map",seguro:"shield"}[s]||SEC[s].icon)}</div>
+          <div class="txt"><div class="num">${t("chapter")} ${n+1}</div><div class="name">${t(s)}</div><div class="desc">${t("d_"+s)}</div></div>
+          ${SEC[s]?`<div class="count" style="${s==="inc"&&h.inc.some(i=>i.estado!=="resuelta")?"background:var(--malbg);color:var(--mal)":""}">${s==="inc"?h.inc.filter(i=>i.estado!=="resuelta").length:h[s].length}</div>`:s==="obras"?`<div class="count">${h.obras.length}</div>`:s==="plano"?`<div class="count">${h.planos.length}</div>`:s==="seguro"&&(h.seguro.compania||h.seguro.tel24)?`<div class="count" style="background:var(--okbg);color:var(--ok)">${ic("check")}</div>`:ic("chev")}
+        </button>`).join("")}
+     </div>
+   </main>`;
+  document.getElementById("cfgB").onclick=()=>go("cfg");
+  document.getElementById("houseChip").onclick=()=>go("cfg");
+  const p=document.getElementById("prog"); if(p) p.onclick=()=>go(...pr.next[2]);
+  app.querySelectorAll(".alert").forEach(el=>el.onclick=()=>go(...al[el.dataset.k].go));
+  app.querySelectorAll(".chap").forEach(el=>el.onclick=()=>SEC[el.dataset.s]?go("list",el.dataset.s):go({plano:"planos"}[el.dataset.s]||el.dataset.s));
+}
+
+/* ================= LISTA / DETALLE / FORMULARIO ================= */
+function thumb(s,i){const sec=SEC[s];
+  if(sec.img&&i[sec.img])return`<img src="${img(i[sec.img])}" alt="">`;
+  return`<div class="ph" style="background:${tint(s)};color:${col(s)}">${ic(sec.itemIcon?sec.itemIcon(i):sec.icon)}</div>`;}
+function list(s){
+  const sec=SEC[s],items=H()[s];
+  app.innerHTML=pageHead(t(s))+`<main>
+    <button class="addrow" id="add"><span class="plus" style="background:${col(s)}">${ic("plus")}</span>${t("add_"+s)}</button>
+    ${items.length?`<div class="list">${items.map(i=>`
+      <button class="item" data-id="${i.id}">${thumb(s,i)}
+        <div style="flex:1;min-width:0"><div class="t">${esc(sec.title(i))}</div>
+        ${sec.sub(i)?`<div class="s">${esc(sec.sub(i))}</div>`:""}${sec.badge?sec.badge(i):""}</div>
+        ${ic("chev")}</button>`).join("")}</div>`
+    :`<div class="empty"><div class="big" style="background:${tint(s)};color:${col(s)}">${ic(sec.icon)}</div><h3>${t("em_"+s)}</h3></div>`}
+  </main>`;
+  document.getElementById("add").onclick=()=>go("form",{s,preset:s==="inc"?{fecha:new Date().toISOString().slice(0,10),estado:"abierta"}:undefined});
+  app.querySelectorAll(".item").forEach(el=>el.onclick=()=>go("detail",{s,id:el.dataset.id}));
+}
+function detail({s,id}){
+  const sec=SEC[s],i=H()[s].find(x=>x.id===id); if(!i) return back();
+  const photos=sec.fields.filter(f=>f[1]==="photo"&&i[f[0]]).map(f=>`<img class="hero" src="${img(i[f[0]])}" alt="">`).join("");
+  const rows=sec.fields.filter(f=>f[1]!=="photo"&&i[f[0]]).map(([k,ty])=>{
+    let v=esc(i[k]); if(ty==="date")v=fmt(parse(i[k])); if(ty==="select")v=t("t_"+i[k]);
+    return`<div><b>${fl(s,k)}</b>${v.replace(/\n/g,"<br>")}</div>`;}).join("");
+  app.innerHTML=pageHead(sec.title(i))+`<main>${photos}
+    ${sec.badge&&sec.badge(i)?`<div style="margin:-4px 0 12px">${sec.badge(i)}</div>`:""}
+    <div class="kv">${rows}</div>
+    ${i.tel?`<a class="btn" href="tel:${esc(i.tel.replace(/\s/g,""))}">${ic("phone")} ${s==="revs"?t("callInstaller"):t("call")} · ${esc(i.tel)}</a>`:""}
+    ${s==="revs"?`<button class="btn miel" id="done">${ic("check")} ${t("revDone")}</button>`:""}
+    ${s==="inc"&&i.estado!=="resuelta"?`<button class="btn miel" id="fix">${ic("check")} ${t("markFixed")}</button>`:""}
+    ${(()=>{const pp=pinnedIn(H(),s,id);return pp?`<button class="btn sec" id="seePl">${ic("map")} ${t("pl_see")}</button>`:"";})()}
+    <button class="btn sec" id="ed">${ic("edit")} ${t("edit")}</button>
+    <button class="btn ghost" id="dl">${ic("trash")} ${t("del")}</button></main>`;
+  const d=document.getElementById("done"); if(d) d.onclick=()=>{i.ultima=new Date().toISOString().slice(0,10);persist();toast(t("saved"));render();};
+  const fx=document.getElementById("fix"); if(fx) fx.onclick=()=>{i.estado="resuelta";persist();toast(t("saved"));render();};
+  const sp=document.getElementById("seePl"); if(sp) sp.onclick=()=>{const pp=pinnedIn(H(),s,id);go("plano",{id:pp.pl.id,focus:pp.p.id});};
+  document.getElementById("ed").onclick=()=>go("form",{s,id});
+  document.getElementById("dl").onclick=async()=>{if(await ask(t("sure"),{danger:true})){H()[s]=H()[s].filter(x=>x.id!==id);persist();toast(t("deleted"));back();}};
+}
+function form({s,id,preset}){
+  const sec=SEC[s],ex=id?H()[s].find(x=>x.id===id):null,v=Object.assign({},ex||preset||{});
+  app.innerHTML=pageHead(ex?t("edit"):t("add_"+s))+`<main><form id="f">${sec.fields.map(([k,ty,opts])=>{
+    const lab=`<label for="f_${k}">${fl(s,k)}</label>`;
+    if(ty==="select")return lab+`<select id="f_${k}" name="${k}">${opts.map(o=>`<option value="${o}" ${v[k]===o?"selected":""}>${t("t_"+o)}</option>`).join("")}</select>`;
+    if(ty==="textarea")return lab+`<textarea id="f_${k}" name="${k}">${esc(v[k])}</textarea>`;
+    if(ty==="photo")return lab+`<div class="photo-in" data-k="${k}">${v[k]?`<img src="${img(v[k])}">`:ic("camera")}<span>${v[k]?t("photoChange"):t("photo")}</span></div>
+      <input type="file" accept="image/*" data-k="${k}" style="display:none"><div class="hint">${t("photoHint")}</div>`;
+    return lab+`<input id="f_${k}" name="${k}" type="${ty}" ${ty==="number"?'inputmode="numeric" min="0"':""} value="${esc(v[k])}">`;
+  }).join("")}
+  <button class="btn" type="submit" style="margin-top:26px">${ic("check")} ${t("save")}</button>
+  <button class="btn sec" type="button" id="cx">${t("cancel")}</button></form></main>`;
+  app.querySelectorAll(".photo-in").forEach(box=>{
+    const inp=app.querySelector(`input[type=file][data-k="${box.dataset.k}"]`);
+    box.onclick=()=>inp.click();
+    inp.onchange=async()=>{if(!inp.files[0])return;v[box.dataset.k]=await shrink(inp.files[0]);
+      box.innerHTML=`<img src="${img(v[box.dataset.k])}"><span>${t("photoChange")}</span>`;};
+  });
+  document.getElementById("cx").onclick=back;
+  document.getElementById("f").onsubmit=e=>{e.preventDefault();
+    new FormData(e.target).forEach((val,k)=>{if(typeof val==="string")v[k]=val.trim();});
+    if(ex)Object.assign(ex,v);else{v.id=uid();H()[s].push(v);}
+    persist();toast(t("saved"));stack.pop();
+    if(!ex&&stack[stack.length-1][0]!=="list"&&stack[stack.length-1][0]!=="emerOne")stack.push(["list",s]);
+    render();};
+}
+function shrink(file,m=900,q=.65){return new Promise(res=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{
+  sc=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement("canvas");
+  c.width=im.width*sc;c.height=im.height*sc;c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+  res(c.toDataURL("image/jpeg",q));};im.src=r.result;};r.readAsDataURL(file);});}
+
+/* ================= EMERGENCIA ================= */
+const EMER=[["agua","drop","#2F6F8F","agua"],["luz","bolt","#B7861F","luz"],["gas","smell","#8A6D3B","gas"],["fuego","flame","#D32F2F",null]];
+function emerHead(title){return`<div class="ehead"><div class="in"><button class="ibtn" id="bk">${ic("back")}</button><h1>${esc(title)}</h1></div></div>`;}
+function emer(){
+  app.innerHTML=emerHead(t("e_title"))+`<main>
+    <p class="small" style="margin:6px 2px 0">${t("e_calm")}</p>
+    ${segBtn(H())}
+    <div class="egrid">${EMER.map(([k,icon,c])=>`<button class="ebtn" data-k="${k}"><span class="c" style="background:${c}">${ic(icon)}</span>${t("e_"+k)}</button>`).join("")}</div>
+    <a class="btn sos" href="tel:112" style="margin-top:18px">${ic("phone")} ${t("call112")}</a></main>`;
+  app.querySelectorAll(".ebtn").forEach(b=>b.onclick=()=>go("emerOne",b.dataset.k));
+}
+function emerOne(k){
+  const [,,,tipo]=EMER.find(e=>e[0]===k);
+  const pts=tipo?H().puntos.filter(p=>p.tipo===tipo):[];
+  const pro=H().pros.find(p=>p.tel&&new RegExp({agua:"fontan|plumb",luz:"electric",gas:"gas"}[k]||"^$","i").test(p.oficio||""));
+  app.innerHTML=emerHead(t("e_"+k))+`<main>
+    <div class="card"><div class="small" style="font-weight:700;text-transform:uppercase;letter-spacing:.8px">${t("e_steps")}</div>
+      <ol class="steps">${t("s_"+k).map(x=>`<li>${esc(x)}</li>`).join("")}</ol></div>
+    ${tipo?`<div class="card where" style="margin-top:12px"><div class="small" style="font-weight:700;text-transform:uppercase;letter-spacing:.8px">${t("e_where")}</div>
+      ${pts.length?pts.map(p=>{const pp=pinnedIn(H(),"puntos",p.id);return `${p.foto?`<img src="${img(p.foto)}">`:""}<p style="margin:8px 0"><b>${esc(p.nombre||t("t_"+p.tipo))}</b><br>${esc(p.donde).replace(/\n/g,"<br>")}</p>${pp?`<div class="small" style="font-weight:700;margin:10px 0 6px">${ic("map")} ${esc(pp.pl.nombre)}</div>${planHTML(H(),pp.pl,{focus:pp.p.id})}`:""}`;}).join("")
+      :`<p class="small">${t("e_none")}</p><button class="btn sec" id="addNow">${ic("plus")} ${t("e_addNow")}</button>`}</div>`:""}
+    ${pro?`<a class="btn" href="tel:${esc(pro.tel.replace(/\s/g,""))}">${ic("phone")} ${t("call")} · ${esc([pro.oficio,pro.nombre].filter(Boolean).join(" · "))}</a>`:""}
+    ${k==="gas"||k==="fuego"?`<a class="btn sos" href="tel:112">${ic("phone")} ${t("call112")}</a>`:""}
+    ${segBtn(H(),true)}</main>`;
+  const a=document.getElementById("addNow"); if(a) a.onclick=()=>go("form",{s:"puntos",preset:{tipo}});
+}
+
+/* ================= PASAR EL LIBRO ================= */
+function download(obj,name){
+  const blob=new Blob([JSON.stringify(obj)],{type:"application/json"}),file=new File([blob],name,{type:"application/json"});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:name}).catch(()=>{});return;}
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+function pickFile(cb){const i=document.createElement("input");i.type="file";i.accept=".json,application/json,application/octet-stream,text/plain";
+  i.onchange=()=>{const r=new FileReader();r.onload=()=>{try{cb(JSON.parse(r.result));}catch(e){toast("✕");}};r.readAsText(i.files[0]);};i.click();}
+const slug=s=>s.normalize("NFD").replace(/[^\w]+/g,"_").toLowerCase();
+function pasar(){
+  app.innerHTML=pageHead(t("pasar"))+`<main>
+    <div class="card" style="display:flex;gap:14px;align-items:flex-start">
+      <div class="ico" style="width:56px;height:56px;border-radius:16px;background:${tint("pasar")};color:var(--pino);display:flex;align-items:center;justify-content:center;flex:none">${ic("hand")}</div>
+      <p style="margin:0">${t("p_txt")}</p></div>
+    <button class="btn" id="pdf" style="background:var(--teja)">${ic("print")} ${t("pdf_btn")}</button>
+    <button class="btn" id="ex">${ic("hand")} ${t("p_export")}</button>
+    <button class="btn sec" id="im">${ic("down")} ${t("p_import")}</button>
+    <button class="btn sec" id="ap">${ic("tools")} ${t("ap_receive")}</button>
+    <h2 class="sect-title" style="margin-top:28px">${t("p_safety")}</h2>
+    <button class="btn miel" id="bkA">${ic("save")} ${t("p_backupAll")}</button>
+    <button class="btn sec" id="rs">${t("p_restore")}</button></main>`;
+  document.getElementById("pdf").onclick=libroPDF;
+  document.getElementById("ex").onclick=()=>download({libroCasa:1,house:H()},"libro_"+slug(H().name)+".json");
+  document.getElementById("im").onclick=()=>pickFile(receiveSheet);
+  document.getElementById("ap").onclick=()=>pickFile(receiveSheet);
+  document.getElementById("bkA").onclick=()=>{S.lastBackup=Date.now();persist();download({libroCasaBackup:1,data:S},"copia_libro_casa_"+new Date().toISOString().slice(0,10)+".json");};
+  document.getElementById("rs").onclick=()=>pickFile(async d=>{if(!d.data||!d.data.houses)return toast("✕");if(!await ask(t("sureRestore"),{ok:t("p_restore")}))return;
+    S=d.data;S.onb=true;persist();stack=[["home"]];render();toast(t("saved"));});
+}
+
+/* ================= APORTACIONES DE PROFESIONALES ================= */
+// Formatos aceptados: {libroCasaAporte:1,...} (trabajo de un profesional) o {libroCasa:1,house:{...}} (libro completo).
+const SECS=["puntos","cuadro","aparatos","pros","revs"];
+function normAporte(d){
+  if(d&&d.libroCasaAporte) return d;
+  if(d&&d.house){const h=d.house,o=h.obra||{};
+    return {id:"libro-"+(h.id||uid()),fecha:o.fechaEntrega||"",de:{empresa:o.empresa||"",gremio:o.gremio||"",tel:o.tel||"",logo:o.logo||""},
+      nombreCasa:h.name||"",puntos:h.puntos,cuadro:h.cuadro,aparatos:h.aparatos,pros:h.pros,revs:h.revs,
+      obra:(o.trabajos||o.fotosOcultas||o.materiales||o.documentos||o.fases)?o:null};}
+  return null;
+}
+function aporteCounts(a){
+  const n={};SECS.forEach(s=>n[s]=(a[s]||[]).length);
+  const o=a.obra||{};n.fotos=(o.fotosOcultas||[]).length;n.mat=(o.materiales||[]).length;n.docs=(o.documentos||[]).length;n.trab=(o.trabajos||[]).length;
+  return n;
+}
+function mergeAporte(h,a){
+  fixH(h); h.obras=h.obras||[];
+  const pre=(a.id||uid())+":"; let added=0;
+  SECS.forEach(s=>(a[s]||[]).forEach(it=>{
+    const nid=pre+(it.id||uid());
+    const ex=h[s].find(x=>x.id===nid);
+    if(ex){Object.assign(ex,it,{id:nid,origen:a.de&&a.de.empresa||""});added++;return;}
+    if(s==="pros"&&it.tel&&h.pros.some(x=>(x.tel||"").replace(/\D/g,"")===String(it.tel).replace(/\D/g,"")))return;
+    h[s].push(Object.assign({},it,{id:nid,origen:a.de&&a.de.empresa||""})); added++;
+  }));
+  // el profesional queda en "Quién hizo qué"
+  const de=a.de||{};
+  if(de.empresa&&!(de.tel&&h.pros.some(x=>(x.tel||"").replace(/\D/g,"")===String(de.tel).replace(/\D/g,"")))){
+    h.pros.push({id:pre+"de",oficio:de.gremio||"",nombre:de.empresa+(de.tecnico?" ("+de.tecnico+")":""),tel:de.tel||"",
+      trabajo:(a.obra&&a.obra.titulo)||((a.obra&&a.obra.trabajos||[]).map(x=>x.texto).slice(0,3).join(". "))||"",fecha:a.fecha||new Date().toISOString().slice(0,10),origen:de.empresa});added++;}
+  // la obra con sus fotos de lo que quedó tapado
+  {
+    const o=a.obra||{}; h.obras=h.obras.filter(x=>x.id!==pre+"obra");
+    h.obras.unshift({id:pre+"obra",titulo:o.titulo||de.gremio||t("ob_work"),empresa:de.empresa||"",gremio:de.gremio||"",tel:de.tel||"",logo:de.logo||"",
+      fecha:a.fecha||o.fechaEntrega||new Date().toISOString().slice(0,10),trabajos:o.trabajos||[],fotosOcultas:o.fotosOcultas||[],materiales:o.materiales||[],documentos:o.documentos||[],fases:o.fases||[]});
+  }
+  return added;
+}
+function receiveSheet(raw){
+  const a=normAporte(raw); if(!a) return toast("✕");
+  const n=aporteCounts(a), de=a.de||{}, l=document.getElementById("layer");
+  const rows=[["puntos","key"],["cuadro","bolt"],["aparatos","washer"],["pros","tools"],["revs","cal"]].filter(([s])=>n[s])
+    .map(([s,icn])=>`<div class="alert" style="cursor:default"><i style="color:${col(s)};display:flex">${ic(icn)}</i><span>${t(s)}</span><b>${n[s]}</b></div>`).join("")
+    +(n.fotos?`<div class="alert" style="cursor:default">${ic("camera")}<span>${t("ob_hidden")}</span><b>${n.fotos}</b></div>`:"")
+    +(n.mat?`<div class="alert" style="cursor:default">${ic("list")}<span>${t("ob_mat")}</span><b>${n.mat}</b></div>`:"")
+    +(n.docs?`<div class="alert" style="cursor:default">${ic("save")}<span>${t("ob_docs")}</span><b>${n.docs}</b></div>`:"");
+  l.innerHTML=`<div class="modal"><div class="sheet">
+    <div style="display:flex;gap:14px;align-items:center">
+      ${de.logo?`<img src="${img(de.logo)}" style="width:60px;height:60px;border-radius:14px;object-fit:contain;background:#fff">`:`<div class="dot" style="width:60px;height:60px;border-radius:16px;background:${tint("pros")};color:${col("pros")};display:flex;align-items:center;justify-content:center">${ic("tools")}</div>`}
+      <div><div class="small">${t("ap_from")}</div><h2 class="serif" style="margin:0;color:var(--pino)">${esc(de.empresa||t("ap_unknown"))}</h2><div class="small">${esc([de.gremio,a.fecha?fmt(parse(a.fecha)):""].filter(Boolean).join(" · "))}</div></div></div>
+    <div class="card" style="margin-top:14px;padding:6px 16px">${rows||`<p class="small">${t("ap_empty")}</p>`}</div>
+    <label for="apH">${t("ap_where")}</label>
+    <select id="apH">${S.houses.map(h=>`<option value="${h.id}" ${h.id===S.cur?"selected":""}>${esc(h.name)}</option>`).join("")}<option value="__new">＋ ${t("ap_newHouse")}${a.nombreCasa?": "+esc(a.nombreCasa):""}</option></select>
+    <button class="btn" id="apOk" style="margin-top:20px">${ic("check")} ${t("ap_add")}</button>
+    <button class="btn sec" id="apNo">${t("cancel")}</button></div></div>`;
+  document.getElementById("apNo").onclick=()=>l.innerHTML="";
+  document.getElementById("apOk").onclick=()=>{
+    let hid=document.getElementById("apH").value,h;
+    if(hid==="__new"){ if(!S.pro&&S.houses.length>=1){l.innerHTML="";return proSheet();}
+      h=newHouse(a.nombreCasa||de.empresa||t("myHouse")); S.houses.push(h); }
+    else h=S.houses.find(x=>x.id===hid);
+    mergeAporte(h,a); S.cur=h.id; persist(); l.innerHTML="";
+    toast(t("ap_done")); stack=[["home"]]; render();
+  };
+}
+
+/* ===== Capítulo Obras y trabajos ===== */
+function obras(){
+  const list=H().obras||[];
+  app.innerHTML=pageHead(t("obras"))+`<main>
+    <button class="addrow" id="rcv"><span class="plus" style="background:${col("obras")}">${ic("down")}</span>${t("ap_receive")}</button>
+    ${list.length?`<div class="list">${list.map(o=>`<button class="item" data-id="${o.id}">
+      ${o.fotosOcultas&&o.fotosOcultas[0]&&o.fotosOcultas[0].foto?`<img src="${img(o.fotosOcultas[0].foto)}" alt="">`:`<div class="ph" style="background:${tint("obras")};color:${col("obras")}">${ic("tools")}</div>`}
+      <div style="flex:1;min-width:0"><div class="t">${esc(o.titulo)}</div><div class="s">${esc([o.empresa,o.fecha?fmt(parse(o.fecha)):""].filter(Boolean).join(" · "))}</div>
+      ${o.fotosOcultas&&o.fotosOcultas.length?`<span class="badge b-ok">${o.fotosOcultas.length} ${t("ob_hiddenShort")}</span>`:""}</div>${ic("chev")}</button>`).join("")}</div>`
+    :`<div class="empty"><div class="big" style="background:${tint("obras")};color:${col("obras")}">${ic("tools")}</div><h3>${t("em_obras")}</h3><p class="small">${t("em_obrasP")}</p></div>`}
+  </main>`;
+  document.getElementById("rcv").onclick=()=>pickFile(receiveSheet);
+  app.querySelectorAll(".item").forEach(el=>el.onclick=()=>go("obra",el.dataset.id));
+}
+function obra(id){
+  const h=H(),o=(h.obras||[]).find(x=>x.id===id); if(!o) return back();
+  const blk=(title,icn,body)=>body?`<div class="card gsec" style="margin-top:12px"><h3><span class="d" style="background:${tint("obras")};color:${col("obras")}">${ic(icn)}</span>${title}</h3>${body}</div>`:"";
+  const fotos=(o.fotosOcultas||[]).map(f=>`<div style="margin:10px 0">${f.foto?`<img class="hero" src="${img(f.foto)}" style="margin-bottom:6px">`:""}<b>${esc([f.estancia,f.oficio].filter(Boolean).join(" · "))}</b>${f.nota?`<div>${esc(f.nota)}</div>`:""}</div>`).join("");
+  const mats=(o.materiales||[]).map(m=>`<div class="alert" style="cursor:default;align-items:flex-start">${m.foto?`<img src="${img(m.foto)}" style="width:52px;height:52px;border-radius:10px;object-fit:cover">`:""}<span><b>${esc([m.tipo,m.estancia].filter(Boolean).join(" · "))}</b><br><span class="small">${esc([m.marca,m.modelo,m.color,m.lote&&("lote "+m.lote),m.proveedor].filter(Boolean).join(" · "))}</span></span></div>`).join("");
+  const docs=(o.documentos||[]).map(d=>`<div class="alert" style="cursor:default">${ic("save")}<span>${esc(d.nombre||d.tipo||"")}${d.fecha?` <span class="small">· ${fmt(parse(d.fecha))}</span>`:""}</span>${/^https?:\/\//i.test(d.url||"")?`<a class="chip" style="margin:0" href="${esc(d.url)}" target="_blank" rel="noopener">${t("ob_open")}</a>`:""}</div>${d.foto?`<img class="hero" src="${img(d.foto)}">`:""}`).join("");
+  const trab=(o.trabajos||[]).map(x=>`<li>${esc(x.texto||x)}${x.fecha?` <span class="small">· ${fmt(parse(x.fecha))}</span>`:""}</li>`).join("");
+  app.innerHTML=pageHead(o.titulo)+`<main>
+    <div class="card" style="display:flex;gap:14px;align-items:center">
+      ${o.logo?`<img src="${img(o.logo)}" style="width:56px;height:56px;border-radius:14px;object-fit:contain;background:#fff">`:`<div class="dot" style="width:56px;height:56px;border-radius:16px;background:${tint("obras")};color:${col("obras")};display:flex;align-items:center;justify-content:center;flex:none">${ic("tools")}</div>`}
+      <div><b>${esc(o.empresa||"")}</b><div class="small">${esc([o.gremio,o.fecha?fmt(parse(o.fecha)):""].filter(Boolean).join(" · "))}</div></div></div>
+    ${o.tel?`<a class="btn" href="tel:${esc(String(o.tel).replace(/\s/g,""))}">${ic("phone")} ${t("callInstaller")}</a>`:""}
+    ${blk(t("ob_hidden"),"camera",fotos?`<p class="small">${t("ob_hiddenP")}</p>${fotos}`:"")}
+    ${blk(t("ob_work"),"list",trab?`<ul style="margin:0;padding-left:20px">${trab}</ul>`:"")}
+    ${blk(t("ob_mat"),"washer",mats)}
+    ${blk(t("ob_docs"),"save",docs)}
+    <button class="btn ghost" id="obDel">${ic("trash")} ${t("del")}</button></main>`;
+  document.getElementById("obDel").onclick=async()=>{if(await ask(t("sure"),{danger:true})){h.obras=h.obras.filter(x=>x.id!==id);persist();toast(t("deleted"));back();}};
+}
+
+/* ================= HUÉSPEDES E INQUILINOS ================= */
+const b64u={enc:b=>{let s="";b.forEach(x=>s+=String.fromCharCode(x));return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");},
+  dec:s=>{s=s.replace(/-/g,"+").replace(/_/g,"/");const r=atob(s),u=new Uint8Array(r.length);for(let i=0;i<r.length;i++)u[i]=r.charCodeAt(i);return u;}};
+async function packGuide(o){
+  const raw=new TextEncoder().encode(JSON.stringify(o));
+  if(window.CompressionStream){try{const z=new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream("deflate-raw"))).arrayBuffer());return "z"+b64u.enc(z);}catch(e){}}
+  return "p"+b64u.enc(raw);
+}
+async function unpackGuide(c){
+  let bytes=b64u.dec(c.slice(1));
+  if(c[0]==="z") bytes=new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer());
+  return JSON.parse(new TextDecoder().decode(bytes));
+}
+function guidePayload(){const h=H(),g=h.huesped;return{v:1,c:(window.NUBE&&h.cloudId)||"",h:h.name,t:g.tel||"",wn:g.wifiN||"",wp:g.wifiP||"",e:g.entrada||"",n:g.normas||"",b:g.basura||"",x:g.extra||""};}
+function waNum(tel){let d=String(tel||"").replace(/\D/g,"");if(d.startsWith("00"))d=d.slice(2);if(d.length===9)d="34"+d;return d;}
+
+function huesped(){
+  const g=H().huesped;
+  const f=(k,lab,ty="text",ph="")=>`<label for="g_${k}">${lab}</label>`+(ty==="textarea"
+    ?`<textarea id="g_${k}" data-k="${k}" placeholder="${esc(ph)}">${esc(g[k])}</textarea>`
+    :`<input id="g_${k}" data-k="${k}" type="${ty}" placeholder="${esc(ph)}" value="${esc(g[k])}">`);
+  app.innerHTML=pageHead(t("huesped"))+`<main>
+    <div class="card small" style="display:flex;gap:12px;align-items:flex-start">${ic("info")}<span>${t("g_intro")}</span></div>
+    ${window.NUBE?`<div class="card status" style="margin-top:12px"><div class="dot" style="background:var(--okbg);color:var(--ok)">${ic("check")}</div><div><h2>${t("cloudOn")}</h2><p>${t("cloudOnP")}</p></div></div>`
+     :`<div class="card status" style="margin-top:12px"><div class="dot" style="background:#E6F1EA;color:#1F8B4C">${ic("chat")}</div><div><h2>${t("cloudOff")}</h2><p>${t("cloudOffP")}</p></div></div>`}
+    <button class="btn" id="qrB" style="background:var(--c-huesped)">${ic("qr")} ${t("g_qr")}</button>
+    <button class="btn sec" id="pvB">${ic("eye")} ${t("g_preview")}</button>
+    ${f("tel",t("g_tel"),"tel","600 000 000")}
+    ${f("wifiN",t("g_wifiN"))}${f("wifiP",t("g_wifiP"))}
+    ${f("entrada",t("g_entrada"),"textarea",t("g_entradaPh"))}
+    ${f("normas",t("g_normas"),"textarea")}
+    ${f("basura",t("g_basura"),"textarea")}
+    ${f("extra",t("g_extra"),"textarea",t("g_extraPh"))}
+    <label for="g_url">${t("g_url")}</label>
+    <input id="g_url" type="url" placeholder="https://…" value="${esc(S.baseUrl||"")}">
+    <div class="hint">${t("g_urlHint")}</div>
+    <button class="btn" id="gSave" style="margin-top:22px">${ic("check")} ${t("save")}</button></main>`;
+  const saveAll=()=>{app.querySelectorAll("[data-k]").forEach(el=>g[el.dataset.k]=el.value.trim());S.baseUrl=document.getElementById("g_url").value.trim();persist();};
+  app.querySelectorAll("input,textarea").forEach(el=>el.addEventListener("change",saveAll));
+  document.getElementById("gSave").onclick=()=>{saveAll();toast(t("saved"));};
+  document.getElementById("pvB").onclick=()=>{saveAll();go("gview");};
+  document.getElementById("qrB").onclick=async()=>{saveAll();if(!g.tel){toast(t("g_needTel"));document.getElementById("g_tel").focus();return;}qrSheet();};
+}
+async function qrSheet(){
+  await cloudCasa();
+  const base=(S.baseUrl||location.href.split("#")[0]).trim();
+  const url=base+"#g="+await packGuide(guidePayload());
+  let svg="";try{const q=qrcode(0,"M");q.addData(url);q.make();svg=q.createSvgTag({cellSize:4,margin:4,scalable:true});}catch(e){svg="<p>QR ✕</p>";}
+  const warn=!S.baseUrl&&location.protocol==="file:";
+  const l=document.getElementById("layer");
+  l.innerHTML=`<div class="modal"><div class="sheet">
+    ${warn?`<div class="card small noprint" style="background:var(--avbg);border-color:#F0D9A8;margin-bottom:12px">${t("g_localWarn")}</div>`:""}
+    <div class="poster">
+      <div style="width:64px;margin:0 auto">${LOGO()}</div>
+      <h2>${t("g_posterT")}</h2>
+      <div style="color:#5E6963">${t("g_posterP")}</div>
+      <div class="qr" style="margin:16px auto 6px">${svg}</div>
+      <b>${esc(H().name)}</b>
+      <div class="langs">ES · Something broken or missing? Scan me · EN</div>
+    </div>
+    <button class="btn noprint" id="prB">${ic("down")} ${t("g_print")}</button>
+    <button class="btn sec noprint" id="clB">${t("g_close")}</button></div></div>`;
+  document.getElementById("prB").onclick=()=>window.print();
+  document.getElementById("clB").onclick=()=>l.innerHTML="";
+}
+function gview(){ guestView(guidePayload(),true); }
+async function cloudCasa(){
+  if(!window.NUBE) return;
+  const h=H(); if(!h.cloudId){h.cloudId=(crypto.randomUUID?crypto.randomUUID():uid()+uid()+uid()).replace(/-/g,"");persist();}
+  try{await NUBE.ensureCasa(h.cloudId,h.name);startListeners();}catch(e){console.warn(e);toast(t("cloudErr"));}
+}
+/* El dueño recibe los avisos en directo */
+function startListeners(){
+  if(!window.NUBE||!window.OWNER) return;
+  S.houses.filter(h=>h.cloudId).forEach(h=>NUBE.listen(h.cloudId,d=>{
+    fixH(h);
+    if(h.inc.some(i=>i.rid===d.id)){NUBE.markReceived(h.cloudId,d.id).catch(()=>{});return;}
+    const it={id:uid(),rid:d.id,que:d.que||t("t_"+(d.cat||"otro2")),cat:d.cat||"otro2",fecha:new Date().toISOString().slice(0,10),estado:"abierta",
+      notas:t("byGuest")+": "+(d.nombre||t("gv_guest")),origen:"huesped"};
+    if(d.foto) it.foto=d.foto;
+    h.inc.unshift(it); persist();
+    NUBE.markReceived(h.cloudId,d.id).catch(()=>{});
+    const msg=t("newInc").replace("{h}",h.name).replace("{n}",it.que);
+    toast(msg);
+    try{if("Notification" in window&&Notification.permission==="granted")new Notification(t("appA")+" "+t("appB"),{body:msg,icon:"icons/icon-192.png"});}catch(e){}
+    const v=(stack[stack.length-1]||["home"])[0]; if(["home","list"].includes(v)&&!document.getElementById("layer").innerHTML) render();
+  }));
+}
+window.onNubeReady=()=>startListeners();
+
+function guestView(d,preview){
+  const sec=(icon,title,body)=>body?`<div class="card gsec"><h3><span class="d">${ic(icon)}</span>${title}</h3>${body}</div>`:"";
+  app.innerHTML=`<div class="guest">
+    ${preview?`<div class="pagehead" style="background:var(--avbg)"><button class="ibtn" id="bk">${ic("back")}</button><h1 style="font-size:1em">${t("g_preview")}</h1></div>`:""}
+    <div class="ghero"><div class="in">${LOGO("logo")}<h1>${t("gv_wel")} · ${esc(d.h)}</h1><p>${t("gv_sub")}</p></div></div>
+    <main style="padding-bottom:40px">
+      <button class="btn" id="rep" style="background:var(--c-inc);min-height:72px;font-size:1.05em;margin-top:0">${ic("chat")} ${t("gv_report")}</button>
+      <p class="small" style="margin:8px 4px 4px;text-align:center">${t("gv_reportSub")}</p>
+      ${d.wn||d.wp?sec("wifi",t("gv_wifi"),`<div class="small">${esc(d.wn)}</div>${d.wp?`<div class="wifi"><span id="wp">${esc(d.wp)}</span><button class="chip" id="cp" style="margin:0">${t("gv_copy")}</button></div>`:""}`):""}
+      ${sec("door",t("g_entrada"),d.e?`<p>${esc(d.e)}</p>`:"")}
+      ${sec("info",t("g_extra"),d.x?`<p>${esc(d.x)}</p>`:"")}
+      ${sec("list",t("g_normas"),d.n?`<p>${esc(d.n)}</p>`:"")}
+      ${sec("bin",t("g_basura"),d.b?`<p>${esc(d.b)}</p>`:"")}
+      <div class="card gsec"><h3><span class="d" style="background:var(--malbg);color:var(--sos)">${ic("alert")}</span>${t("gv_emer")}</h3>
+        <a class="btn sos" href="tel:112">${ic("phone")} ${t("call112")}</a>
+        ${d.t?`<a class="btn sec" href="tel:+${waNum(d.t)}">${ic("phone")} ${t("gv_call")}</a>`:""}</div>
+    </main></div>`;
+  const bk=document.getElementById("bk"); if(bk) bk.onclick=back;
+  const cp=document.getElementById("cp"); if(cp) cp.onclick=()=>{try{navigator.clipboard.writeText(d.wp);}catch(e){} cp.textContent=t("gv_copied");};
+  document.getElementById("rep").onclick=()=>reportSheet(d);
+  window.scrollTo(0,0);
+}
+function reportSheet(d){
+  const cats=["rota","falta","nofunc","limpieza","otro2"]; let cat=null;
+  const l=document.getElementById("layer");
+  l.innerHTML=`<div class="modal"><div class="sheet">
+    <h2 class="serif" style="margin:0 0 4px;color:var(--pino)">${t("gv_report")}</h2>
+    <label>${t("gv_what")}</label>
+    <div class="cats">${cats.map(c=>`<button type="button" data-c="${c}">${t("t_"+c)}</button>`).join("")}</div>
+    <label for="rd">${t("gv_desc")}</label><textarea id="rd" placeholder="${esc(t("gv_descPh"))}"></textarea>
+    <label for="rn">${t("gv_name")}</label><input id="rn" maxlength="80">
+    ${d.c?`<label>${t("gv_photo")}</label><div class="photo-in" id="rph">${ic("camera")}<span>${t("photo")}</span></div><input type="file" accept="image/*" id="rpf" style="display:none">
+    <button class="btn" id="snd" style="background:var(--c-inc);margin-top:20px">${ic("check")} ${t("gv_send")}</button>
+    <p class="hint" style="text-align:center">${t("gv_or")}</p>`:""}
+    <button class="btn" id="wa" style="background:#1F8B4C;margin-top:${d.c?"6px":"20px"}">${ic("chat")} ${t("gv_wa")}</button>
+    <button class="btn sec" id="sm">${t("gv_sms")}</button>
+    <p class="hint" style="text-align:center">${t("gv_photoTip")}</p>
+    <button class="btn ghost" id="rc" style="color:var(--gris)">${t("cancel")}</button></div></div>`;
+  l.querySelectorAll(".cats button").forEach(b=>b.onclick=()=>{cat=b.dataset.c;l.querySelectorAll(".cats button").forEach(x=>x.classList.toggle("on",x===b));});
+  const msg=()=>{const desc=document.getElementById("rd").value.trim(),nm=document.getElementById("rn").value.trim();
+    if(!cat&&!desc){toast(t("gv_pick"));return null;}
+    return `🏠 ${t("gv_msg").replace("{h}",d.h)}\n${cat?"• "+t("t_"+cat)+"\n":""}${desc}${nm?"\n— "+nm:""}`;};
+  const num=waNum(d.t); let foto=null;
+  const rph=document.getElementById("rph");
+  if(rph){const f=document.getElementById("rpf");rph.onclick=()=>f.click();
+    f.onchange=async()=>{if(!f.files[0])return;foto=await shrink(f.files[0]);rph.innerHTML=`<img src="${img(foto)}"><span>${t("photoChange")}</span>`;};}
+  const snd=document.getElementById("snd");
+  if(snd) snd.onclick=async()=>{
+    const desc=document.getElementById("rd").value.trim(),nm=document.getElementById("rn").value.trim();
+    if(!cat&&!desc) return toast(t("gv_pick"));
+    if(!window.NUBE) return toast(t("cloudErr"));
+    snd.disabled=true; snd.textContent=t("gv_sending");
+    const data={cat:cat||"otro2",que:(desc||t("t_"+cat)).slice(0,1000),lang:L()};
+    if(nm) data.nombre=nm.slice(0,80); if(foto&&foto.length<400000) data.foto=foto;
+    try{await NUBE.sendInc(d.c,data);
+      l.querySelector(".sheet").innerHTML=`<div style="text-align:center;padding:20px 0"><div class="dot" style="width:84px;height:84px;border-radius:50%;margin:0 auto 16px;background:var(--okbg);color:var(--ok);display:flex;align-items:center;justify-content:center">${ic("check")}</div>
+        <h2 class="serif" style="color:var(--pino);margin:0 0 6px">${t("gv_sent")}</h2><p class="small">${t("gv_sentP")}</p>
+        <button class="btn sec" id="ok2">${t("g_close")}</button></div>`;
+      document.getElementById("ok2").onclick=()=>l.innerHTML="";
+    }catch(e){console.warn(e);snd.disabled=false;snd.innerHTML=ic("check")+" "+t("gv_send");toast(t("cloudErr"));}
+  };
+  document.getElementById("wa").onclick=()=>{const m=msg();if(m)location.href=`https://wa.me/${num}?text=${encodeURIComponent(m)}`;};
+  document.getElementById("sm").onclick=()=>{const m=msg();if(m)location.href=`sms:+${num}?body=${encodeURIComponent(m)}`;};
+  document.getElementById("rc").onclick=()=>l.innerHTML="";
+}
+async function boot(){
+  const m=location.hash.match(/^#g=(.+)$/);
+  if("serviceWorker" in navigator&&location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(()=>{});
+  if(m){try{const d=await unpackGuide(m[1]);document.documentElement.lang=L();return guestView(d,false);}catch(e){}}
+  const st=await loadState(); if(st) S=st;
+  if(S.houses.length&&S.onb===undefined) S.onb=true;
+  window.OWNER=true; render(); startListeners();
+  if(S.houses.some(h=>h.cloudId)&&"Notification" in window&&Notification.permission==="default") document.addEventListener("click",()=>Notification.requestPermission().catch(()=>{}),{once:true});
+}
+
+/* ================= PLANO DE LA CASA ================= */
+const PIN_COL={agua:"#2F6F8F",luz:"#B7861F",gas:"#C0392B",termo:"#2F6F8F",calef:"#C8613A",otro:"#5E6963"};
+function pinInfo(h,p){
+  if(p.ref&&SEC[p.ref.s]){const it=(h[p.ref.s]||[]).find(x=>x.id===p.ref.id);
+    if(it){const sc=SEC[p.ref.s];return{label:sc.title(it)||t(p.ref.s),item:it,s:p.ref.s,
+      color:p.ref.s==="puntos"?(PIN_COL[it.tipo]||PIN_COL.otro):`var(--c-${p.ref.s})`,
+      icon:p.ref.s==="puntos"?(TIPO_IC[it.tipo]||"key"):sc.icon};}}
+  return{label:p.label||"?",color:PIN_COL.otro,icon:"pin"};
+}
+function pinnedIn(h,s,id){for(const pl of h.planos||[])for(const p of pl.pins||[])if(p.ref&&p.ref.s===s&&p.ref.id===id)return{pl,p};return null;}
+function planHTML(h,pl,{focus=null,num=false,zoom=1,id=""}={}){
+  const pins=(pl.pins||[]).map((p,k)=>{const inf=pinInfo(h,p);
+    return `<button type="button" class="pin${focus===p.id?" focus":""}" data-pin="${esc(p.id)}" style="left:${(+p.x*100).toFixed(2)}%;top:${(+p.y*100).toFixed(2)}%;--pc:${inf.color}" aria-label="${esc(inf.label)}">${num?`<b>${k+1}</b>`:ic(inf.icon)}</button>`;}).join("");
+  return `<div class="planbox"><div class="plan"${id?` id="${id}"`:""} style="width:${zoom*100}%">${pl.img?`<img src="${img(pl.img)}" alt="" draggable="false">`:`<div class="grid"></div>`}${pins}</div></div>`;
+}
+function planos(){
+  const h=H();
+  app.innerHTML=pageHead(t("plano"))+`<main>
+    <p class="small" style="margin:0 2px 12px">${t("pl_intro")}</p>
+    <button class="addrow" id="addPl"><span class="plus" style="background:${col("plano")}">${ic("plus")}</span>${t("pl_add")}</button>
+    ${h.planos.length?`<div class="list">${h.planos.map(pl=>`<button class="item" data-id="${esc(pl.id)}">${pl.img?`<img src="${img(pl.img)}" alt="">`:`<div class="ph" style="background:${tint("plano")};color:${col("plano")}">${ic("map")}</div>`}
+      <div style="flex:1;min-width:0"><div class="t">${esc(pl.nombre)}</div><div class="s">${(pl.pins||[]).length} ${t("pl_pins")}</div></div>${ic("chev")}</button>`).join("")}</div>`
+    :`<div class="empty"><div class="big" style="background:${tint("plano")};color:${col("plano")}">${ic("map")}</div><h3>${t("em_plano")}</h3><p class="small">${t("em_planoP")}</p></div>`}
+  </main>`;
+  document.getElementById("addPl").onclick=newPlano;
+  app.querySelectorAll(".item").forEach(el=>el.onclick=()=>go("plano",{id:el.dataset.id}));
+}
+async function newPlano(){
+  const n=await ask(t("pl_name"),{input:H().planos.length?"":t("pl_default")}); if(!n) return;
+  const l=document.getElementById("layer");
+  l.innerHTML=`<div class="modal"><div class="sheet"><h2 class="serif" style="margin:0 0 4px;color:var(--pino)"></h2><p class="small">${t("pl_how")}</p>
+    <button class="btn" id="plPhoto">${ic("camera")} ${t("pl_photo")}</button>
+    <button class="btn sec" id="plGrid">${ic("map")} ${t("pl_grid")}</button>
+    <button class="btn ghost" id="plNo" style="color:var(--gris)">${t("cancel")}</button>
+    <input type="file" accept="image/*" id="plF" style="display:none"></div></div>`;
+  l.querySelector("h2").textContent=n;
+  const make=im=>{const pl={id:uid(),nombre:n,img:im||"",pins:[]};H().planos.push(pl);persist();l.innerHTML="";go("plano",{id:pl.id,edit:true});};
+  const f=document.getElementById("plF");
+  document.getElementById("plPhoto").onclick=()=>f.click();
+  f.onchange=async()=>{if(f.files[0]) make(await shrink(f.files[0],1600,.72));};
+  document.getElementById("plGrid").onclick=()=>make("");
+  document.getElementById("plNo").onclick=()=>l.innerHTML="";
+}
+let planZoom=1;
+function plano(arg){
+  const {id,edit=false,focus=null}=arg||{}, h=H(), pl=h.planos.find(x=>x.id===id); if(!pl) return back();
+  pl.pins=pl.pins||[]; let placing=null;
+  const setArg=o=>{stack[stack.length-1][1]=Object.assign({id},o);render();};
+  app.innerHTML=pageHead(pl.nombre)+`<main>
+    <div class="planbar">
+      <button class="chip" id="zOut" aria-label="−">${ic("minus")}</button><button class="chip" id="zIn" aria-label="+">${ic("plus")}</button>
+      <span style="flex:1"></span>
+      <button class="chip${edit?" on":""}" id="edT">${ic(edit?"check":"edit")} ${edit?t("pl_done"):t("edit")}</button></div>
+    <div id="hint" class="hint" style="min-height:1.5em;margin:8px 2px;font-weight:700;color:var(--pino)">${edit?t("pl_editHint"):""}</div>
+    ${planHTML(h,pl,{focus,zoom:planZoom,id:"plan"})}
+    ${edit?`<button class="btn miel" id="addPin">${ic("pin")} ${t("pl_addPin")}</button>
+      <button class="btn sec" id="chPhoto">${ic("camera")} ${pl.img?t("photoChange"):t("pl_photo")}</button>
+      <button class="btn sec" id="rnPl">${ic("edit")} ${t("rename")}</button>
+      <button class="btn ghost" id="delPl">${ic("trash")} ${t("pl_delete")}</button>
+      <input type="file" accept="image/*" id="plF2" style="display:none">`
+    :`<div class="card legend" style="margin-top:12px;padding:4px 16px">${pl.pins.map(p=>{const inf=pinInfo(h,p);
+        return `<div class="alert" data-pin="${esc(p.id)}"><i class="pill" style="background:${inf.color};width:14px;height:14px"></i><span>${esc(inf.label)}</span>${ic("chev")}</div>`;}).join("")||`<p class="small">${t("pl_noPins")}</p>`}</div>`}
+  </main>`;
+  const planEl=document.getElementById("plan"), hint=document.getElementById("hint");
+  document.getElementById("zIn").onclick=()=>{planZoom=Math.min(3,planZoom+.5);setArg({edit,focus});};
+  document.getElementById("zOut").onclick=()=>{planZoom=Math.max(1,planZoom-.5);setArg({edit,focus});};
+  document.getElementById("edT").onclick=()=>setArg({edit:!edit});
+  const startPlacing=(mode,msg)=>{placing=mode;planEl.classList.add("placing");hint.textContent=msg;hint.scrollIntoView({block:"nearest"});};
+  planEl.addEventListener("click",e=>{
+    const pinEl=e.target.closest(".pin");
+    if(placing){
+      const r=planEl.getBoundingClientRect(), x=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)), y=Math.min(1,Math.max(0,(e.clientY-r.top)/r.height));
+      const mode=placing; placing=null; planEl.classList.remove("placing");
+      if(mode.move){const p=pl.pins.find(q=>q.id===mode.move); if(p){p.x=x;p.y=y;persist();} return setArg({edit:true});}
+      return pickRef(h,res=>{ if(!res) return setArg({edit:true}); pl.pins.push(Object.assign({id:uid(),x,y},res)); persist(); toast(t("saved")); setArg({edit:true}); });
+    }
+    if(pinEl) openPin(pinEl.dataset.pin);
+  });
+  const openPin=pid=>{
+    const p=pl.pins.find(q=>q.id===pid); if(!p) return;
+    const inf=pinInfo(h,p), it=inf.item, l=document.getElementById("layer");
+    l.innerHTML=`<div class="modal"><div class="sheet">
+      <div style="display:flex;gap:12px;align-items:center"><span style="width:48px;height:48px;border-radius:50%;background:${inf.color};color:#fff;display:flex;align-items:center;justify-content:center;flex:none">${ic(inf.icon)}</span><h2 class="serif" style="margin:0;color:var(--pino)"></h2></div>
+      ${it&&it.foto?`<img class="hero" src="${img(it.foto)}" style="margin-top:12px">`:""}
+      ${it&&it.donde?`<p class="pdonde"></p>`:""}
+      ${edit?`<button class="btn" id="pMv">${ic("pin")} ${t("pl_move")}</button><button class="btn ghost" id="pDel">${ic("trash")} ${t("pl_remove")}</button>`
+        :(it?`<button class="btn" id="pGo">${ic("chev")} ${t("pl_open")}</button>`:"")}
+      <button class="btn sec" id="pX">${t("g_close")}</button></div></div>`;
+    l.querySelector("h2").textContent=inf.label; const pd=l.querySelector(".pdonde"); if(pd) pd.textContent=it.donde;
+    const close=()=>l.innerHTML="";
+    document.getElementById("pX").onclick=close;
+    const mv=document.getElementById("pMv"); if(mv) mv.onclick=()=>{close();startPlacing({move:p.id},t("pl_tapMove"));};
+    const dl=document.getElementById("pDel"); if(dl) dl.onclick=()=>{pl.pins=pl.pins.filter(q=>q.id!==p.id);persist();close();setArg({edit:true});};
+    const gg=document.getElementById("pGo"); if(gg) gg.onclick=()=>{close();go("detail",{s:inf.s,id:it.id});};
+  };
+  app.querySelectorAll(".legend .alert").forEach(el=>el.onclick=()=>openPin(el.dataset.pin));
+  if(edit){
+    document.getElementById("addPin").onclick=()=>startPlacing({add:true},t("pl_tap"));
+    const f=document.getElementById("plF2");
+    document.getElementById("chPhoto").onclick=()=>f.click();
+    f.onchange=async()=>{if(f.files[0]){pl.img=await shrink(f.files[0],1600,.72);persist();setArg({edit:true});}};
+    document.getElementById("rnPl").onclick=async()=>{const n=await ask(t("pl_name"),{input:pl.nombre});if(n){pl.nombre=n;persist();setArg({edit:true});}};
+    document.getElementById("delPl").onclick=async()=>{if(await ask(t("sure"),{danger:true})){h.planos=h.planos.filter(x=>x.id!==id);persist();toast(t("deleted"));back();}};
+  }
+}
+function pickRef(h,cb){
+  const l=document.getElementById("layer");
+  const groups=["puntos","cuadro","aparatos"].map(s=>h[s].length?`<div class="small" style="font-weight:700;margin:16px 2px 8px">${t(s)}</div>`+
+    h[s].map(it=>`<button class="item" data-s="${s}" data-id="${esc(it.id)}" style="margin-bottom:8px">${thumb(s,it)}<div style="flex:1;min-width:0"><div class="t">${esc(SEC[s].title(it))}</div></div></button>`).join(""):"").join("");
+  l.innerHTML=`<div class="modal"><div class="sheet"><h2 class="serif" style="margin:0;color:var(--pino)">${t("pl_what")}</h2>
+    ${groups||`<p class="small">${t("pl_nothing")}</p>`}
+    <button class="btn sec" id="pkTxt" style="margin-top:16px">${ic("edit")} ${t("pl_other")}</button>
+    <button class="btn ghost" id="pkNo" style="color:var(--gris)">${t("cancel")}</button></div></div>`;
+  l.querySelectorAll(".item").forEach(b=>b.onclick=()=>{l.innerHTML="";cb({ref:{s:b.dataset.s,id:b.dataset.id}});});
+  document.getElementById("pkTxt").onclick=async()=>{l.innerHTML="";const n=await ask(t("pl_otherQ"),{input:""});cb(n?{label:n}:null);};
+  document.getElementById("pkNo").onclick=()=>{l.innerHTML="";cb(null);};
+}
+
+/* ================= SEGURO DEL HOGAR ================= */
+function segBtn(h,small){
+  const g=h.seguro||{}; if(!g.tel24) return "";
+  return `<a class="btn${small?" sec":""}" href="tel:${esc(String(g.tel24).replace(/[^\d+]/g,""))}" style="${small?"":"background:var(--c-seguro);"}flex-direction:column;gap:2px;margin-top:${small?"10px":"14px"}">
+    <span style="display:flex;gap:10px;align-items:center">${ic("shield")} ${t("se_call")}</span>
+    <span style="font-weight:500;font-size:.82em;opacity:.9">${esc([g.compania,g.poliza&&(t("se_pol")+" "+g.poliza),g.tel24].filter(Boolean).join(" · "))}</span></a>`;
+}
+function seguro(){
+  const g=H().seguro;
+  if(!g.compania&&!g.tel24&&!g.poliza){
+    app.innerHTML=pageHead(t("seguro"))+`<main><div class="empty"><div class="big" style="background:${tint("seguro")};color:${col("seguro")}">${ic("shield")}</div>
+      <h3>${t("em_seguro")}</h3><p class="small">${t("em_seguroP")}</p></div>
+      <button class="btn" id="seAdd" style="background:var(--c-seguro)">${ic("plus")} ${t("se_add")}</button></main>`;
+    document.getElementById("seAdd").onclick=()=>go("seguroForm"); return;
+  }
+  const v=parse(g.vence), d=v?days(v):null;
+  const badge=v?(d<0?`<span class="badge b-mal">${t("se_out")} ${fmt(v)}</span>`:d<=30?`<span class="badge b-av">${t("se_soon")} ${fmt(v)}</span>`:`<span class="badge b-ok">${t("se_ok")} ${fmt(v)}</span>`):"";
+  const row=(k,val)=>val?`<div><b>${t(k)}</b>${esc(val).replace(/\n/g,"<br>")}</div>`:"";
+  app.innerHTML=pageHead(t("seguro"))+`<main>
+    <div class="card" style="display:flex;gap:14px;align-items:center;margin-bottom:12px">
+      <div style="width:56px;height:56px;border-radius:16px;background:${tint("seguro")};color:${col("seguro")};display:flex;align-items:center;justify-content:center;flex:none">${ic("shield")}</div>
+      <div><h2 class="serif" style="margin:0;color:var(--pino)">${esc(g.compania||t("seguro"))}</h2>${badge}</div></div>
+    ${segBtn(H())}
+    ${g.telAgente?`<a class="btn sec" href="tel:${esc(String(g.telAgente).replace(/[^\d+]/g,""))}">${ic("phone")} ${t("se_agent")} · ${esc(g.telAgente)}</a>`:""}
+    <div class="kv" style="margin-top:12px">${row("se_poliza",g.poliza)}${row("se_tel24",g.tel24)}${row("se_telAgente",g.telAgente)}${v?`<div><b>${t("se_vence")}</b>${fmt(v)}</div>`:""}${row("se_notas",g.notas)}</div>
+    ${g.foto?`<img class="hero" src="${img(g.foto)}" style="margin-top:12px">`:""}
+    <button class="btn sec" id="seEd">${ic("edit")} ${t("edit")}</button></main>`;
+  document.getElementById("seEd").onclick=()=>go("seguroForm");
+}
+function seguroForm(){
+  const g=H().seguro, v=Object.assign({},g);
+  const F=[["compania","text"],["poliza","text"],["tel24","tel"],["telAgente","tel"],["vence","date"],["notas","textarea"]];
+  app.innerHTML=pageHead(t("seguro"))+`<main><form id="sf">
+    ${F.map(([k,ty])=>`<label for="s_${k}">${t("se_"+k)}</label>`+(ty==="textarea"?`<textarea id="s_${k}" name="${k}"></textarea>`:`<input id="s_${k}" name="${k}" type="${ty}">`)).join("")}
+    <div class="hint">${t("se_hint")}</div>
+    <label>${t("se_foto")}</label><div class="photo-in" id="sph">${v.foto?`<img src="${img(v.foto)}">`:ic("camera")}<span>${v.foto?t("photoChange"):t("photo")}</span></div>
+    <input type="file" accept="image/*" id="spf" style="display:none">
+    <button class="btn" type="submit" style="margin-top:26px">${ic("check")} ${t("save")}</button>
+    <button class="btn sec" type="button" id="scx">${t("cancel")}</button></form></main>`;
+  F.forEach(([k])=>{document.getElementById("s_"+k).value=v[k]||"";});
+  const ph=document.getElementById("sph"),pf=document.getElementById("spf");
+  ph.onclick=()=>pf.click();
+  pf.onchange=async()=>{if(!pf.files[0])return;v.foto=await shrink(pf.files[0],1200,.7);ph.innerHTML=`<img src="${img(v.foto)}"><span>${t("photoChange")}</span>`;};
+  document.getElementById("scx").onclick=back;
+  document.getElementById("sf").onsubmit=e=>{e.preventDefault();
+    F.forEach(([k])=>v[k]=document.getElementById("s_"+k).value.trim());
+    H().seguro=v; persist(); toast(t("saved")); stack.pop();
+    if(stack[stack.length-1][0]!=="seguro") stack.push(["seguro"]); render();};
+}
+
+/* ================= MI LIBRO EN PDF ================= */
+function libroPDF(){
+  const h=H(), g=h.seguro||{}, l=document.getElementById("layer"), D=x=>x?fmt(parse(x)):"", E=esc;
+  const sec=(title,body)=>body?`<section class="ps"><h2>${title}</h2>${body}</section>`:"";
+  const table=(heads,rows)=>rows.length?`<table class="pt"><thead><tr>${heads.map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>`:"";
+  const seguroHTML=(g.compania||g.tel24||g.poliza)?`<div class="pbox"><b>${t("seguro")}:</b> ${E(g.compania||"")}${g.poliza?` · ${t("se_pol")} ${E(g.poliza)}`:""}${g.tel24?`<br><b>${t("se_tel24")}:</b> ${E(g.tel24)}`:""}${g.telAgente?` · <b>${t("se_telAgente")}:</b> ${E(g.telAgente)}`:""}${g.vence?`<br>${t("se_vence")}: ${D(g.vence)}`:""}</div>`:"";
+  const puntosHTML=h.puntos.map(p=>`<div class="pk">${p.foto?`<img src="${img(p.foto)}">`:""}<div><b>${E(p.nombre||t("t_"+p.tipo))}</b> <span class="pg">· ${t("t_"+p.tipo)}</span><br>${E(p.donde).replace(/\n/g,"<br>")}</div></div>`).join("");
+  const planosHTML=h.planos.map(pl=>`<div class="pplan"><h3>${E(pl.nombre)}</h3>${planHTML(h,pl,{num:true})}
+    <ol class="plist">${(pl.pins||[]).map(p=>`<li>${E(pinInfo(h,p).label)}</li>`).join("")}</ol></div>`).join("");
+  const obrasHTML=(h.obras||[]).map(o=>`<div class="pobra"><h3>${E(o.titulo)}</h3><div class="pg">${E([o.empresa,o.gremio,o.tel,D(o.fecha)].filter(Boolean).join(" · "))}</div>
+    ${(o.trabajos||[]).length?`<ul>${o.trabajos.map(x=>`<li>${E(x.texto||x)}</li>`).join("")}</ul>`:""}
+    ${(o.fotosOcultas||[]).map(f=>`<div class="pk">${f.foto?`<img src="${img(f.foto)}">`:""}<div><b>${E([f.estancia,f.oficio].filter(Boolean).join(" · "))}</b><br>${E(f.nota||"")}</div></div>`).join("")}
+    ${table([t("ob_mat"),"",""],(o.materiales||[]).map(m=>[E([m.tipo,m.estancia].filter(Boolean).join(" · ")),E([m.marca,m.modelo].filter(Boolean).join(" ")),E([m.color,m.lote&&("lote "+m.lote)].filter(Boolean).join(" · "))]))}
+    ${(o.documentos||[]).length?`<p><b>${t("ob_docs")}:</b> ${o.documentos.map(d=>E(d.nombre||d.tipo||"")).join(", ")}</p>`:""}</div>`).join("");
+  const doc=`<article class="pdoc">
+    <div class="pcover"><div style="width:96px;margin:0 auto">${LOGO()}</div>
+      <div class="pg" style="font-style:italic;font-family:var(--serif);font-size:18px;margin-top:16px">${t("appA")}</div>
+      <h1>${t("appB")}</h1><p class="pname">${E(h.name)}</p><p class="pg">${t("pdf_updated")} ${fmt(new Date())}</p></div>
+    ${sec(t("pdf_emer"),seguroHTML+puntosHTML)}
+    ${sec(t("plano"),planosHTML)}
+    ${sec(t("cuadro"),table([t("f_num"),t("f_que")],h.cuadro.map(c=>[E(c.num),E(c.que)])))}
+    ${sec(t("aparatos"),table([t("f_nombre"),t("f_marca"),t("f_compra"),t("pdf_warr")],h.aparatos.map(a=>[E(a.nombre),E(a.marca),D(a.compra),warrEnd(a)?fmt(warrEnd(a)):""])))}
+    ${sec(t("pros"),table([t("f_oficio"),t("f_nombre"),t("f_tel"),t("f_trabajo")],h.pros.map(p=>[E(p.oficio),E(p.nombre),E(p.tel),E(p.trabajo)])))}
+    ${sec(t("revs"),table([t("f_rev"),t("f_ultima"),t("revNext"),t("f_quien")],h.revs.map(r=>[E(r.rev),D(r.ultima),revNext(r)?fmt(revNext(r)):"",E([r.quien,r.tel].filter(Boolean).join(" · "))])))}
+    ${sec(t("obras"),obrasHTML)}
+    <p class="pfoot">${t("appA")} ${t("appB")} · ${t("tagline")}</p></article>`;
+  l.innerHTML=`<div class="modal"><div class="sheet pdfsheet">
+    <div class="noprint" style="position:sticky;top:-22px;background:var(--cal);padding:10px 0;z-index:2">
+      <button class="btn" id="pdP" style="margin-top:0;background:var(--teja)">${ic("print")} ${t("pdf_print")}</button>
+      <button class="btn sec" id="pdX">${t("g_close")}</button>
+      <p class="small" style="margin:8px 2px 0">${t("pdf_hint")}</p></div>${doc}</div></div>`;
+  document.getElementById("pdX").onclick=()=>l.innerHTML="";
+  document.getElementById("pdP").onclick=()=>{try{window.print();}catch(e){toast("✕");}};
+}
+
+/* ================= AJUSTES ================= */
+function cfg(){
+  const seg=(name,opts,cur)=>`<div class="seg" data-n="${name}">${opts.map(([v,l])=>`<button type="button" data-v="${v}" class="${String(cur)===String(v)?"on":""}">${l}</button>`).join("")}</div>`;
+  app.innerHTML=pageHead(t("cfg"))+`<main>
+   <label>${t("houses")}</label>
+   <div class="list">${S.houses.map(h=>`<div class="item" data-h="${h.id}" style="${h.id===S.cur?"box-shadow:0 0 0 2px var(--pino)":""}">
+     <div class="ph" style="background:${tint("pasar")};color:var(--pino)">${ic("house")}</div>
+     <div style="flex:1"><div class="t">${esc(h.name)}</div></div>
+     <button class="ibtn" data-r="${h.id}" style="width:46px;height:46px">${ic("edit")}</button></div>`).join("")}</div>
+   <button class="addrow" id="nh" style="margin-top:10px"><span class="plus" style="background:var(--pino)">${ic("plus")}</span>${t("newHouse")}</button>
+   <label>${t("font")}</label>${seg("font",[[1,t("f1")],[2,t("f2")],[3,t("f3")]],S.font)}
+   <label>${t("lang")}</label>${seg("lang",[["auto",t("auto")],["es","Español"],["en","English"]],S.lang)}
+   <label>${t("storage")}</label>
+   <div class="kv"><div><b>${t("stLocal")}</b>${t("stLocalTxt")}<div class="small" id="stUse" style="margin-top:6px"></div></div></div>
+   <label>${t("backupEvery")}</label>${seg("backupEvery",[["weekly",t("weekly")],["monthly",t("monthly")],["never",t("never")]],S.backupEvery)}
+   ${proBlock()}
+   <p class="small" style="text-align:center;margin-top:22px">${t("appA")} ${t("appB")} · ${t("version")} ${APP_VERSION}</p></main>`;
+  app.querySelectorAll(".seg").forEach(sg=>sg.querySelectorAll("button").forEach(b=>b.onclick=()=>{
+    const n=sg.dataset.n;S[n]=n==="font"?Number(b.dataset.v):b.dataset.v;persist();render();}));
+  app.querySelectorAll(".item[data-h]").forEach(el=>el.onclick=e=>{
+    const id=el.dataset.h,r=e.target.closest("[data-r]");
+    if(r){const h=S.houses.find(x=>x.id===id);ask(t("houseName"),{input:h.name}).then(n=>{if(n){h.name=n;persist();render();}});return;}
+    S.cur=id;persist();stack=[["home"]];render();});
+  document.getElementById("nh").onclick=()=>{if(!S.pro&&S.houses.length>=1)return proSheet();
+    ask(t("houseName"),{input:""}).then(n=>{if(n){const h=newHouse(n);S.houses.push(h);S.cur=h.id;persist();stack=[["home"]];render();}});};
+  document.getElementById("pr").onclick=()=>{S.pro=!S.pro;persist();render();};
+  try{navigator.storage.estimate().then(e=>{const el=document.getElementById("stUse");if(el&&e&&e.usage!=null)el.textContent=t("stUsed").replace("{u}",(e.usage/1048576).toLocaleString(L()==="es"?"es-ES":"en-GB",{maximumFractionDigits:1})+" MB");});}catch(e){}
+}
+const proBlock=()=>`<div class="pro"><h3>${t("proTitle")}</h3><div style="opacity:.8;font-size:.9em">${t("proTxt")}</div>
+  <ul>${t("proL").map(x=>`<li>${ic("star")}<span>${x}</span></li>`).join("")}</ul>
+  <button class="btn miel" id="pr">${S.pro?ic("check")+" "+t("proOn"):t("proBtn")}</button></div>`;
+function proSheet(){
+  const l=document.getElementById("layer");
+  l.innerHTML=`<div class="modal"><div class="sheet"><p style="margin:0 0 14px;font-weight:700">${t("needPro")}</p>${proBlock()}<button class="btn sec" id="pN">${t("cancel")}</button></div></div>`;
+  document.getElementById("pr").onclick=()=>{S.pro=true;persist();l.innerHTML="";render();toast(t("proOn"));};
+  document.getElementById("pN").onclick=()=>l.innerHTML="";
+}
+/* Diálogo propio: sustituye a confirm() y prompt(), que algunos visores bloquean */
+function ask(msg,opt={}){return new Promise(res=>{
+  const l=document.createElement("div");l.className="modal";l.style.alignItems="center";l.style.padding="16px";
+  l.innerHTML=`<div class="sheet" style="border-radius:24px;max-width:460px">
+    <p style="margin:0 0 6px;font-weight:700;font-size:1.05em"></p>
+    ${opt.input!==undefined?`<input id="askIn" maxlength="80">`:""}
+    <button class="btn ${opt.danger?"sos":""}" id="askOk">${esc(opt.ok||(opt.input!==undefined?t("save"):t("del")))}</button>
+    <button class="btn sec" id="askNo">${t("cancel")}</button></div>`;
+  l.querySelector("p").textContent=msg; document.body.appendChild(l);
+  const inp=l.querySelector("#askIn"); if(inp){inp.value=opt.input||"";setTimeout(()=>inp.focus(),50);}
+  const done=v=>{l.remove();res(v);};
+  l.querySelector("#askOk").onclick=()=>done(inp?(inp.value.trim()||null):true);
+  l.querySelector("#askNo").onclick=()=>done(inp?null:false);
+  l.onclick=e=>{if(e.target===l)done(inp?null:false);};
+});}
+function toast(m){const d=document.createElement("div");d.className="toast";d.innerHTML=ic("check")+" "+esc(m);document.body.appendChild(d);setTimeout(()=>d.remove(),1800);}
+
+boot();
+</script>
+<script type="module" src="nube.js"></script>
+</body>
+</html>

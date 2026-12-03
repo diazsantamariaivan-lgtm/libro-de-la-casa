@@ -1,0 +1,94 @@
+{
+ "libroCasaAporte": 1,
+ "id": "elec-2026-0042",
+ "fecha": "2026-11-18",
+ "de": {
+  "empresa": "Electricidad Pas S.L.",
+  "gremio": "Electricista",
+  "tecnico": "Javi",
+  "tel": "942 000 111"
+ },
+ "casa": {
+  "direccion": "Barrio Ejemplo 1, Renedo"
+ },
+ "puntos": [
+  {
+   "id": "p1",
+   "tipo": "luz",
+   "nombre": "Cuadro general",
+   "donde": "Entrada, detrás de la puerta, a 1,80 m"
+  }
+ ],
+ "cuadro": [
+  {
+   "id": "c1",
+   "num": "IGA",
+   "que": "Interruptor general 40 A"
+  },
+  {
+   "id": "c2",
+   "num": "1",
+   "que": "Alumbrado planta baja"
+  },
+  {
+   "id": "c3",
+   "num": "2",
+   "que": "Enchufes cocina"
+  },
+  {
+   "id": "c4",
+   "num": "3",
+   "que": "Horno y vitro"
+  }
+ ],
+ "revs": [
+  {
+   "id": "r1",
+   "rev": "Revisión del cuadro y diferenciales",
+   "ultima": "2026-11-18",
+   "cada": "24",
+   "quien": "Electricidad Pas",
+   "tel": "942 000 111"
+  }
+ ],
+ "obra": {
+  "titulo": "Renovación instalación eléctrica",
+  "trabajos": [
+   {
+    "id": "t1",
+    "texto": "Cuadro nuevo con 8 circuitos",
+    "fecha": "2026-11-15"
+   },
+   {
+    "id": "t2",
+    "texto": "Cableado nuevo de cocina y baño",
+    "fecha": "2026-11-17"
+   }
+  ],
+  "fotosOcultas": [
+   {
+    "id": "f1",
+    "estancia": "Cocina",
+    "oficio": "Electricidad",
+    "nota": "Tubo de enchufes horizontal a 1,10 m del suelo, pared del fregadero"
+   }
+  ],
+  "materiales": [
+   {
+    "id": "m1",
+    "estancia": "Toda la casa",
+    "tipo": "Mecanismos",
+    "marca": "Simon",
+    "modelo": "Serie 270",
+    "color": "Blanco"
+   }
+  ],
+  "documentos": [
+   {
+    "id": "d1",
+    "nombre": "Boletín eléctrico (CIE)",
+    "fecha": "2026-11-18"
+   }
+  ]
+ }
+}
